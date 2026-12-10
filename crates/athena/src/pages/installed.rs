@@ -6,6 +6,7 @@ use crate::{context::{Context,Item},package_list::PackageList,util};
 pub struct InstalledPage {
     pub widget:adw::ToolbarView,
     pub search:gtk::SearchEntry,
+    pub groups:gtk::DropDown,
     list:Rc<PackageList>,stack:gtk::Stack,title:adw::WindowTitle,ctx:Rc<Context>,
     apps:gtk::ToggleButton,show_all:gtk::Button,group_generation:Cell<u64>,
 }
@@ -28,14 +29,15 @@ impl InstalledPage {
         selection_actions.set_margin_end(12);
         selection_actions.set_margin_bottom(8);
         let list_view = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        list_view.append(&list.widget);
         list_view.append(&adw::Clamp::builder().maximum_size(1000).child(&selection_actions).build());
+        list_view.append(&list.widget);
         let stack = util::animated_stack();
         stack.add_named(&util::loading_page("Loading installed packages…"), Some("loading"));
         stack.add_named(&list_view, Some("list"));
         stack.add_named(&adw::StatusPage::builder().icon_name("system-search-symbolic").title("No matches").description("Try another source, group, or search term.").build(),Some("empty"));
         let widget=adw::ToolbarView::new();widget.add_top_bar(&header);widget.add_top_bar(&adw::Clamp::builder().maximum_size(1100).child(&filters).build());widget.set_content(Some(&stack));
-        let page=Rc::new(Self{widget,search:search.clone(),list,stack,title,ctx:ctx.clone(),apps:apps.clone(),show_all:show_all.clone(),group_generation:Cell::new(0)});
+        let page=Rc::new(Self{widget,search:search.clone(),groups:groups.clone(),list,stack,title,ctx:ctx.clone(),apps:apps.clone(),show_all:show_all.clone(),group_generation:Cell::new(0)});
+        {let weak=Rc::downgrade(&page);page.list.connect_visible_changed(move ||{if let Some(page)=weak.upgrade(){page.update_view();}});}
         let weak=Rc::downgrade(&page);let sources=util::source_dropdown(ctx,move |source|{if let Some(page)=weak.upgrade(){page.list.set_source(source);page.update_view();}});
         let options=gtk::FlowBox::builder().selection_mode(gtk::SelectionMode::None).column_spacing(10).row_spacing(8).max_children_per_line(6).build();options.add_css_class("filter-bar");
         let source_cell=gtk::Box::builder().spacing(6).build();source_cell.append(&source_label);source_cell.append(&sources);
@@ -86,7 +88,7 @@ impl InstalledPage {
             });
         }
         {let page=page.clone();search.connect_search_changed(move |entry|{page.list.set_text(&entry.text());page.update_view();});}
-        {let page=page.clone();apps.connect_toggled(move |toggle|{page.list.set_apps_only(toggle.is_active());page.update_view();});}
+        {let page=page.clone();apps.connect_toggled(move |toggle|{page.list.set_apps_only(toggle.is_active());let page=page.clone();gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(80),move ||page.update_view());});}
         {let page=page.clone();refresh.connect_clicked(move |_|page.reload());}
         {let weak=Rc::downgrade(&page);ctx.on_packages_changed(move ||{if let Some(page)=weak.upgrade(){page.reload();}});}
         {

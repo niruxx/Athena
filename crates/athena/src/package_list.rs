@@ -15,8 +15,11 @@ use crate::util;
 type GroupMembers = (usize, std::collections::HashSet<String>);
 
 pub struct PackageList {
-    pub widget: gtk::ScrolledWindow,
+    pub widget: gtk::Box,
+    scrolled: gtk::ScrolledWindow,
     store: gio::ListStore,
+    inline_selection: bool,
+    pending_removals: Rc<RefCell<std::collections::HashSet<(usize, String)>>>,
     filter: gtk::CustomFilter,
     filtered: gtk::FilterListModel,
     text: Rc<RefCell<String>>,
@@ -32,7 +35,15 @@ fn item_of(list_item: &gtk::ListItem) -> Option<Item> {
     list_item.item().and_downcast::<glib::BoxedAnyObject>().map(|o| o.borrow::<Item>().clone())
 }
 
-fn row_widgets(ctx: &Rc<Context>, list_item: &gtk::ListItem, selection: &gtk::MultiSelection, selecting: Option<&gtk::ToggleButton>) -> gtk::Box {
+fn row_widgets(
+    ctx: &Rc<Context>,
+    list_item: &gtk::ListItem,
+    selection: &gtk::MultiSelection,
+    selecting: Option<&gtk::ToggleButton>,
+    inline_selection: bool,
+    pending_removals: &Rc<RefCell<std::collections::HashSet<(usize, String)>>>,
+    remove_button: &Rc<RefCell<Option<gtk::Button>>>,
+) -> gtk::Box {
     let icon = gtk::Image::builder().pixel_size(32).build();
     let title = util::label("", &["heading"]);
     let subtitle = util::label("", &["dim-label", "caption"]);
@@ -160,20 +171,41 @@ fn row_widgets(ctx: &Rc<Context>, list_item: &gtk::ListItem, selection: &gtk::Mu
     }
     if selecting.is_none() {
         let check = gtk::CheckButton::builder().valign(gtk::Align::Center).build();
-        list_item.bind_property("selected", &check, "active").sync_create().build();
-        let (selection, item) = (selection.clone(), list_item.downgrade());
-        check.connect_toggled(move |check| {
-            let Some(item) = item.upgrade() else { return };
-            let position = item.position();
-            if position >= selection.n_items() || check.is_active() == item.is_selected() {
-                return;
-            }
-            if check.is_active() {
-                selection.select_item(position, false);
-            } else {
-                selection.unselect_item(position);
-            }
-        });
+        if inline_selection {
+            let (item, pending_removals, remove_button) = (
+                list_item.downgrade(),
+                pending_removals.clone(),
+                remove_button.clone(),
+            );
+            check.connect_toggled(move |check| {
+                let Some(item) = item.upgrade().and_then(|item| item_of(&item)) else { return };
+                let key = (item.source, item.package.name);
+                let mut pending = pending_removals.borrow_mut();
+                if check.is_active() {
+                    pending.remove(&key);
+                } else {
+                    pending.insert(key);
+                }
+                if let Some(button) = remove_button.borrow().as_ref() {
+                    button.set_sensitive(!pending.is_empty());
+                }
+            });
+        } else {
+            list_item.bind_property("selected", &check, "active").sync_create().build();
+            let (selection, item) = (selection.clone(), list_item.downgrade());
+            check.connect_toggled(move |check| {
+                let Some(item) = item.upgrade() else { return };
+                let position = item.position();
+                if position >= selection.n_items() || check.is_active() == item.is_selected() {
+                    return;
+                }
+                if check.is_active() {
+                    selection.select_item(position, false);
+                } else {
+                    selection.unselect_item(position);
+                }
+            });
+        }
         row.prepend(&check);
     }
     let click = gtk::GestureClick::new();
@@ -223,21 +255,38 @@ impl PackageList {
             })
         };
         let filtered = gtk::FilterListModel::new(Some(store.clone()), Some(filter.clone()));
+        filtered.set_incremental(false);
 
         let selection = gtk::MultiSelection::new(Some(filtered.clone()));
+        let pending_removals = Rc::new(RefCell::new(std::collections::HashSet::new()));
+        let remove_action = Rc::new(RefCell::new(None::<gtk::Button>));
         let selecting = (!inline_selection).then(|| gtk::ToggleButton::with_label("Select Packages"));
         let factory = gtk::SignalListItemFactory::new();
         {
             let ctx = ctx.clone();
-            let (selection, selecting) = (selection.clone(), selecting.clone());
+            let (selection, selecting, pending_removals, remove_action) = (
+                selection.clone(),
+                selecting.clone(),
+                pending_removals.clone(),
+                remove_action.clone(),
+            );
             factory.connect_setup(move |_, obj| {
                 let list_item = obj.downcast_ref::<gtk::ListItem>().unwrap();
                 list_item.set_activatable(true);
-                list_item.set_child(Some(&row_widgets(&ctx, list_item, &selection, selecting.as_ref())));
+                list_item.set_child(Some(&row_widgets(
+                    &ctx,
+                    list_item,
+                    &selection,
+                    selecting.as_ref(),
+                    inline_selection,
+                    &pending_removals,
+                    &remove_action,
+                )));
             });
         }
         {
             let ctx = ctx.clone();
+            let pending_removals = pending_removals.clone();
             factory.connect_bind(move |_, obj| {
                 let list_item = obj.downcast_ref::<gtk::ListItem>().unwrap();
                 let (Some(item), Some(row)) = (item_of(list_item), list_item.child().and_downcast::<gtk::Box>()) else {
@@ -246,6 +295,8 @@ impl PackageList {
                 let mut children = std::iter::successors(row.first_child(), |w| w.next_sibling());
                 if inline_selection && let Some(check) = children.next().and_downcast::<gtk::CheckButton>() {
                     check.update_property(&[gtk::accessible::Property::Label(&item.package.name)]);
+                    let checked = !pending_removals.borrow().contains(&(item.source, item.package.name.clone()));
+                    check.set_active(checked);
                 }
                 let children: Vec<_> = children.collect();
                 let pkg = &item.package;
@@ -304,8 +355,14 @@ impl PackageList {
             .model(&selection)
             .factory(&factory)
             .show_separators(true)
-            .single_click_activate(inline_selection)
+            .single_click_activate(false)
+            .valign(gtk::Align::Start)
+            .vexpand(false)
             .build();
+        if inline_selection {
+            let no_selection = gtk::NoSelection::new(Some(filtered.clone()));
+            view.set_model(Some(&no_selection));
+        }
         {
             let (ctx, model) = (ctx.clone(), filtered.clone());
             view.connect_activate(move |_, position| {
@@ -315,6 +372,7 @@ impl PackageList {
             });
         }
         let content = gtk::Box::builder().orientation(gtk::Orientation::Vertical).spacing(8).build();
+        content.set_vexpand(true);
         let batch = gtk::FlowBox::builder()
             .selection_mode(gtk::SelectionMode::None)
             .column_spacing(6)
@@ -341,7 +399,11 @@ impl PackageList {
                 let batch = batch.downgrade();
                 move |selection: &gtk::MultiSelection| {
                     if let Some(batch) = batch.upgrade() {
-                        batch.set_visible(!selection.selection().is_empty());
+                        batch.set_visible(if inline_selection {
+                            selection.n_items() > 0
+                        } else {
+                            !selection.selection().is_empty()
+                        });
                     }
                 }
             };
@@ -349,16 +411,56 @@ impl PackageList {
             selection.connect_selection_changed(move |selection, _, _| selection_changed(selection));
             selection.connect_items_changed(move |selection, _, _, _| update(selection));
         }
-        let all = gtk::Button::with_label(&crate::i18n::gettext("Select all"));
-        let none = gtk::Button::with_label(&crate::i18n::gettext("Clear selection"));
-        let model = selection.clone();
-        all.connect_clicked(move |_| {
-            model.select_all();
-        });
-        let model = selection.clone();
-        none.connect_clicked(move |_| {
-            model.unselect_all();
-        });
+        let (all_label, none_label) = if inline_selection {
+            ("Keep all installed", "Mark all for removal")
+        } else {
+            ("Select all", "Clear selection")
+        };
+        let all = gtk::Button::with_label(&crate::i18n::gettext(all_label));
+        let none = gtk::Button::with_label(&crate::i18n::gettext(none_label));
+        if inline_selection {
+            let (pending, store_all, remove_action_all) = (
+                pending_removals.clone(),
+                store.clone(),
+                remove_action.clone(),
+            );
+            all.connect_clicked(move |_| {
+                pending.borrow_mut().clear();
+                if let Some(button) = remove_action_all.borrow().as_ref() {
+                    button.set_sensitive(false);
+                }
+                store_all.items_changed(0, store_all.n_items(), store_all.n_items());
+            });
+            let (pending, filtered, store, remove_action) = (
+                pending_removals.clone(),
+                filtered.clone(),
+                store.clone(),
+                remove_action.clone(),
+            );
+            none.connect_clicked(move |_| {
+                let mut pending = pending.borrow_mut();
+                for index in 0..filtered.n_items() {
+                    if let Some(object) = filtered.item(index).and_downcast::<glib::BoxedAnyObject>() {
+                        let item = object.borrow::<Item>();
+                        pending.insert((item.source, item.package.name.clone()));
+                    }
+                }
+                if let Some(button) = remove_action.borrow().as_ref() {
+                    button.set_sensitive(!pending.is_empty());
+                }
+                drop(pending);
+                store.items_changed(0, store.n_items(), store.n_items());
+            });
+        } else {
+            let model = selection.clone();
+            all.connect_clicked(move |_| {
+                model.select_all();
+            });
+            let model = selection.clone();
+            none.connect_clicked(move |_| {
+                model.unselect_all();
+            });
+        }
         batch.insert(&all, -1);
         batch.insert(&none, -1);
         for (label, kind) in [
@@ -370,28 +472,53 @@ impl PackageList {
             let label = if inline_selection {
                 match kind {
                     Some(Kind::Install) => continue,
-                    Some(Kind::Remove) => "Remove selected",
+                    Some(Kind::Remove) => "Uninstall marked",
                     _ => label,
                 }
             } else {
                 label
             };
             let button = gtk::Button::with_label(&crate::i18n::gettext(label));
-            let (ctx, model, filtered) = (ctx.clone(), selection.clone(), filtered.clone());
+            if inline_selection && matches!(kind, Some(Kind::Remove)) {
+                button.set_sensitive(!pending_removals.borrow().is_empty());
+                *remove_action.borrow_mut() = Some(button.clone());
+            }
+            let (ctx, model, filtered, pending_removals) = (
+                ctx.clone(),
+                selection.clone(),
+                filtered.clone(),
+                pending_removals.clone(),
+            );
             button.connect_clicked(move |_| {
                 let mut groups = std::collections::BTreeMap::<usize, Vec<String>>::new();
-                for index in 0..filtered.n_items() {
-                    if model.is_selected(index)
-                        && let Some(object) = filtered.item(index).and_downcast::<glib::BoxedAnyObject>()
-                    {
-                        let item = object.borrow::<Item>();
-                        let eligible = match kind {
-                            Some(Kind::Install) => !item.package.installed,
-                            Some(Kind::Remove | Kind::Update | Kind::Reinstall) => item.package.installed,
-                            None => true,
+                if inline_selection && matches!(kind, Some(Kind::Remove)) {
+                    for (source, name) in pending_removals.borrow().iter() {
+                        groups.entry(*source).or_default().push(name.clone());
+                    }
+                } else {
+                    for index in 0..filtered.n_items() {
+                        let selected = if inline_selection {
+                            filtered.item(index)
+                                .and_downcast::<glib::BoxedAnyObject>()
+                                .is_some_and(|object| {
+                                    let item = object.borrow::<Item>();
+                                    !pending_removals.borrow().contains(&(item.source, item.package.name.clone()))
+                                })
+                        } else {
+                            model.is_selected(index)
                         };
-                        if eligible {
-                            groups.entry(item.source).or_default().push(item.package.name.clone());
+                        if selected
+                            && let Some(object) = filtered.item(index).and_downcast::<glib::BoxedAnyObject>()
+                        {
+                            let item = object.borrow::<Item>();
+                            let eligible = match kind {
+                                Some(Kind::Install) => !item.package.installed,
+                                Some(Kind::Remove | Kind::Update | Kind::Reinstall) => item.package.installed,
+                                None => true,
+                            };
+                            if eligible {
+                                groups.entry(item.source).or_default().push(item.package.name.clone());
+                            }
                         }
                     }
                 }
@@ -408,25 +535,34 @@ impl PackageList {
             });
             batch.insert(&button, -1);
         }
-        if !inline_selection {
-            content.append(&batch);
-        }
-        content.append(&view);
         view.add_css_class("package-list");
+        if inline_selection {
+            view.add_css_class("installed-package-list");
+        }
         view.add_css_class("card");
+        let scrolled = gtk::ScrolledWindow::builder()
+            .child(&view)
+            .vexpand(true)
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .build();
         let clamp = adw::Clamp::builder()
             .maximum_size(1000)
-            .child(&content)
+            .child(&scrolled)
+            .vexpand(true)
             .margin_top(12)
             .margin_bottom(24)
             .margin_start(12)
             .margin_end(12)
             .build();
-        let widget = gtk::ScrolledWindow::builder()
-            .child(&clamp)
-            .vexpand(true)
-            .hscrollbar_policy(gtk::PolicyType::Never)
-            .build();
+        if !inline_selection {
+            content.append(&batch);
+        }
+        let adjustment = scrolled.vadjustment();
+        content.append(&clamp);
+        filtered.connect_items_changed(move |_, _, _, _| {
+            let adjustment = adjustment.clone();
+            glib::idle_add_local_once(move || adjustment.set_value(0.0));
+        });
         let settings = crate::settings::load();
         if let Some(settings) = &settings {
             let weak = store.downgrade();
@@ -449,8 +585,11 @@ impl PackageList {
             });
         }
         let list = Self {
-            widget,
+            widget: content,
+            scrolled,
             store,
+            inline_selection,
+            pending_removals,
             filter,
             filtered,
             text,
@@ -465,31 +604,47 @@ impl PackageList {
     }
 
     pub fn set_items(&self, items: Vec<Item>) {
+        if self.inline_selection {
+            let present: std::collections::HashSet<_> = items
+                .iter()
+                .map(|item| (item.source, item.package.name.clone()))
+                .collect();
+            self.pending_removals.borrow_mut().retain(|key| present.contains(key));
+        }
         let objects: Vec<glib::BoxedAnyObject> = items.into_iter().map(glib::BoxedAnyObject::new).collect();
         self.store.splice(0, self.store.n_items(), &objects);
+    }
+
+    fn scroll_to_top(&self) {
+        let adjustment = self.scrolled.vadjustment();
+        glib::timeout_add_local_once(std::time::Duration::from_millis(80), move || adjustment.set_value(0.0));
     }
 
     pub fn set_text(&self, text: &str) {
         *self.text.borrow_mut() = text.trim().to_lowercase();
         self.filter.changed(gtk::FilterChange::Different);
+        self.scroll_to_top();
     }
 
     pub fn set_apps_only(&self, active: bool) {
         self.apps_only.set(active);
         self.filter.changed(gtk::FilterChange::Different);
+        self.scroll_to_top();
     }
 
     pub fn set_repository(&self, value: &str) {
         *self.repository.borrow_mut() = value.to_lowercase();
         self.filter.changed(gtk::FilterChange::Different);
+        self.scroll_to_top();
     }
     pub fn set_architecture(&self, value: &str) {
         *self.architecture.borrow_mut() = value.to_lowercase();
         self.filter.changed(gtk::FilterChange::Different);
+        self.scroll_to_top();
     }
 
     pub fn set_group(&self, group: Option<GroupMembers>) {
-        *self.members.borrow_mut()=group;self.filter.changed(gtk::FilterChange::Different);
+        *self.members.borrow_mut()=group;self.filter.changed(gtk::FilterChange::Different);self.scroll_to_top();
     }
 
     pub fn group(&self) -> Option<GroupMembers> {
@@ -499,6 +654,7 @@ impl PackageList {
     pub fn set_source(&self, source: Option<usize>) {
         self.source.set(source);
         self.filter.changed(gtk::FilterChange::Different);
+        self.scroll_to_top();
     }
 
     /// How many items pass the filters.
@@ -519,6 +675,10 @@ impl PackageList {
 
     pub fn total_count(&self) -> u32 {
         self.store.n_items()
+    }
+
+    pub fn connect_visible_changed(&self, changed: impl Fn() + 'static) {
+        self.filtered.connect_items_changed(move |_, _, _, _| changed());
     }
 }
 

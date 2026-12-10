@@ -3,7 +3,11 @@
 All notable changes to Athena are documented in this file. Newest release first;
 append new entries above as changes land.
 
-## [4.0.1] - Unreleased
+## [4.0.2] - 2026-12-09
+
+- Fix installed-package selection, hover feedback, and filtered-list scrolling.
+
+## [4.0.1] - 2026-11-26
 
 - Add a GitHub issue-reporting link in Preferences.
 - Select multiple packages in Groups and Installed, and remove all installed

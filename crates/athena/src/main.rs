@@ -35,7 +35,7 @@ const CSS: &str = "
 .page-enter { animation: athena-fade-in 260ms ease-out; }
 .rise-in { animation: athena-rise 360ms cubic-bezier(0.2, 0.9, 0.3, 1); }
 .pop-in { animation: athena-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
-button, row, .card, .app-tile, .filter-chip, .news-card {
+button, .card, .app-tile, .filter-chip, .news-card {
     transition: background 180ms ease, box-shadow 220ms ease, color 180ms ease, opacity 200ms ease, transform 200ms ease;
 }
 .navigation-sidebar > row { margin: 2px 6px; border-radius: 10px; transition: background 180ms ease; }
@@ -121,6 +121,24 @@ carouselindicatordots { margin: 10px; }
 
 listview.package-list { background: none; }
 listview.package-list > row { padding: 0; }
+listview.package-list:not(.installed-package-list) > row:selected,
+listview.package-list:not(.installed-package-list) > row:selected:hover {
+    background-color: alpha(var(--accent-bg-color), 0.2);
+}
+listview.installed-package-list > row:hover,
+listview.installed-package-list > row:selected {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    color: inherit;
+}
+listview.installed-package-list checkbutton:checked > check,
+listview.installed-package-list checkbutton:checked:hover > check {
+    background-color: var(--accent-bg-color);
+    color: var(--accent-fg-color);
+    border-color: var(--accent-bg-color);
+    opacity: 1;
+}
 ";
 
 fn main() -> glib::ExitCode {
