@@ -31,7 +31,7 @@ podman run --rm \
         cd /build
         DESTDIR=/stage sh packaging/build.sh
         bash packaging/appimage/bundle.sh /stage /output
-        chmod 666 /output/*
+        chmod a+rwX /output/*
     '
 
 # On a system without Qt, so that anything left out shows. These libraries come
