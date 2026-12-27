@@ -55,17 +55,21 @@ plugins kf6/kwindowsystem '*.so'
 printf '[Paths]\nPrefix = ../\nPlugins = plugins\nQmlImports = qml\n' > "$APPDIR/usr/bin/qt.conf"
 
 # The libraries all of that needs. Each folder has to be named: linuxdeploy
-# doesn't look into those below. It leaves libOpenGL to the system, but not
-# every desktop has it.
+# doesn't look into those below. It leaves some to the system that not every
+# desktop has, so those are named too.
 export APPIMAGE_EXTRACT_AND_RUN=1
 # Debian's files are stripped already, and linuxdeploy's strip is an old one.
 export NO_STRIP=1
+libraries=()
+for name in libOpenGL.so.0 libSM.so.6 libICE.so.6; do
+    libraries+=(--library "$(ldconfig -p | awk -v name="$name" '$1 == name && /x86-64/ { print $NF; exit }')")
+done
 mapfile -t folders < <(find "$APPDIR/usr/plugins" "$APPDIR/usr/qml" -name '*.so' -printf '%h\n' | sort -u)
 "$WORK/tools/linuxdeploy-x86_64.AppImage" --appdir "$APPDIR" \
     --desktop-file "$APPDIR/usr/share/applications/io.github.niruxx.Athena.desktop" \
     --icon-file data/icons/io.github.niruxx.Athena.svg \
     --custom-apprun packaging/appimage/AppRun \
-    --library "$(ldconfig -p | awk '/libOpenGL\.so\.0 .*x86-64/ { print $NF; exit }')" \
+    "${libraries[@]}" \
     "${folders[@]/#/--deploy-deps-only=}" > "$WORK/linuxdeploy.log" 2>&1 || {
     tail -n 40 "$WORK/linuxdeploy.log" >&2
     exit 1
