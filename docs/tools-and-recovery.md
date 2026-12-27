@@ -1,7 +1,7 @@
 # Tools and recovery
 
 Phase 6 adds a Home dashboard and a Tools destination. All package-manager reads,
-filesystem inventories and backup operations run away from the GTK thread.
+filesystem inventories and backup operations run away from the interface's thread.
 Home loads sources independently and refreshes after package changes. Its installed
 counts follow each source: AUR entries are also counted by pacman.
 

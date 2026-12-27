@@ -1,9 +1,11 @@
 [workspace]
 resolver = "3"
-members = ["crates/athena-core", "crates/athena"]
+members = ["crates/athena-core", "crates/athena-bridge", "crates/athena"]
+# The GTK frontend builds only on request (-p athena) while the Qt one replaces it.
+default-members = ["crates/athena-core", "crates/athena-bridge"]
 
 [workspace.package]
-version = "4.0.2"
+version = "5.0.0-rc1"
 edition = "2024"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/niruxx/Athena"

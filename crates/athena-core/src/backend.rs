@@ -1,6 +1,8 @@
 //! The interface every package source implements.
 
-use crate::package::{OperationResult, PackageGroupInfo, PackageInfo, RepositoryAddField, RepositoryInfo, TransactionPreview};
+use std::collections::HashMap;
+
+use crate::package::{OperationResult, PackageExtras, PackageGroupInfo, PackageInfo, RepositoryAddField, RepositoryInfo, TransactionPreview};
 use crate::process::Command;
 
 /// A package manager driven through its CLI. Every method blocks (they
@@ -25,6 +27,12 @@ pub trait Backend: Send + Sync {
     }
     /// Full details for these exact names, in as few calls as possible.
     fn package_details(&self, names: &[String]) -> Vec<PackageInfo>;
+
+    /// Dependencies, license, and sizes, by package name, for these exact
+    /// names. Sources that can't report them cheaply return nothing.
+    fn package_extras(&self, _names: &[String]) -> HashMap<String, PackageExtras> {
+        HashMap::new()
+    }
 
     fn list_groups(&self) -> Vec<PackageGroupInfo> {
         Vec::new()

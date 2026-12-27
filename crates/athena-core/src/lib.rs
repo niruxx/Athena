@@ -11,7 +11,7 @@ pub mod process;
 pub mod progress;
 
 pub use backend::Backend;
-pub use package::{OperationResult, PackageGroupInfo, PackageInfo, RepositoryAddField, RepositoryInfo, TransactionPreview};
+pub use package::{OperationResult, PackageExtras, PackageGroupInfo, PackageInfo, RepositoryAddField, RepositoryInfo, TransactionPreview};
 pub use process::Command;
 
 /// The version shown in About, from Cargo.toml.

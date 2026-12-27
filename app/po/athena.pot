@@ -1,0 +1,3766 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Athena contributors
+# This file is distributed under the same license as the Athena package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Athena 5.0.0-rc1\n"
+"Report-Msgid-Bugs-To: https://github.com/niruxx/Athena/issues\n"
+"POT-Creation-Date: 2026-12-26 14:42-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: app/qml/Collections.qml:7
+msgctxt "@item application category"
+msgid "Audio & Video"
+msgstr ""
+
+#: app/qml/Collections.qml:8
+msgctxt "@item application category"
+msgid "Development"
+msgstr ""
+
+#: app/qml/Collections.qml:9
+msgctxt "@item application category"
+msgid "Education"
+msgstr ""
+
+#: app/qml/Collections.qml:10
+msgctxt "@item application category"
+msgid "Games"
+msgstr ""
+
+#: app/qml/Collections.qml:11
+msgctxt "@item application category"
+msgid "Graphics"
+msgstr ""
+
+#: app/qml/Collections.qml:12
+msgctxt "@item application category"
+msgid "Utilities"
+msgstr ""
+
+#: app/qml/Collections.qml:13
+msgctxt "@item application category"
+msgid "Internet"
+msgstr ""
+
+#: app/qml/Collections.qml:14
+msgctxt "@item application category"
+msgid "Office"
+msgstr ""
+
+#: app/qml/Collections.qml:15
+msgctxt "@item application category"
+msgid "Science"
+msgstr ""
+
+#: app/qml/Collections.qml:16
+msgctxt "@item application category"
+msgid "System"
+msgstr ""
+
+#: app/qml/Main.qml:79
+msgctxt "@title:window page, application"
+msgid "%1 — Athena"
+msgstr ""
+
+#: app/qml/Main.qml:132
+msgid "Athena can close once the running transaction has finished."
+msgstr ""
+
+#: app/qml/Main.qml:142 app/qml/dialogs/PreferencesDialog.qml:85
+msgctxt "@title"
+msgid "Home"
+msgstr ""
+
+#: app/qml/Main.qml:143 app/qml/dialogs/PreferencesDialog.qml:85
+#: app/qml/pages/DiscoverPage.qml:10
+msgctxt "@title"
+msgid "Discover"
+msgstr ""
+
+#: app/qml/Main.qml:144 app/qml/dialogs/PreferencesDialog.qml:85
+#: app/qml/pages/SearchPage.qml:10
+msgctxt "@title"
+msgid "Search"
+msgstr ""
+
+#: app/qml/Main.qml:145 app/qml/dialogs/PreferencesDialog.qml:86
+#: app/qml/pages/InstalledPage.qml:10
+msgctxt "@title"
+msgid "Installed"
+msgstr ""
+
+#: app/qml/Main.qml:146 app/qml/dialogs/PreferencesDialog.qml:86
+#: app/qml/pages/UpdatesPage.qml:13
+msgctxt "@title"
+msgid "Updates"
+msgstr ""
+
+#: app/qml/Main.qml:147 app/qml/dialogs/PreferencesDialog.qml:86
+#: app/qml/pages/HistoryPage.qml:13
+msgctxt "@title"
+msgid "History"
+msgstr ""
+
+#: app/qml/Main.qml:148 app/qml/dialogs/PreferencesDialog.qml:87
+#: app/qml/pages/RepositoriesPage.qml:12
+msgctxt "@title"
+msgid "Repositories"
+msgstr ""
+
+#: app/qml/Main.qml:149 app/qml/dialogs/PreferencesDialog.qml:87
+#: app/qml/pages/FlatpakPage.qml:13
+msgctxt "@title"
+msgid "Flatpak"
+msgstr ""
+
+#: app/qml/Main.qml:150 app/qml/dialogs/PreferencesDialog.qml:87
+#: app/qml/pages/SnapPage.qml:10
+msgctxt "@title"
+msgid "Snap"
+msgstr ""
+
+#: app/qml/Main.qml:151 app/qml/dialogs/PreferencesDialog.qml:88
+#: app/qml/pages/BuildToolsPage.qml:12
+msgctxt "@title"
+msgid "Mirrors & Build Tools"
+msgstr ""
+
+#: app/qml/Main.qml:152 app/qml/dialogs/PreferencesDialog.qml:88
+#: app/qml/pages/ToolsPage.qml:5
+msgctxt "@title"
+msgid "Tools"
+msgstr ""
+
+#: app/qml/Main.qml:153 app/qml/dialogs/PreferencesDialog.qml:88
+#: app/qml/pages/NewsPage.qml:24
+msgctxt "@title"
+msgid "News"
+msgstr ""
+
+#: app/qml/Main.qml:157
+msgctxt "@action:inmenu"
+msgid "Find"
+msgstr ""
+
+#: app/qml/Main.qml:164
+msgctxt "@action:inmenu"
+msgid "Reload"
+msgstr ""
+
+#: app/qml/Main.qml:173
+msgctxt "@action:inmenu"
+msgid "Preferences…"
+msgstr ""
+
+#: app/qml/Main.qml:180
+msgctxt "@action:inmenu"
+msgid "Close Window"
+msgstr ""
+
+#: app/qml/Main.qml:187
+msgctxt "@action:inmenu"
+msgid "Quit"
+msgstr ""
+
+#: app/qml/Main.qml:200
+msgctxt "@action:inmenu"
+msgid "Update Everything…"
+msgstr ""
+
+#: app/qml/Main.qml:207
+msgctxt "@action:inmenu"
+msgid "Check for Updates"
+msgstr ""
+
+#: app/qml/Main.qml:217
+msgctxt "@action:inmenu"
+msgid "Update Package Lists…"
+msgstr ""
+
+#: app/qml/Main.qml:220 app/qml/pages/RepositoriesPage.qml:22
+msgid "Update package lists"
+msgstr ""
+
+#: app/qml/Main.qml:220 app/qml/pages/RepositoriesPage.qml:22
+msgid "Downloads the current package lists from every source."
+msgstr ""
+
+#: app/qml/Main.qml:224
+msgctxt "@action:inmenu"
+msgid "Package Groups"
+msgstr ""
+
+#: app/qml/Main.qml:231
+msgctxt "@action:inmenu"
+msgid "Free Up Space"
+msgstr ""
+
+#: app/qml/Main.qml:237
+msgctxt "@action:inmenu"
+msgid "Backup & Restore"
+msgstr ""
+
+#: app/qml/Main.qml:243
+msgctxt "@action:inmenu"
+msgid "Export & Import"
+msgstr ""
+
+#: app/qml/Main.qml:249
+msgctxt "@action:inmenu"
+msgid "Snapshots"
+msgstr ""
+
+#: app/qml/Main.qml:255
+msgctxt "@action:inmenu"
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: app/qml/Main.qml:262
+msgctxt "@action:inmenu"
+msgid "Run First-Time Setup Again"
+msgstr ""
+
+#: app/qml/Main.qml:268
+msgctxt "@action:inmenu"
+msgid "Report an Issue…"
+msgstr ""
+
+#: app/qml/Main.qml:274
+msgctxt "@action:inmenu"
+msgid "About Athena"
+msgstr ""
+
+#: app/qml/Main.qml:308
+msgctxt "@title:menu"
+msgid "&Store"
+msgstr ""
+
+#: app/qml/Main.qml:321
+msgctxt "@title:menu"
+msgid "&Packages"
+msgstr ""
+
+#: app/qml/Main.qml:332
+msgctxt "@title:menu"
+msgid "&Tools"
+msgstr ""
+
+#: app/qml/Main.qml:344
+msgctxt "@title:menu"
+msgid "&Help"
+msgstr ""
+
+#: app/qml/Main.qml:366
+msgctxt "@title:group"
+msgid "Store"
+msgstr ""
+
+#: app/qml/Main.qml:367
+msgctxt "@title:group"
+msgid "Management"
+msgstr ""
+
+#: app/qml/Main.qml:368
+msgctxt "@title:group"
+msgid "Sources"
+msgstr ""
+
+#: app/qml/Main.qml:369
+msgctxt "@title:group"
+msgid "News"
+msgstr ""
+
+#: app/qml/Main.qml:403
+msgid "Athena %1 is available."
+msgstr ""
+
+#: app/qml/Main.qml:407
+msgctxt "@action:button"
+msgid "View Release"
+msgstr ""
+
+#: app/qml/Main.qml:420
+msgctxt "@info:progress"
+msgid "Looking for package managers…"
+msgstr ""
+
+#: app/qml/Main.qml:426
+msgid "No Package Manager Found"
+msgstr ""
+
+#: app/qml/Main.qml:427
+msgid ""
+"Athena works with pacman, DNF, APT, Flatpak, and Snap, and couldn't find any "
+"of them on this system."
+msgstr ""
+
+#: app/qml/Sidebar.qml:24
+msgctxt "@title:group accessible"
+msgid "Destinations"
+msgstr ""
+
+#: app/qml/Sidebar.qml:122
+msgctxt "accessible name: page, number"
+msgid "%1, %2"
+msgstr ""
+
+#: app/qml/Sidebar.qml:190
+msgctxt "@action:button"
+msgid "Expand sidebar"
+msgstr ""
+
+#: app/qml/Sidebar.qml:190
+msgctxt "@action:button"
+msgid "Collapse sidebar"
+msgstr ""
+
+#: app/qml/StatusBar.qml:32 app/qml/pages/DiscoverPage.qml:12
+msgid "Loading the catalog…"
+msgstr ""
+
+#: app/qml/StatusBar.qml:32 app/qml/pages/CollectionPage.qml:14
+#: app/qml/pages/DiscoverPage.qml:13
+msgid "%1 application"
+msgid_plural "%1 applications"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/StatusBar.qml:33 app/qml/pages/UpdatesPage.qml:15
+#: app/qml/pages/UpdatesPage.qml:154
+msgid "Checking for updates…"
+msgstr ""
+
+#: app/qml/StatusBar.qml:34
+msgid "Up to date"
+msgstr ""
+
+#: app/qml/StatusBar.qml:34 app/qml/pages/UpdatesPage.qml:15
+msgid "%1 update available"
+msgid_plural "%1 updates available"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/StatusBar.qml:31
+msgctxt "applications | updates"
+msgid "%1  |  %2"
+msgstr ""
+
+#: app/qml/StatusBar.qml:42
+msgid "%1 problem"
+msgid_plural "%1 problems"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/StatusBar.qml:45
+msgid "Some information couldn't be loaded"
+msgstr ""
+
+#: app/qml/StatusBar.qml:58
+msgctxt "step, percent"
+msgid "%1 (%2%)"
+msgstr ""
+
+#: app/qml/StatusBar.qml:60
+msgid "Completed: %1"
+msgstr ""
+
+#: app/qml/StatusBar.qml:60
+msgid "Stopped: %1"
+msgstr ""
+
+#: app/qml/StatusBar.qml:60
+msgid "Failed: %1"
+msgstr ""
+
+#: app/qml/StatusBar.qml:62
+msgid "Waiting for you: %1"
+msgstr ""
+
+#: app/qml/StatusBar.qml:79 app/qml/components/PackageInspector.qml:114
+#: app/qml/dialogs/VersionsDialog.qml:51 app/qml/pages/SnapshotsPage.qml:67
+msgid "Loading…"
+msgstr ""
+
+#: app/qml/StatusBar.qml:79
+msgid "Ready"
+msgstr ""
+
+#: app/qml/components/AppCollection.qml:29 app/qml/components/Dashboard.qml:91
+#: app/qml/components/Dashboard.qml:111
+msgctxt "@action:button"
+msgid "View all"
+msgstr ""
+
+#: app/qml/components/AppCollection.qml:32
+msgctxt "@action:button accessible"
+msgid "View all: %1"
+msgstr ""
+
+#: app/qml/components/AppPage.qml:48 app/qml/dialogs/SetupDialog.qml:162
+msgctxt "@action:button"
+msgid "Back"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:39
+msgid "This system"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:42
+msgctxt "@action:button"
+msgid "Update Everything…"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:55 app/qml/components/Dashboard.qml:78
+#: app/qml/components/Dashboard.qml:104 app/qml/pages/CleanupPage.qml:85
+#: app/qml/pages/DetailsPage.qml:98 app/qml/pages/FlatpakAppPage.qml:102
+msgid "Checking…"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:56 app/qml/pages/FlatpakPage.qml:16
+#: app/qml/pages/SnapPage.qml:12
+msgid "%1 installed"
+msgid_plural "%1 installed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/components/Dashboard.qml:57
+msgid "%1 update waiting for review"
+msgid_plural "%1 updates waiting for review"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/components/Dashboard.qml:57
+msgid "%1 pending update"
+msgid_plural "%1 pending updates"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/components/Dashboard.qml:56
+msgctxt "installed packages · updates"
+msgid "%1 · %2"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:60 app/qml/pages/CleanupPage.qml:107
+msgctxt "@action:button"
+msgid "Review…"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:60 app/qml/pages/UpdatesPage.qml:139
+msgctxt "@action:button"
+msgid "Update…"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:61
+msgctxt "@action:button accessible: action, source"
+msgid "%1 %2"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:68 app/qml/dialogs/VersionsDialog.qml:46
+msgid "Package cache"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:69 app/qml/pages/CleanupPage.qml:51
+msgid "Calculating…"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:70
+msgid "Up to %1"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:70 app/qml/pages/CleanupPage.qml:51
+#: app/qml/pages/CleanupPage.qml:97
+msgid "%1 unreadable path"
+msgid_plural "%1 unreadable paths"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/components/Dashboard.qml:72
+msgctxt "@action:button"
+msgid "Free Up Space…"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:77
+msgid "Latest snapshot"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:80
+msgctxt "@action:button"
+msgid "Snapshots…"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:89
+msgid "Recent activity"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:99
+msgctxt "date · source"
+msgid "%1 · %2"
+msgstr ""
+
+#: app/qml/components/Dashboard.qml:104
+msgid "No recent activity reported."
+msgstr ""
+
+#: app/qml/components/FeaturedApp.qml:81
+msgctxt "@title above the application of the day"
+msgid "Featured"
+msgstr ""
+
+#: app/qml/components/FeaturedApp.qml:103
+msgctxt "@action:button"
+msgid "View Details"
+msgstr ""
+
+#: app/qml/components/GroupCombo.qml:15
+msgid "All groups"
+msgstr ""
+
+#: app/qml/components/GroupCombo.qml:16
+msgctxt "@label"
+msgid "Package group"
+msgstr ""
+
+#: app/qml/components/GroupCombo.qml:40
+msgctxt "an installed group"
+msgid "%1 ✓"
+msgstr ""
+
+#: app/qml/components/InstallButton.qml:15
+#: app/qml/components/SelectionBar.qml:36 app/qml/pages/DetailsPage.qml:137
+#: app/src/transactions.cpp:113
+#, kde-format
+msgctxt "@action:button"
+msgid "Install"
+msgstr ""
+
+#: app/qml/components/InstallButton.qml:15 app/qml/pages/DetailsPage.qml:154
+#: app/qml/pages/FlatpakAppPage.qml:105 app/qml/pages/InstalledPage.qml:107
+msgctxt "@action:button"
+msgid "Open"
+msgstr ""
+
+#: app/qml/components/InstallButton.qml:15
+msgctxt "@info:status"
+msgid "Installed"
+msgstr ""
+
+#: app/qml/components/InstallButton.qml:19
+msgctxt "@action:button accessible name: action, application"
+msgid "%1: %2"
+msgstr ""
+
+#: app/qml/components/InstallButton.qml:37
+msgctxt "@action:inmenu %1 is a source, %2 a repository"
+msgid "%1 (%2)"
+msgstr ""
+
+#: app/qml/components/LoadingState.qml:5
+msgctxt "@info:progress"
+msgid "Loading…"
+msgstr ""
+
+#: app/qml/components/NoCatalog.qml:12
+msgid "No application catalog"
+msgstr ""
+
+#: app/qml/components/NoCatalog.qml:13
+msgid ""
+"Install your distribution's catalog data to browse applications. Searching "
+"packages works without it."
+msgstr ""
+
+#: app/qml/components/NoCatalog.qml:16
+msgctxt "@action:button"
+msgid "Install Catalog Support…"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:44
+msgid "Nothing selected"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:45
+msgid "Select a package to see its details."
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:99
+#: app/qml/dialogs/PreferencesDialog.qml:149
+#: app/qml/pages/BuildToolsPage.qml:70 app/qml/pages/DetailsPage.qml:100
+#: app/qml/pages/DetailsPage.qml:322 app/qml/pages/DiscoverPage.qml:81
+#: app/qml/pages/GroupPage.qml:34 app/qml/pages/GroupPage.qml:78
+#: app/qml/pages/GroupsPage.qml:59 app/qml/pages/SearchPage.qml:113
+msgid "Installed"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:100
+msgid "New version"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:101
+msgid "Category"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:102
+#: app/qml/pages/DetailsPage.qml:330
+msgid "License"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:103
+#: app/qml/pages/DetailsPage.qml:324
+msgid "Source"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:104
+#: app/qml/pages/DetailsPage.qml:325 app/qml/pages/DiscoverPage.qml:86
+#: app/qml/pages/SearchPage.qml:117
+msgid "Repository"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:105
+#: app/qml/pages/DetailsPage.qml:327 app/qml/pages/DiscoverPage.qml:92
+#: app/qml/pages/SearchPage.qml:124
+msgid "Architecture"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:106
+#: app/qml/pages/DetailsPage.qml:328
+msgid "Download size"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:107
+#: app/qml/pages/DetailsPage.qml:329
+msgid "Installed size"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:108
+#: app/qml/pages/DetailsPage.qml:335
+msgid "Website"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:111
+msgid "Changes"
+msgstr ""
+
+#: app/qml/components/PackageInspector.qml:114
+msgid "This source doesn't provide release notes for this version."
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:22
+msgctxt "@action:inmenu"
+msgid "Details"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:27
+msgctxt "@action:inmenu"
+msgid "Open"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:34
+msgctxt "@action:inmenu"
+msgid "Install…"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:40
+msgctxt "@action:inmenu"
+msgid "Install From…"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:47
+msgctxt "@action:inmenu pacman can't update single packages"
+msgid "Update System…"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:47
+msgctxt "@action:inmenu"
+msgid "Update…"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:53 app/qml/pages/DetailsPage.qml:192
+msgctxt "@action:inmenu"
+msgid "Reinstall…"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:59 app/qml/pages/DetailsPage.qml:193
+msgctxt "@action:inmenu"
+msgid "Download…"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:64
+msgctxt "@action:inmenu"
+msgid "Remove…"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:71 app/qml/pages/DetailsPage.qml:198
+msgctxt "@action:inmenu"
+msgid "Copy Name"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:76
+msgctxt "@action:inmenu"
+msgid "Deselect"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:76
+msgctxt "@action:inmenu"
+msgid "Select"
+msgstr ""
+
+#: app/qml/components/PackageMenu.qml:82
+msgctxt "@action:inmenu"
+msgid "Clear All Selected"
+msgstr ""
+
+#: app/qml/components/PackageTable.qml:62 app/qml/pages/UpdatesPage.qml:69
+msgctxt "@option:check"
+msgid "Select all"
+msgstr ""
+
+#: app/qml/components/PackageTable.qml:78
+msgid "Sorted, descending"
+msgstr ""
+
+#: app/qml/components/PackageTable.qml:78
+msgid "Sorted, ascending"
+msgstr ""
+
+#: app/qml/components/PackageTable.qml:198
+msgctxt "@option:check"
+msgid "Select %1"
+msgstr ""
+
+#: app/qml/components/SelectionBar.qml:30 app/qml/pages/GroupPage.qml:17
+#: app/qml/pages/InstalledPage.qml:13 app/qml/pages/MissingPackagesPage.qml:17
+#: app/qml/pages/SearchPage.qml:13 app/qml/pages/UpdatesPage.qml:17
+msgid "%1 package selected"
+msgid_plural "%1 packages selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/components/SelectionBar.qml:42 app/qml/pages/DetailsPage.qml:146
+#: app/src/transactions.cpp:128 app/src/transactions.cpp:175
+#, kde-format
+msgctxt "@action:button"
+msgid "Update"
+msgstr ""
+
+#: app/qml/components/SelectionBar.qml:48 app/qml/pages/UpdatesPage.qml:84
+msgctxt "@action:button"
+msgid "Download…"
+msgstr ""
+
+#: app/qml/components/SelectionBar.qml:53
+#: app/qml/dialogs/PreferencesDialog.qml:151
+#: app/qml/pages/BuildToolsPage.qml:78 app/qml/pages/DetailsPage.qml:163
+#: app/qml/pages/FlatpakPage.qml:87 app/qml/pages/InstalledPage.qml:119
+#: app/qml/pages/UpdatesPage.qml:90
+msgctxt "@action:button"
+msgid "Remove…"
+msgstr ""
+
+#: app/qml/components/SelectionBar.qml:59
+msgctxt "@action:button"
+msgid "Clear All Selected"
+msgstr ""
+
+#: app/qml/components/SelectionBar.qml:64
+msgctxt "@info:tooltip action, shortcut"
+msgid "%1 (%2)"
+msgstr ""
+
+#: app/qml/components/SourceCombo.qml:16
+msgctxt "@item:inlistbox"
+msgid "All sources"
+msgstr ""
+
+#: app/qml/components/SourceCombo.qml:18
+msgctxt "@label"
+msgid "Source"
+msgstr ""
+
+#: app/qml/dialogs/AboutDialog.qml:9
+msgctxt "@title:window"
+msgid "About Athena"
+msgstr ""
+
+#: app/qml/dialogs/AboutDialog.qml:21 app/src/application.cpp:35
+#, kde-format
+msgid "Every package manager on your system, in one place"
+msgstr ""
+
+#: app/qml/dialogs/AboutDialog.qml:26
+msgid "Free software under the GNU GPL, version 3 or later"
+msgstr ""
+
+#: app/qml/dialogs/AddRepositoryDialog.qml:15
+msgctxt "@title:window"
+msgid "Add a %1 Repository"
+msgstr ""
+
+#: app/qml/dialogs/AddRepositoryDialog.qml:22
+msgid "Repository added"
+msgstr ""
+
+#: app/qml/dialogs/AddRepositoryDialog.qml:31
+msgid "Couldn't add it: %1"
+msgstr ""
+
+#: app/qml/dialogs/AddRepositoryDialog.qml:52
+msgid ""
+"Only add repositories you trust: their packages run with full access to your "
+"system."
+msgstr ""
+
+#: app/qml/dialogs/AddRepositoryDialog.qml:60
+msgctxt "@action:button"
+msgid "Add"
+msgstr ""
+
+#: app/qml/dialogs/AddRepositoryDialog.qml:66
+#: app/qml/dialogs/AurReviewDialog.qml:195
+#: app/qml/dialogs/DownloadDialog.qml:36 app/qml/dialogs/PreviewDialog.qml:38
+#: app/qml/dialogs/TransactionDialog.qml:166
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr ""
+
+#: app/qml/dialogs/AppDialog.qml:37 app/qml/dialogs/MirrorDialog.qml:50
+#: app/qml/dialogs/TransactionDialog.qml:188
+msgctxt "@action:button"
+msgid "Close"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:31
+msgctxt "@title:window"
+msgid "Review AUR Build Files"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:76
+msgid "Fetching build files and resolving AUR dependencies…"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:83
+msgid "AUR Build Tools Required"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:84
+msgid "Install base-devel and git, then try again."
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:86
+msgctxt "@action:button"
+msgid "Install Build Tools…"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:100
+msgid "Could Not Prepare the Build"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:108
+msgid ""
+"Review every file, including dependencies. Your edits only affect this "
+"build. Build scripts run as your user; installing asks for authorization."
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:115
+msgctxt "package / file"
+msgid "%1 / %2"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:115
+msgid "(dependency)"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:118
+#: app/qml/dialogs/BuildFilesDialog.qml:38
+msgid "File"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:122
+msgid "%1 of %2 files reviewed"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:134
+#: app/qml/dialogs/BuildFilesDialog.qml:42
+msgid "File contents"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:152
+msgid "Review these lines carefully:"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:153
+msgid ""
+"No known risk patterns found. This does not establish that the script is "
+"safe."
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:157
+msgid "Changes from the last approved copy"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:159
+msgid "Changes since the last approval"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:160
+msgid "No previously approved copy. Review the complete file above."
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:176
+msgctxt "@action:button"
+msgid "Reviewed"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:176
+msgctxt "@action:button"
+msgid "Mark This File Reviewed"
+msgstr ""
+
+#: app/qml/dialogs/AurReviewDialog.qml:189
+msgctxt "@action:button"
+msgid "Approve and Build"
+msgstr ""
+
+#: app/qml/dialogs/BuildFilesDialog.qml:14
+msgctxt "@title:window"
+msgid "Build Files of %1"
+msgstr ""
+
+#: app/qml/dialogs/BuildFilesDialog.qml:22
+msgid "Fetching build files without running them…"
+msgstr ""
+
+#: app/qml/dialogs/BuildFilesDialog.qml:29
+msgid "Could Not Fetch Build Files"
+msgstr ""
+
+#: app/qml/dialogs/DownloadDialog.qml:13
+msgctxt "@title:window"
+msgid "Download Packages"
+msgstr ""
+
+#: app/qml/dialogs/DownloadDialog.qml:15
+msgid ""
+"Include dependencies? Flatpak downloads into its own cache; other sources "
+"use the folder you choose."
+msgstr ""
+
+#: app/qml/dialogs/DownloadDialog.qml:20
+msgctxt "@title:window"
+msgid "Download to Folder"
+msgstr ""
+
+#: app/qml/dialogs/DownloadDialog.qml:28
+msgctxt "@action:button"
+msgid "Packages Only…"
+msgstr ""
+
+#: app/qml/dialogs/DownloadDialog.qml:32
+msgctxt "@action:button"
+msgid "Include Dependencies…"
+msgstr ""
+
+#: app/qml/dialogs/MirrorDialog.qml:11
+msgctxt "@title:window"
+msgid "Mirror Ranking Preview"
+msgstr ""
+
+#: app/qml/dialogs/MirrorDialog.qml:18
+msgid "Ranking mirrors…"
+msgstr ""
+
+#: app/qml/dialogs/MirrorDialog.qml:25
+msgid "Could Not Rank Mirrors"
+msgstr ""
+
+#: app/qml/dialogs/MirrorDialog.qml:31
+msgid "Mirror list"
+msgstr ""
+
+#: app/qml/dialogs/MirrorDialog.qml:40
+msgctxt "@action:button"
+msgid "Save Mirror List…"
+msgstr ""
+
+#: app/qml/dialogs/MirrorDialog.qml:46
+msgid "Save the ranked mirrors?"
+msgstr ""
+
+#: app/qml/dialogs/MirrorDialog.qml:46
+msgid "The existing mirror list is backed up first."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:15
+msgctxt "@title:window"
+msgid "Preferences"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:43
+msgctxt "@title:tab"
+msgid "General"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:44
+msgctxt "@title:tab"
+msgid "Transactions"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:45
+msgctxt "@title:tab"
+msgid "Sources"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:46
+msgctxt "@title:tab"
+msgid "Background"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:68
+msgid "Appearance"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:70 app/qml/dialogs/SetupDialog.qml:123
+#: app/qml/dialogs/SetupDialog.qml:128
+msgid "Colors"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:71
+msgid "Fonts, icons and controls always follow your desktop."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:73 app/qml/dialogs/SetupDialog.qml:126
+msgid "Follow System"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:73 app/qml/dialogs/SetupDialog.qml:126
+msgid "Light"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:73 app/qml/dialogs/SetupDialog.qml:126
+msgid "Dark"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:73 app/qml/dialogs/SetupDialog.qml:126
+msgid "Athena"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:75
+msgid "Compact rows"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:76
+msgid "Show architecture"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:77
+msgid "Show size"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:80
+msgid "Everyday use"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:82
+msgid "Start on page"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:91
+msgid "Check for Athena updates on startup"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:94
+msgid "Support"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:96
+msgid "Report an issue"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:97
+msgctxt "@action:button"
+msgid "Open GitHub"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:103
+msgid "Running"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:104
+#: app/qml/dialogs/SetupDialog.qml:132
+msgid "Close the progress window when a change succeeds"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:106
+msgid "Run transactions without asking"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:107
+msgid "AUR build reviews, unread Arch news and deleting files always ask."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:111
+msgid "Take one system snapshot before each transaction batch"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:112
+msgid "Needs Snapper or Timeshift. Without one, transactions won't start."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:117 app/qml/pages/HistoryPage.qml:104
+msgid "Log"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:119
+#: app/qml/dialogs/PreferencesDialog.qml:124
+msgid "Log folder"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:120
+msgid "Leave empty to keep no log."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:128
+msgctxt "@action:button"
+msgid "Choose…"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:132
+msgid "Logging level"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:134
+msgid "Only failures"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:134
+msgid "Results"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:134
+msgid "Everything"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:140
+msgid "Package sources"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:141
+msgid "Restart Athena after changing source support."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:148
+msgid "%1 support"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:149
+#: app/qml/pages/BuildToolsPage.qml:70 app/qml/pages/DetailsPage.qml:100
+#: app/qml/pages/DiscoverPage.qml:81 app/qml/pages/GroupPage.qml:34
+#: app/qml/pages/SearchPage.qml:113
+msgid "Not installed"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:151
+#: app/qml/dialogs/VersionsDialog.qml:27
+msgctxt "@action:button"
+msgid "Install…"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:157
+msgid "Remove %1 support?"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:157
+msgid "Install %1 support?"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:158
+msgid ""
+"The system package manager changes source support. Restart Athena afterwards."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:163
+msgid "Show Flatpak"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:163
+#: app/qml/dialogs/PreferencesDialog.qml:164
+msgid "In navigation and search. Applies after a restart."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:164
+msgid "Show Snap"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:165
+#: app/qml/dialogs/SetupDialog.qml:111
+msgid "Arch User Repository"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:165
+msgid "Every build requires a review. Applies after a restart."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:168
+msgid "Metadata"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:170
+msgid "DNF metadata expiry"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:171
+msgid "In hours. Applies after a restart."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:172
+msgid "DNF metadata expiry in hours"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:176
+msgctxt "@action:button"
+msgid "Run First-Time Setup Again"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:183
+msgid "Update checks"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:185
+msgid "Check package updates in the background"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:186
+msgid ""
+"Asks your desktop for permission and starts at login. Closing Athena keeps "
+"checks running; Quit stops them."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:190
+msgid "Check interval"
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:191
+msgid "In minutes."
+msgstr ""
+
+#: app/qml/dialogs/PreferencesDialog.qml:192
+msgid "Check interval in minutes"
+msgstr ""
+
+#: app/qml/dialogs/PreviewDialog.qml:20
+msgid "Review the exact changes below before continuing."
+msgstr ""
+
+#: app/qml/dialogs/ScreenshotDialog.qml:15
+msgctxt "@title:window"
+msgid "Screenshot %1 of %2"
+msgstr ""
+
+#: app/qml/dialogs/ScreenshotDialog.qml:34
+msgctxt "@action:button"
+msgid "Previous"
+msgstr ""
+
+#: app/qml/dialogs/ScreenshotDialog.qml:41
+msgctxt "@action:button"
+msgid "Next"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:27
+msgid "Configure package sources"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:27
+msgid "Restart Athena afterwards to detect the new sources."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:37
+msgctxt "@title:window"
+msgid "Welcome to Athena"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:69
+msgid ""
+"One place for every package on your system: your distribution, Flatpak and "
+"Snap together."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:82
+msgid "Discover and search everywhere"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:82
+msgid ""
+"Browse apps with sizes and sources, or search every package manager at once."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:83
+msgid "Updates in one place"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:83
+msgid ""
+"See every pending update by source, then update everything or just what you "
+"choose."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:84
+msgid "Safe by default"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:84
+msgid ""
+"Every change is previewed first, AUR builds are reviewed, and Flatpak "
+"permissions are yours to edit."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:88
+msgid "Choose your sources"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:90
+msgid ""
+"Your distribution's package manager is detected automatically. Installing "
+"another source asks for your password."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:97
+msgid "Sandboxed desktop apps from Flathub, with permissions you control."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:104
+msgid "Canonical's app store. Only shown in Athena when snapd is installed."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:112
+msgid ""
+"Community packages. Every build is reviewed before it runs. Applies after a "
+"restart."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:119
+msgid "Make it yours"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:120
+msgid "A few common choices. Everything else is in Preferences."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:133
+msgid "Check for updates in the background"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:133
+msgid "Get notified about pending updates while Athena is closed."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:134
+msgid "Check for Athena releases"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:134
+msgid "Show a banner when a new version of Athena is out."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:138
+msgid "Ready to go"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:139
+msgid ""
+"Finish applies these choices. Anything that installs software asks for your "
+"password first."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:147
+msgid "Will be installed"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:147
+msgid "Will be removed"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:147
+msgid "Already set up"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:147
+msgid "Not used"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:151
+msgid "Restart Athena"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:151
+msgid "New sources are detected the next time Athena starts."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:157
+msgctxt "@action:button"
+msgid "Skip"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:168
+msgctxt "@action:button"
+msgid "Get Started"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:168
+msgctxt "@action:button"
+msgid "Finish Setup"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:168 app/qml/pages/SnapshotsPage.qml:36
+#: app/src/transactions.cpp:238 app/src/transactions.cpp:247
+#: app/src/transactions.cpp:261
+#, kde-format
+msgctxt "@action:button"
+msgid "Continue"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:9
+msgctxt "@title:window"
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:14
+msgid "Find on this page"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:14
+msgid "Reload"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:14
+msgid "Go to Home, Discover, Search, Installed, Updates, History"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:15
+msgctxt "key"
+msgid "Space"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:15
+msgid "Select the current package"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:15
+msgctxt "key"
+msgid "Enter"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:15
+msgid "Open the current package"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:15
+msgid "Select all in a table"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:15
+msgid "Clear all selected"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:16
+msgctxt "key"
+msgid "Escape"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:16
+msgid "Go back"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:16
+msgid "Preferences"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:16
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:16
+msgid "Close the window"
+msgstr ""
+
+#: app/qml/dialogs/ShortcutsDialog.qml:16 app/src/background.cpp:142
+#, kde-format
+msgid "Quit"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:18
+msgid "Check Arch News Before Updating"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:43
+msgid ""
+"Arch news couldn't be checked. Try again later, or update anyway.\n"
+"\n"
+"%1"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:44
+msgid "Read these notices before a full system update:"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:69
+msgid ""
+"This updates every pacman package. Arch Linux doesn't support updating only "
+"some of them."
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:75
+msgid ""
+"%1 system update is pending. Updating first avoids mixing old and new "
+"packages."
+msgid_plural ""
+"%1 system updates are pending. Updating first avoids mixing old and new "
+"packages."
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/dialogs/TransactionDialog.qml:80
+msgid "Afterwards you'll review the build files of these AUR packages: %1"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:85
+msgid "You may be asked for your password."
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:91
+msgid "Commands:"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:92
+msgid "What will change"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:101
+msgid "Completed successfully"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:102
+msgid ""
+"Stopped after the running step, as you asked. Steps that had already "
+"finished stay applied."
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:103
+msgid "Failed. See the output below."
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:108
+msgid "Stopping after this step: %1"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:121
+msgid "Output"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:143
+msgctxt "@action:button"
+msgid "Read First"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:152
+msgctxt "@action:button"
+msgid "Update Anyway"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:174
+msgctxt "@action:button"
+msgid "Stop After This Step"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:181
+msgctxt "@action:button"
+msgid "Copy Output"
+msgstr ""
+
+#: app/qml/dialogs/TransactionDialog.qml:188 app/qml/pages/SnapAppPage.qml:102
+msgctxt "@action:button"
+msgid "Hide"
+msgstr ""
+
+#: app/qml/dialogs/VersionsDialog.qml:14
+msgctxt "@title:window"
+msgid "Other Versions of %1"
+msgstr ""
+
+#: app/qml/dialogs/VersionsDialog.qml:25
+msgctxt "architecture · file"
+msgid "%1 · %2"
+msgstr ""
+
+#: app/qml/dialogs/VersionsDialog.qml:28
+msgctxt "@action:button"
+msgid "Install version %1"
+msgstr ""
+
+#: app/qml/dialogs/VersionsDialog.qml:32
+msgid "Install %1 %2?"
+msgstr ""
+
+#: app/qml/dialogs/VersionsDialog.qml:33
+msgid ""
+"Pacman resolves this package's dependencies. An older version may be "
+"incompatible with the rest of the system."
+msgstr ""
+
+#: app/qml/dialogs/VersionsDialog.qml:47
+msgid "Installing an older version can require matching older dependencies."
+msgstr ""
+
+#: app/qml/dialogs/VersionsDialog.qml:51
+msgid "No cached versions found."
+msgstr ""
+
+#: app/qml/dialogs/VersionsDialog.qml:55
+msgid "Arch Linux Archive"
+msgstr ""
+
+#: app/qml/dialogs/VersionsDialog.qml:57
+msgid "Loading archive…"
+msgstr ""
+
+#: app/qml/dialogs/VersionsDialog.qml:57
+msgctxt "@action:button"
+msgid "Load Archive Versions"
+msgstr ""
+
+#: app/qml/dialogs/VersionsDialog.qml:64
+msgid "No archive versions found. Check your connection."
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:17
+msgctxt "@title"
+msgid "Backup & Restore"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:24
+msgid "Backup saved. %1 link or special file skipped."
+msgid_plural "Backup saved. %1 links or special files skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/BackupPage.qml:31
+msgid "Restore these files?"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:32
+msgid "%1 files · %2 to replace"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:33
+msgid "%1 package choice is included."
+msgid_plural "%1 package choices are included."
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/BackupPage.qml:34
+msgid "Skipped when backed up: %1"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:35
+msgctxt "@action:button"
+msgid "Restore"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:41
+msgid "Restored %1 file."
+msgid_plural "Restored %1 files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/BackupPage.qml:51
+msgctxt "@title:window"
+msgid "Save Compressed Backup"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:54 app/qml/pages/BackupPage.qml:70
+msgid "Compressed backups (*.tar.gz)"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:59
+msgctxt "@title:window"
+msgid "Choose Where to Put the Backup Folder"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:69
+msgctxt "@title:window"
+msgid "Open Compressed Backup"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:70 app/qml/pages/TransferPage.qml:25
+msgid "All files (*)"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:75
+msgctxt "@title:window"
+msgid "Open Backup Folder"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:80
+msgid "Create a backup"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:81
+msgid ""
+"Choose configuration folders and Flatpak app data. Close apps first for a "
+"consistent copy. Links and special files are skipped and reported; backups "
+"may contain secrets, so store them securely. The app list of your enabled "
+"sources is included."
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:91
+msgid "Looking for folders…"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:94
+msgid "Save selected files"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:95
+msgid ""
+"Backups never overwrite an existing path. Plain copies are saved in a new "
+"timestamped folder; compressed copies use .tar.gz."
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:97
+msgid "Saving…"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:97
+msgid "%1 folder selected"
+msgid_plural "%1 folders selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/BackupPage.qml:99
+msgctxt "@action:button"
+msgid "Compressed Backup…"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:100
+msgctxt "@action:button"
+msgid "Plain Folder Copy…"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:104
+msgid "Restore a backup"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:105
+msgid ""
+"All paths and replacements are shown first. Close affected applications "
+"before restoring."
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:107 app/qml/pages/DetailsPage.qml:301
+msgid "Files"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:108
+msgid "Restore files into your home directory. This doesn't install packages."
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:110 app/qml/pages/BackupPage.qml:117
+msgctxt "@action:button"
+msgid "From Compressed Backup…"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:111 app/qml/pages/BackupPage.qml:118
+msgctxt "@action:button"
+msgid "From Folder…"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:114
+msgid "Apps"
+msgstr ""
+
+#: app/qml/pages/BackupPage.qml:115
+msgid "Choose missing apps to install without restoring files."
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:16
+msgid "Repository mirrors"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:19
+msgid "Rank mirrors"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:20
+msgid ""
+"Compare download performance and review the proposed mirror list before "
+"saving it."
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:22
+msgctxt "@action:button"
+msgid "Preview…"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:26
+msgid "Fastest DNF mirror"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:27
+msgid "Let DNF select a mirror based on connection speed."
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:30 app/qml/pages/SnapAppPage.qml:65
+msgctxt "@action:button"
+msgid "Enable…"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:32
+msgid "Enable the fastest mirror?"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:32
+msgid "Saves DNF's fastestmirror option."
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:38
+msgid "Inspect package sources"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:39
+msgid "Read build files without executing them."
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:41
+msgid "Build files"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:42
+msgid "Open a package's PKGBUILD and accompanying sources."
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:46
+msgid "Package name"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:50
+msgctxt "@option:check"
+msgid "From the AUR"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:53
+msgctxt "@action:button"
+msgid "View…"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:61
+msgid "Optional AUR helpers"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:62
+msgid ""
+"Athena reviews and builds packages directly with makepkg. Helpers are "
+"separate from that."
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:73
+msgctxt "@action:button"
+msgid "Review Update…"
+msgstr ""
+
+#: app/qml/pages/BuildToolsPage.qml:73
+msgctxt "@action:button"
+msgid "Review and Install…"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:13
+msgctxt "@title"
+msgid "Free Up Space"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:25 app/qml/pages/DiscoverPage.qml:43
+#: app/qml/pages/FlatpakPage.qml:38 app/qml/pages/HistoryPage.qml:36
+#: app/qml/pages/HomePage.qml:74 app/qml/pages/InstalledPage.qml:18
+#: app/qml/pages/NewsPage.qml:35 app/qml/pages/RepositoriesPage.qml:25
+#: app/qml/pages/SnapPage.qml:22
+msgctxt "@action:button"
+msgid "Reload"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:33
+msgid "Deleted %1 file."
+msgid_plural "Deleted %1 files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/CleanupPage.qml:43
+msgid "Packages"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:44
+msgid ""
+"Cache sizes are upper bounds: retained versions and unreadable files affect "
+"how much is freed. pacman keeps cached versions its cleanup policy still "
+"needs."
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:50
+msgid "%1 cache"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:51
+msgid "Nothing to clean"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:60
+msgctxt "@action:button"
+msgid "Clean…"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:64
+msgid "Clean package cache?"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:64
+msgid "Up to %1 of cached downloads. Installed packages stay installed."
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:65
+msgctxt "@action:button"
+msgid "Clean"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:65
+msgid "Clean package cache"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:75
+msgid "%1 unused dependencies"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:76
+msgid "Shows the package manager's removal plan before removing anything."
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:80
+msgid "Remove unused dependencies?"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:80 app/src/transactions.cpp:118
+#, kde-format
+msgctxt "@action:button"
+msgid "Remove"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:81
+msgid "Remove unused dependencies"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:85
+msgctxt "@action:button"
+msgid "Inspect…"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:97
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/CleanupPage.qml:101
+msgid "Permanently delete these files?"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:102
+msgid "%1 file, %2"
+msgid_plural "%1 files, %2"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/CleanupPage.qml:102
+msgid ""
+"Files changed after this preview are refused. Empty directories are left in "
+"place."
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:103 app/qml/pages/FlatpakAppPage.qml:115
+#: app/qml/pages/FlatpakPage.qml:92
+msgctxt "@action:button"
+msgid "Delete"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:114
+msgid "Your files"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:115
+msgid ""
+"Only regular files you own are included. Close apps first: caches may be in "
+"use. Temporary files must be older than seven days."
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:117
+msgid "Measuring…"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:120
+msgid "Worth a second look"
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:121
+msgid ""
+"Trash, history and recent-file lists may contain things you want to keep. "
+"Nothing is selected automatically."
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:33
+msgid "Loading details…"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:99
+msgid "Update available: %1"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:124
+msgctxt "@label"
+msgid "Install from"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:125
+msgid "Where to install it from"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:146 app/qml/pages/UpdatesPage.qml:139
+msgctxt "@action:button"
+msgid "Update System…"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:171 app/qml/pages/DetailsPage.qml:181
+msgctxt "@action:button"
+msgid "More"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:194
+msgctxt "@action:inmenu"
+msgid "Other Versions…"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:195
+msgctxt "@action:inmenu"
+msgid "View Build Files…"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:196
+msgctxt "@action:inmenu"
+msgid "Edit Permissions and Data…"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:197
+msgctxt "@action:inmenu"
+msgid "Manage Snap…"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:209
+msgid "Screenshots"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:228
+msgid "Screenshot %1"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:266
+msgid "Description"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:279
+msgid "no date"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:279
+msgctxt "version, date"
+msgid "What's new in %1 (%2)"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:291
+msgid "Sandbox access"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:292
+msgid "What this Flatpak can reach outside its sandbox."
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:294
+msgctxt "@action:button"
+msgid "Edit Permissions…"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:301
+msgid "Network and shared resources"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:301 app/qml/pages/FlatpakAppPage.qml:122
+msgid "Display, sound and services"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:301 app/qml/pages/FlatpakAppPage.qml:123
+msgid "Devices"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:301
+msgid "Session services"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:301
+msgid "System services"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:305
+msgid "Broad access"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:320
+msgid "Information"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:321
+msgid "Package"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:323
+msgid "Available"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:326
+msgid "Branch"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:331
+msgid "Developer"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:332
+msgid "Maintainer"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:333
+msgid "Built"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:334
+msgid "Groups"
+msgstr ""
+
+#: app/qml/pages/DetailsPage.qml:336
+msgid "Depends on"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:13
+msgid "%1 of %2 applications"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:31
+msgctxt "@action:button"
+msgid "More filters"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:38 app/qml/pages/HomePage.qml:79
+msgctxt "@action:button"
+msgid "Show as list"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:38 app/qml/pages/HomePage.qml:79
+msgctxt "@action:button"
+msgid "Show as grid"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:53
+msgid "Filter applications…"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:68
+msgctxt "@label"
+msgid "Sort by"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:69
+msgctxt "@item sort by"
+msgid "Name"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:69
+msgctxt "@item sort by"
+msgid "Recently updated"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:69
+msgctxt "@item sort by"
+msgid "Size"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:80 app/qml/pages/SearchPage.qml:112
+msgctxt "@label"
+msgid "Install state"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:81 app/qml/pages/SearchPage.qml:113
+msgid "Installed or not"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:85
+msgid "Repository, such as extra or flathub"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:91
+msgid "Architecture, such as x86_64"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:106 app/qml/pages/GroupPage.qml:78
+msgid "All"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:140
+msgid "No applications match"
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:141
+msgid "Try other filters, or search all packages."
+msgstr ""
+
+#: app/qml/pages/DiscoverPage.qml:143
+msgctxt "@action:button"
+msgid "Search All Packages"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:15 app/qml/pages/FlatpakAppPage.qml:121
+msgid "Network"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:15
+msgid "Access the internet and local network"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:16
+msgid "IPC"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:16
+msgid "Share host interprocess communication"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:17
+msgid "Wayland"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:17
+msgid "Display windows using Wayland"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:18
+msgid "X11"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:18
+msgid "Access the X server, including other X11 windows"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:19
+msgid "X11 fallback"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:19
+msgid "Use X11 when Wayland is unavailable"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:20
+msgid "Audio"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:20
+msgid "Play and record audio"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:21
+msgid "Session bus"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:21
+msgid "Unrestricted session D-Bus access"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:22
+msgid "System bus"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:22
+msgid "Unrestricted system D-Bus access"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:23
+msgid "SSH agent"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:23
+msgid "Access the SSH authentication agent"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:24
+msgid "GPG agent"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:24
+msgid "Access the GPG agent"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:25
+msgid "Smart cards"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:25
+msgid "Access smart-card readers"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:26
+msgid "Printing"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:26
+msgid "Access the print server"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:27
+msgid "GPU"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:27
+msgid "Access graphics acceleration devices"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:28
+msgid "All devices"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:28
+msgid "Access all host devices"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:29
+msgid "Virtual machines"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:29
+msgid "Access hardware virtualization"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:30
+msgid "Shared memory devices"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:30
+msgid "Access shared-memory devices"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:31
+msgid "Development"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:31
+msgid "Permit debugging and tracing"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:32
+msgid "Multiple architectures"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:32
+msgid "Run binaries for other architectures"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:33
+msgid "Bluetooth"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:33
+msgid "Access Bluetooth sockets"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:34
+msgid "CAN bus"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:34
+msgid "Access CAN bus sockets"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:35
+msgid "Private shared memory"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:35
+msgid "Use private application shared memory"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:44
+msgid "Permission reported by Flatpak"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:65
+msgid "Could not change permissions: %1"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:72 app/qml/pages/FlatpakPage.qml:32
+msgid "Application data removed."
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:78
+msgctxt "@action:button"
+msgid "Reset Overrides…"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:81
+msgid "Reset permissions of %1?"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:81
+msgid ""
+"Removes every permission change you made for this app and returns to what "
+"its developer asked for."
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:82
+msgctxt "@action:button"
+msgid "Reset"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:88
+msgid "Could not read permissions: %1"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:93
+msgid ""
+"Changes are saved as user overrides. Restart the application to apply them."
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:99
+msgid "Application data"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:101
+msgid "Data folder"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:102
+msgctxt "path · size"
+msgid "%1 · %2"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:110
+msgctxt "@action:button"
+msgid "Clear…"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:113
+msgid "Delete data of %1?"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:114
+msgid ""
+"Permanently removes this app's saved files and settings. Close the app first."
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:121
+msgid "Internet and interprocess communication"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:122
+msgid "Sockets the app can connect to"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:123
+msgid "Hardware the app can open"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:124
+msgid "Advanced"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:124
+msgid "Low-level sandbox features"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:137
+msgctxt "explanation, warning"
+msgid "%1. Broad access outside the sandbox."
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:148
+msgid "Folders, services and environment"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:149
+msgid ""
+"Folders like ~/Documents or home:ro, D-Bus names, and environment variables."
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:160
+msgctxt "@action:button"
+msgid "Revoke"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:161
+msgctxt "@action:button"
+msgid "Revoke %1"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:170
+msgid "Folder"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:170
+msgid "Session service: talk"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:170
+msgid "Session service: own"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:171
+msgid "System service: talk"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:171
+msgid "System service: own"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:171
+msgid "Environment variable"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:173
+msgid "Grant access"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:179
+msgid "Kind of access"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:184
+msgid "Value"
+msgstr ""
+
+#: app/qml/pages/FlatpakAppPage.qml:190
+msgctxt "@action:button"
+msgid "Grant"
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:17
+msgid "%1 of app data"
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:18
+msgid "%1 with custom permissions"
+msgid_plural "%1 with custom permissions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/FlatpakPage.qml:49
+msgid "Installed applications"
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:55
+msgid "%1 of data"
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:55 app/qml/pages/FlatpakPage.qml:78
+msgid "Custom permissions"
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:65
+msgid "No Flatpak applications installed"
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:66
+msgid "Install apps from Discover or Search."
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:70
+msgid "Leftovers from removed applications"
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:71
+msgid ""
+"Files and permissions that stayed behind when an application was removed."
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:83
+msgctxt "@action:button"
+msgid "Open Folder"
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:90
+msgid "Remove leftovers of %1?"
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:91
+msgid ""
+"Permanently removes this app's saved files and settings, and resets its "
+"permission overrides."
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:98
+msgid "No leftovers found"
+msgstr ""
+
+#: app/qml/pages/FlatpakPage.qml:99
+msgid "Removed apps left nothing behind."
+msgstr ""
+
+#: app/qml/pages/GroupPage.qml:16
+msgctxt "n of m installed · source"
+msgid "%1 of %2 installed · %3"
+msgstr ""
+
+#: app/qml/pages/GroupPage.qml:40
+msgctxt "@action:button"
+msgid "Install Missing…"
+msgstr ""
+
+#: app/qml/pages/GroupPage.qml:46
+msgctxt "@action:button"
+msgid "Remove All Installed…"
+msgstr ""
+
+#: app/qml/pages/GroupPage.qml:73
+msgid "Search within group…"
+msgstr ""
+
+#: app/qml/pages/GroupPage.qml:78 app/qml/pages/GroupsPage.qml:59
+msgid "Not Installed"
+msgstr ""
+
+#: app/qml/pages/GroupPage.qml:86 app/qml/pages/InstalledPage.qml:90
+#: app/qml/pages/SearchPage.qml:143 app/qml/pages/UpdatesPage.qml:121
+msgctxt "@title:column"
+msgid "Package"
+msgstr ""
+
+#: app/qml/pages/GroupPage.qml:86
+msgctxt "@title:column"
+msgid "State"
+msgstr ""
+
+#: app/qml/pages/GroupPage.qml:93
+msgid "Loading group…"
+msgstr ""
+
+#: app/qml/pages/GroupPage.qml:100
+msgid "This group couldn't be loaded"
+msgstr ""
+
+#: app/qml/pages/GroupsPage.qml:15
+msgctxt "@title"
+msgid "Package Groups"
+msgstr ""
+
+#: app/qml/pages/GroupsPage.qml:17
+msgid "%1 group"
+msgid_plural "%1 groups"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/GroupsPage.qml:54
+msgid "Filter groups…"
+msgstr ""
+
+#: app/qml/pages/GroupsPage.qml:59
+msgid "All Groups"
+msgstr ""
+
+#: app/qml/pages/GroupsPage.qml:81
+msgid "Installed group"
+msgstr ""
+
+#: app/qml/pages/GroupsPage.qml:81
+msgid "Available group"
+msgstr ""
+
+#: app/qml/pages/GroupsPage.qml:90
+msgid "Loading groups…"
+msgstr ""
+
+#: app/qml/pages/GroupsPage.qml:97
+msgid "This source has no package groups."
+msgstr ""
+
+#: app/qml/pages/GroupsPage.qml:97 app/qml/pages/HistoryPage.qml:118
+#: app/qml/pages/InstalledPage.qml:135
+msgid "No matches"
+msgstr ""
+
+#: app/qml/pages/HistoryPage.qml:15
+msgid "What your package managers recorded"
+msgstr ""
+
+#: app/qml/pages/HistoryPage.qml:46
+msgid "Filter history…"
+msgstr ""
+
+#: app/qml/pages/HistoryPage.qml:62
+msgctxt "@option:check"
+msgid "Original log"
+msgstr ""
+
+#: app/qml/pages/HistoryPage.qml:106
+msgid "Nothing recorded."
+msgstr ""
+
+#: app/qml/pages/HistoryPage.qml:118
+msgid "No history reported"
+msgstr ""
+
+#: app/qml/pages/HomePage.qml:40
+msgid "Software Home"
+msgstr ""
+
+#: app/qml/pages/HomePage.qml:59
+msgid "Search applications and packages…"
+msgstr ""
+
+#: app/qml/pages/HomePage.qml:104
+msgid "Loading the application catalog…"
+msgstr ""
+
+#: app/qml/pages/HomePage.qml:139
+msgid "Suggested applications"
+msgstr ""
+
+#: app/qml/pages/HomePage.qml:143
+msgid "A fixed list of well-known applications in your catalog"
+msgstr ""
+
+#: app/qml/pages/HomePage.qml:149
+msgid "Recently updated"
+msgstr ""
+
+#: app/qml/pages/HomePage.qml:153
+msgid "Newest releases, by the dates developers publish"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:12 app/src/transactions.cpp:23
+#, kde-format
+msgid "%1 package"
+msgid_plural "%1 packages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/InstalledPage.qml:12
+msgid "%1 of %2 packages"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:39
+msgid "Filter installed software…"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:51
+msgctxt "@option:check"
+msgid "Apps only"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:59
+msgctxt "@action:button"
+msgid "Remove All Installed in Group…"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:73
+msgid "Show all (%1 hidden by “Apps only”)"
+msgid_plural "Show all (%1 hidden by “Apps only”)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/InstalledPage.qml:91 app/qml/pages/SearchPage.qml:145
+msgctxt "@title:column"
+msgid "Version"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:92
+msgctxt "@title:column"
+msgid "Update"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:93 app/qml/pages/SearchPage.qml:147
+#: app/qml/pages/UpdatesPage.qml:124
+msgctxt "@title:column"
+msgid "Source"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:94 app/qml/pages/SearchPage.qml:149
+msgctxt "@title:column"
+msgid "Architecture"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:95 app/qml/pages/SearchPage.qml:150
+msgctxt "@title:column"
+msgid "Size"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:113 app/qml/pages/UpdatesPage.qml:145
+msgctxt "@action:button"
+msgid "Details"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:128
+msgid "Loading installed packages…"
+msgstr ""
+
+#: app/qml/pages/InstalledPage.qml:136
+msgid "Try another source, group, or search term."
+msgstr ""
+
+#: app/qml/pages/MissingPackagesPage.qml:14
+msgctxt "@title"
+msgid "Choose Missing Packages"
+msgstr ""
+
+#: app/qml/pages/MissingPackagesPage.qml:16
+msgid "%1 missing package"
+msgid_plural "%1 missing packages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/MissingPackagesPage.qml:19
+msgctxt "@action:button"
+msgid "Install Selected…"
+msgstr ""
+
+#: app/qml/pages/MissingPackagesPage.qml:25
+msgid ""
+"Unavailable sources must be enabled first. Flatpak remotes must already "
+"exist. Select only packages you want to install."
+msgstr ""
+
+#: app/qml/pages/MissingPackagesPage.qml:48
+msgid "source unavailable"
+msgstr ""
+
+#: app/qml/pages/MissingPackagesPage.qml:57
+msgid "Nothing is missing"
+msgstr ""
+
+#: app/qml/pages/MissingPackagesPage.qml:58
+msgid "Every package on the list is already installed."
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:26
+msgid "%1 unread notice"
+msgid_plural "%1 unread notices"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/NewsPage.qml:26
+msgid "Everything read"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:29
+msgctxt "@action:button"
+msgid "Mark All Read"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:53
+msgid "Search news…"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:56
+msgctxt "@option:check"
+msgid "Unread only"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:85
+msgctxt "accessible name"
+msgid "Unread: %1"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:131
+msgid "Choose a notice to read it"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:147
+msgctxt "@action:button"
+msgid "Back to the list"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:153
+msgctxt "@action:button"
+msgid "Newer"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:154
+msgctxt "@action:button"
+msgid "Older"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:171
+msgid "This notice has no summary. Open the original to read it."
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:177
+msgctxt "@action:button %1 is a website"
+msgid "Read on %1"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:192
+msgid "The news couldn't be loaded"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:192
+msgid "No news"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:194
+msgctxt "@action:button"
+msgid "Try Again"
+msgstr ""
+
+#: app/qml/pages/RepositoriesPage.qml:14
+msgid "Where packages come from"
+msgstr ""
+
+#: app/qml/pages/RepositoriesPage.qml:19
+msgctxt "@action:button"
+msgid "Update Package Lists"
+msgstr ""
+
+#: app/qml/pages/RepositoriesPage.qml:38
+msgid "Remotes"
+msgstr ""
+
+#: app/qml/pages/RepositoriesPage.qml:38
+msgid "Repositories"
+msgstr ""
+
+#: app/qml/pages/RepositoriesPage.qml:52
+msgid "Couldn't change the repository: %1"
+msgstr ""
+
+#: app/qml/pages/RepositoriesPage.qml:58
+msgctxt "@action:button"
+msgid "Add…"
+msgstr ""
+
+#: app/qml/pages/RepositoriesPage.qml:60
+msgctxt "@action:button"
+msgid "Add a %1 repository"
+msgstr ""
+
+#: app/qml/pages/RepositoriesPage.qml:76
+msgid "Loading repositories…"
+msgstr ""
+
+#: app/qml/pages/RepositoriesPage.qml:76
+msgid "None configured"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:12
+msgid "Every package from every source"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:14
+msgid "Searching for “%1”…"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:14
+msgid "%1 result"
+msgid_plural "%1 results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/SearchPage.qml:24
+msgctxt "@action:button"
+msgid "Package Groups"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:58
+msgid "Package name or description…"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:71
+msgctxt "@action:button"
+msgid "Search"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:82
+msgid "Applications:"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:102
+msgid "Name"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:102
+msgid "Provides"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:102
+msgid "Required by"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:144
+msgctxt "@title:column"
+msgid "Description"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:146
+msgctxt "@title:column"
+msgid "Installed"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:148
+msgctxt "@title:column"
+msgid "Repository"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:157
+msgid "Searching…"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:164
+msgid "Search every source at once"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:164
+msgid "Nothing found for “%1”"
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:165
+msgid ""
+"“Provides” finds the package that contains a command or library, and "
+"“Required by” finds what depends on a package."
+msgstr ""
+
+#: app/qml/pages/SearchPage.qml:166
+msgid "Check the spelling, the filters, and the source."
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:19
+msgid "Channel %1"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:19
+msgid "By %1"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:38
+msgid ""
+"Classic confinement: this snap can access the host like a traditional "
+"application."
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:42
+msgid "Channel and revisions"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:44 app/qml/pages/SnapAppPage.qml:49
+msgid "Channel"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:45
+msgid "Follow another release track, such as latest/stable or latest/edge."
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:52
+msgctxt "@action:button"
+msgid "Switch…"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:54
+msgid "Switch Snap channel?"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:54
+msgid "Refreshes this snap from the selected channel."
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:58
+msgid "Previous revision"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:59
+msgid "Roll back to the revision installed before the last refresh."
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:60
+msgctxt "@action:button"
+msgid "Revert…"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:60
+msgid "Revert to the previous revision?"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:63
+msgid "Enabled"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:64
+msgid ""
+"Allow the snap's apps and services to run, or stop them without removing "
+"their data."
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:65
+msgid "Enable this snap?"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:66
+msgctxt "@action:button"
+msgid "Disable…"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:66
+msgid "Disable this snap?"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:66
+msgid "Its data stays."
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:70
+msgid "Interfaces"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:71
+msgid "Connecting an interface grants the snap additional host access."
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:78
+msgctxt "plug → slot"
+msgid "%1 → %2"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:81
+msgctxt "@action:button"
+msgid "Disconnect…"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:83
+msgid "Disconnect this interface?"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:88
+msgid "Connect interface"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:89
+msgid "Plug (snap:plug)"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:89
+msgid "Plug"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:90
+msgid "Slot (snap:slot or :slot)"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:90
+msgid "Slot"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:92
+msgctxt "@action:button"
+msgid "Connect…"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:94
+msgid "Connect this interface?"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:94
+msgid "Grants the snap access through this interface."
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:99 app/qml/pages/SnapAppPage.qml:106
+msgid "Snap information"
+msgstr ""
+
+#: app/qml/pages/SnapAppPage.qml:102
+msgctxt "@action:button"
+msgid "Show"
+msgstr ""
+
+#: app/qml/pages/SnapPage.qml:27
+msgid "Installed snaps"
+msgstr ""
+
+#: app/qml/pages/SnapPage.qml:28
+msgid "Choose a snap to switch channels, revert, or manage interfaces."
+msgstr ""
+
+#: app/qml/pages/SnapPage.qml:34
+msgid "Version %1"
+msgstr ""
+
+#: app/qml/pages/SnapPage.qml:44
+msgid "No snaps installed"
+msgstr ""
+
+#: app/qml/pages/SnapPage.qml:45
+msgid "Install snaps from Search."
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:13
+msgctxt "@action:button"
+msgid "Restore…"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:13
+msgid ""
+"Opens Timeshift. Select this snapshot there, then Restore to choose target "
+"disks and bootloader settings."
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:14 app/qml/pages/SnapshotsPage.qml:18
+msgctxt "@action:button"
+msgid "Delete…"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:14 app/qml/pages/SnapshotsPage.qml:18
+msgid "Permanently deletes this snapshot."
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:16
+msgctxt "@action:button"
+msgid "Rollback…"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:16
+msgid ""
+"Creates a new default Btrfs subvolume from this snapshot. Restart to boot "
+"it. Requires a rollback-capable configuration."
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:17
+msgctxt "@action:button"
+msgid "Undo Changes…"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:17
+msgid ""
+"Reverts ALL changes between this snapshot and the current filesystem, "
+"immediately. Save work and close applications first."
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:21
+msgctxt "@title"
+msgid "Snapshots"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:35
+msgctxt "action, snapshot"
+msgid "%1 %2"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:43
+msgid "No snapshot provider found"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:44
+msgid "Install and configure Snapper or Timeshift."
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:50
+msgid "System snapshots"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:51
+msgid ""
+"Uses the configured root Snapper profile or Timeshift. Configure the tool "
+"before use. Snapshots cover only the filesystems included in that tool's "
+"configuration."
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:53
+msgid "Take a snapshot"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:54
+msgid "Creates one snapshot with the description “Athena manual snapshot”."
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:57
+msgctxt "@action:button"
+msgid "Take…"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:59
+msgid "Take a snapshot?"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:59
+msgid "Uses the snapshot tool's configured filesystems and destination."
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:63
+msgid "List snapshots"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:64
+msgid "Authentication is requested only when you choose to list."
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:64
+msgid "Listing uses your configured Snapper permissions."
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:67
+msgctxt "@action:button"
+msgid "List as Administrator…"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:67
+msgctxt "@action:button"
+msgid "List"
+msgstr ""
+
+#: app/qml/pages/SnapshotsPage.qml:81
+msgid "%1 snapshot"
+msgid_plural "%1 snapshots"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/qml/pages/SnapshotsPage.qml:87
+msgctxt "number, date"
+msgid "%1 · %2"
+msgstr ""
+
+#: app/qml/pages/ToolsPage.qml:9
+msgid "Storage and recovery"
+msgstr ""
+
+#: app/qml/pages/ToolsPage.qml:11
+msgid "Free Up Space"
+msgstr ""
+
+#: app/qml/pages/ToolsPage.qml:12
+msgid "Inspect package caches, unused dependencies and your files."
+msgstr ""
+
+#: app/qml/pages/ToolsPage.qml:18
+msgid "Backup & Restore"
+msgstr ""
+
+#: app/qml/pages/ToolsPage.qml:19
+msgid "Copy configuration and Flatpak app data, with a portable app list."
+msgstr ""
+
+#: app/qml/pages/ToolsPage.qml:25
+msgid "Export & Import"
+msgstr ""
+
+#: app/qml/pages/ToolsPage.qml:26
+msgid "One JSON package list across your enabled sources."
+msgstr ""
+
+#: app/qml/pages/ToolsPage.qml:32
+msgid "Snapshots"
+msgstr ""
+
+#: app/qml/pages/ToolsPage.qml:33
+msgid "Manage configured Snapper or Timeshift snapshots."
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:10
+msgctxt "@title"
+msgid "Export & Import"
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:15
+msgctxt "@title:window"
+msgid "Export Package List"
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:19 app/qml/pages/TransferPage.qml:25
+msgid "Package lists (*.json)"
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:24
+msgctxt "@title:window"
+msgid "Import Package List"
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:30
+msgid "Package list exported."
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:39
+msgid "Portable package list"
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:40
+msgid ""
+"Native packages explicitly installed, Flatpak apps with their remote and "
+"installation scope, and Snap apps. Enable every source you want included "
+"before exporting. Package versions and repositories must still be available "
+"on the destination system."
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:42
+msgid "Export installed choices"
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:43
+msgid ""
+"Writes a versioned JSON file. Dependencies will be resolved during import."
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:45
+msgid "Exporting…"
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:45
+msgctxt "@action:button"
+msgid "Export…"
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:48
+msgid "Import package list"
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:49
+msgid ""
+"Shows missing packages to select. AUR packages always require source review."
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:51
+msgid "Reading…"
+msgstr ""
+
+#: app/qml/pages/TransferPage.qml:51
+msgctxt "@action:button"
+msgid "Import…"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:15 app/qml/pages/UpdatesPage.qml:161
+msgid "Everything is up to date"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:18
+msgid "Total download: %1"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:18
+msgid "Download size unknown"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:17
+msgctxt "selection | size"
+msgid "%1  |  %2"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:27
+msgctxt "@action:button"
+msgid "Check for Updates"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:36
+msgctxt "@action:button"
+msgid "Update Everything"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:42
+msgctxt "@action:button"
+msgid "Update Selected"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:79
+msgid "All Updates"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:79
+msgid "System Packages"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:79
+msgid "Flatpak"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:97
+msgid "Filter updates…"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:104
+msgid ""
+"pacman packages are selected together: Arch Linux only supports updating the "
+"whole system at once."
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:122
+msgctxt "@title:column"
+msgid "Installed version"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:123
+msgctxt "@title:column"
+msgid "New version"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:125
+msgctxt "@title:column"
+msgid "Download size"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:161
+msgid "No updates match"
+msgstr ""
+
+#: app/qml/pages/UpdatesPage.qml:162
+msgid "Try another source or filter."
+msgstr ""
+
+#: app/src/background.cpp:93
+#, kde-format
+msgid "Check for software updates and notify you while Athena is closed"
+msgstr ""
+
+#: app/src/background.cpp:103
+#, kde-format
+msgid "The desktop's Background portal is unavailable: %1"
+msgstr ""
+
+#: app/src/background.cpp:113
+#, kde-format
+msgid "The desktop didn't allow Athena to run in the background."
+msgstr ""
+
+#: app/src/background.cpp:137
+#, kde-format
+msgid "Check and install software updates"
+msgstr ""
+
+#: app/src/background.cpp:140
+#, kde-format
+msgid "Open Athena"
+msgstr ""
+
+#: app/src/background.cpp:141
+#, kde-format
+msgid "Update…"
+msgstr ""
+
+#: app/src/background.cpp:186
+#, kde-format
+msgid "Software Updates Available"
+msgstr ""
+
+#: app/src/background.cpp:187
+#, kde-format
+msgid "%1 package has an update. Open Athena to review and install it."
+msgid_plural ""
+"%1 packages have updates. Open Athena to review and install them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/src/background.cpp:191 app/src/background.cpp:192
+#, kde-format
+msgid "Review Updates"
+msgstr ""
+
+#: app/src/main.cpp:38
+#, kde-format
+msgid "Start background update checks without opening a window"
+msgstr ""
+
+#: app/src/main.cpp:39
+#, kde-format
+msgid "Open the Updates page"
+msgstr ""
+
+#: app/src/main.cpp:89
+#, kde-format
+msgid "Background Checks Unavailable"
+msgstr ""
+
+#: app/src/store.cpp:64
+#, kde-format
+msgid "Athena Couldn't Start"
+msgstr ""
+
+#: app/src/transactions.cpp:21
+#, kde-format
+msgctxt "two package names"
+msgid "%1 and %2"
+msgstr ""
+
+#: app/src/transactions.cpp:52
+#, kde-format
+msgid "Another transaction is still open. Finish it first."
+msgstr ""
+
+#: app/src/transactions.cpp:67
+#, kde-format
+msgid "Completed"
+msgstr ""
+
+#: app/src/transactions.cpp:112
+#, kde-format
+msgctxt "@title %1 is a package or “3 packages”"
+msgid "Install %1?"
+msgstr ""
+
+#: app/src/transactions.cpp:114
+#, kde-format
+msgid "Installed %1"
+msgstr ""
+
+#: app/src/transactions.cpp:116
+#, kde-format
+msgctxt "@title"
+msgid "Remove %1?"
+msgstr ""
+
+#: app/src/transactions.cpp:117
+#, kde-format
+msgid "Dependencies nothing else needs are removed too."
+msgstr ""
+
+#: app/src/transactions.cpp:119
+#, kde-format
+msgid "Removed %1"
+msgstr ""
+
+#: app/src/transactions.cpp:121
+#, kde-format
+msgctxt "@title"
+msgid "Reinstall %1?"
+msgstr ""
+
+#: app/src/transactions.cpp:122
+#, kde-format
+msgid "Downloads and installs the same version again."
+msgstr ""
+
+#: app/src/transactions.cpp:123
+#, kde-format
+msgctxt "@action:button"
+msgid "Reinstall"
+msgstr ""
+
+#: app/src/transactions.cpp:124
+#, kde-format
+msgid "Reinstalled %1"
+msgstr ""
+
+#: app/src/transactions.cpp:126
+#, kde-format
+msgctxt "@title"
+msgid "Update the system?"
+msgstr ""
+
+#: app/src/transactions.cpp:126
+#, kde-format
+msgctxt "@title"
+msgid "Update %1?"
+msgstr ""
+
+#: app/src/transactions.cpp:127
+#, kde-format
+msgid "Installs the newer version."
+msgstr ""
+
+#: app/src/transactions.cpp:129
+#, kde-format
+msgid "System updated"
+msgstr ""
+
+#: app/src/transactions.cpp:129
+#, kde-format
+msgid "Updated %1"
+msgstr ""
+
+#: app/src/transactions.cpp:132
+#, kde-format
+msgid "Each source runs in order. If a command fails, the rest don't run."
+msgstr ""
+
+#: app/src/transactions.cpp:167
+#, kde-format
+msgctxt "source name, number of updates"
+msgid "%1: %2"
+msgstr ""
+
+#: app/src/transactions.cpp:172
+#, kde-format
+msgid "Everything is up to date."
+msgstr ""
+
+#: app/src/transactions.cpp:175
+#, kde-format
+msgctxt "@title"
+msgid "Install %1 update?"
+msgid_plural "Install %1 updates?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/src/transactions.cpp:178
+#, kde-format
+msgid "Updates installed"
+msgstr ""
+
+#: app/src/transactions.cpp:189
+#, kde-format
+msgid "Checking Arch Linux news…"
+msgstr ""
+
+#: app/src/transactions.cpp:227
+#, kde-format
+msgctxt "@title"
+msgid "Download packages"
+msgstr ""
+
+#: app/src/transactions.cpp:227
+#, kde-format
+msgctxt "@action:button"
+msgid "Download"
+msgstr ""
+
+#: app/src/transactions.cpp:230
+#, kde-format
+msgid "Download complete"
+msgstr ""
+
+#: app/src/transactions.cpp:247
+#, kde-format
+msgid "Build reviewed AUR packages"
+msgstr ""
+
+#: app/src/transactions.cpp:269
+#, kde-format
+msgid "Working out what will change…"
+msgstr ""
+
+#: app/src/transactions.cpp:292
+#, kde-format
+msgid "Nothing to do."
+msgstr ""
+
+#: app/src/transactions.cpp:317
+#, kde-format
+msgid "Starting…"
+msgstr ""
+
+#: app/src/transactions.cpp:349
+#, kde-format
+msgid "Step %1 of %2: running %3…"
+msgstr ""
+
+#: app/src/transactions.cpp:349
+#, kde-format
+msgid "Running %1…"
+msgstr ""

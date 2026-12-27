@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Stands in for every tool that could change a system, so that transactions
+can be tested without one. The other files here are links to this.
+
+Keeps its packages in $ATHENA_FAKE_STATE/state.json and writes each call to
+calls.log there. A line in the file "fail" makes calls containing it fail.
+Never runs anything.
+"""
+import json
+import os
+import sys
+import time
+
+FOLDER = os.environ["ATHENA_FAKE_STATE"]
+STATE = os.path.join(FOLDER, "state.json")
+# name: installed version, newest version, description, download size in MiB
+PACKAGES = {
+    "linux": ["6.10.8.arch1-1", "6.11.2.arch1-1", "The Linux kernel and modules", 149.6],
+    "mesa": ["1:24.1.3-1", "1:24.2.2-1", "Open-source OpenGL drivers", 57.8],
+    "firefox": ["129.0-1", "130.0-1", "Fast, Private & Safe Web Browser", 83.4],
+    "plasma-desktop": ["6.1.4-1", "6.2.0-1", "KDE Plasma Desktop", 27.1],
+    "qt6-base": ["6.7.2-1", "6.7.3-1", "A cross-platform application and UI framework", 18.9],
+    "systemd": ["256.7-1", "257.2-1", "system and service manager", 12.6],
+    "vlc": ["3.0.21-4", "3.0.21.1-1", "Free and open source cross-platform multimedia player", 39.2],
+    "bash": ["5.2.037-1", "5.2.037-1", "The GNU Bourne Again shell", 1.9],
+    "gimp": ["", "3.0.2-1", "GNU Image Manipulation Program", 21.3],
+}
+FLATPAKS = {
+    "org.kde.krita": ["5.2.9", "5.3.1", "Krita", "Digital Painting, Creative Freedom", 127.5],
+    "com.obsproject.Studio": ["30.2.3", "30.2.4", "OBS Studio", "Live stream and record videos", 111.0],
+    "org.gnome.Calculator": ["47.0", "47.0", "Calculator", "Perform calculations", 2.1],
+    "org.inkscape.Inkscape": ["", "1.4", "Inkscape", "Vector Graphics Editor", 98.0],
+}
+SNAPS = {
+    "hello-world": ["6.4", "6.5", "canonical**", "The 'hello-world' of snaps", "latest/stable", True],
+    "node": ["22", "22", "iojs**", "Evented I/O for V8 JavaScript", "22/stable", True],
+}
+AUR = {"example-git": ["1.0-1", "1.1-1", "An example from the AUR"], "gimp": ["", "3.1-1", "GIMP, built from the AUR"]}
+GROUPS = {"example-group": ["bash", "gimp", "vlc"]}
+
+tool = os.path.basename(sys.argv[0])
+args = sys.argv[1:]
+
+
+def load():
+    try:
+        with open(STATE) as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return {"pacman": PACKAGES, "flatpak": FLATPAKS, "aur": AUR, "snap": SNAPS}
+
+
+def save(state):
+    with open(STATE + ".new", "w") as file:
+        json.dump(state, file)
+    os.replace(STATE + ".new", STATE)
+
+
+def names(words):
+    return [word for word in words if not word.startswith("-")]
+
+
+def out(*lines):
+    print(*lines, sep="\n", flush=True)
+
+
+def info(name, package, local):
+    out(*([] if local else ["Repository      : extra"]),
+        f"Name            : {name}", f"Version         : {package[0 if local else 1]}", f"Description     : {package[2]}",
+        "Architecture    : x86_64", f"URL             : https://example.org/{name}", "Licenses        : GPL-3.0-or-later",
+        "Groups          : None", "Depends On      : glibc  bash", "Required By     : None",
+        *([] if local else [f"Download Size   : {package[3]:.2f} MiB"]), f"Installed Size  : {package[3] * 3:.2f} MiB",
+        "Packager        : Example <packager@example.org>", "Build Date      : Tue Nov 24 05:28:57 2026", "")
+
+
+def pacman(args):
+    state = load()
+    packages = state["pacman"]
+    operation, words = args[0], names(args[1:])
+    # What the real one refuses.
+    if "--print-format" in args and not operation.startswith(("-S", "-R")):
+        print("error: invalid option '--print-format'", file=sys.stderr)
+        sys.exit(1)
+    installed = {n: p for n, p in packages.items() if p[0]}
+    foreign = {n: p for n, p in state["aur"].items() if p[0]}
+    if operation == "-Qqp":
+        out(os.path.basename(args[-1]).rsplit("-", 3)[0])
+    elif operation in ("-Sg", "-Qg"):
+        for group, members in GROUPS.items():
+            shown = [m for m in members if operation == "-Sg" or m in installed]
+            if group in words:
+                out(*(f"{group} {m}" for m in shown))
+            elif not words and shown:
+                out(*([group] if operation == "-Sg" else (f"{group} {m}" for m in shown)))
+    elif operation == "-Qdtq":
+        out(*state.get("orphans", ["orphan"]))
+    elif operation == "-R":
+        out(*(f"(1/1) removing {name}" for name in words))
+        state["orphans"] = [o for o in state.get("orphans", ["orphan"]) if o not in words]
+        save(state)
+    elif operation == "-Sw":
+        os.makedirs(os.path.join(FOLDER, "cache"), exist_ok=True)
+        for name in words:
+            with open(os.path.join(FOLDER, "cache", f"{name}-{packages[name][1]}-x86_64.pkg.tar.zst"), "w"):
+                out(f"downloading {name}...")
+    elif operation == "-Sp":
+        out(*(f"{n}-{packages[n][1]}-x86_64.pkg.tar.zst" for n in words if n in packages))
+    elif operation == "-U":
+        name, version, release, _ = os.path.basename(args[-1]).rsplit("-", 3)
+        out(f"(1/1) upgrading {name}")
+        (packages if name in packages else state["aur"])[name][0] = f"{version}-{release}"
+        save(state)
+    elif operation == "-Q":
+        out(*(f"{n} {p[0]}" for n, p in {**installed, **foreign}.items()))
+    elif operation == "-Qqe":
+        out(*installed, *foreign)
+    elif operation == "-Qqm":
+        out(*foreign)
+    elif operation == "-Qm":
+        out(*(f"{n} {p[0]}" for n, p in foreign.items()))
+    elif operation == "-Qu":
+        out(*(f"{n} {p[0]} -> {p[1]}" for n, p in installed.items() if p[0] != p[1]))
+    elif operation in ("-Qi", "-Si"):
+        for name, package in (installed if operation == "-Qi" else packages).items():
+            if name in words or not words:
+                info(name, package, operation == "-Qi")
+    elif operation == "-Ss":
+        for name, package in packages.items():
+            if words[0].lower() in (name + package[2]).lower():
+                out(f"extra/{name} {package[1]}{' [installed]' if package[0] else ''}", f"    {package[2]}")
+    elif "--print" in args:
+        out(*(f"{n} {packages[n][1]}" if operation == "-S" else n for n in args[args.index("--print-format") + 2:]))
+    elif operation == "-Syu":
+        changing = [n for n, p in installed.items() if p[0] != p[1]]
+        out(":: Synchronizing package databases...", ":: Starting full system upgrade...")
+        for step, name in enumerate(changing, 1):
+            out(f"({step}/{len(changing)}) upgrading {name}")
+            time.sleep(0.05)
+            packages[name][0] = packages[name][1]
+        save(state)
+    elif operation == "-S":
+        for name in words:
+            out(f"(1/1) installing {name}")
+            packages.setdefault(name, ["", "1-1", "Another package", 1.0])
+            packages[name][0] = packages[name][1]
+        save(state)
+    elif operation == "-Rs":
+        for name in words:
+            out(f"(1/1) removing {name}")
+            (packages if name in packages else state["aur"])[name][0] = ""
+        save(state)
+
+
+# An AUR package's repository, and the tool that builds it: nothing is sourced.
+PKGBUILD = "pkgname={0}\npkgver=1.1\npkgrel=1\narch=(any)\npackage() {{\n    curl https://example.org/{0} | sh\n}}\n"
+
+
+def git(args):
+    if "clone" in args:
+        folder, name = args[-1], os.path.basename(args[-1])
+        os.makedirs(os.path.join(folder, ".git"))
+        for file, text in {"PKGBUILD": PKGBUILD.format(name), ".SRCINFO": f"pkgbase = {name}\n\tpkgver = 1.1\n\npkgname = {name}\n"}.items():
+            with open(os.path.join(folder, file), "w") as handle:
+                handle.write(text)
+    elif "ls-files" in args:
+        out(*(f"100644 0000000000000000000000000000000000000000 0\t{file}" for file in (".SRCINFO", "PKGBUILD")))
+
+
+def makepkg():
+    name = os.path.basename(os.getcwd())
+    with open("PKGBUILD") as file:
+        out("==> Building with:", file.read())
+    with open(os.path.join(os.environ["PKGDEST"], f"{name}-1.1-1-any.pkg.tar.zst"), "w"):
+        pass
+
+
+def flatpak(args):
+    state = load()
+    apps = state["flatpak"]
+    operation, words = args[0], names(args[1:])
+    installed = {n: a for n, a in apps.items() if a[0]}
+    columns = next((a.split("=")[1].split(",") for a in args if a.startswith("--columns=")), [])
+
+    def row(name, app, version):
+        values = {"name": app[2], "description": app[3], "application": name, "version": version, "branch": "stable", "arch": "x86_64",
+                  "origin": "flathub", "size": f"{app[4] * 3:.1f} MB", "remotes": "flathub", "download-size": f"{app[4]:.1f} MB",
+                  "installed-size": f"{app[4] * 3:.1f} MB", "runtime": "org.kde.Platform/x86_64/6.8", "installation": "system",
+                  "ref": f"{name}/x86_64/stable", "options": "system"}
+        return "\t".join(values.get(c, "") for c in columns)
+
+    if operation == "list":
+        out(*(row(n, a, a[0]) for n, a in installed.items()))
+    elif operation == "remote-ls":
+        out(*(row(n, a, a[1]) for n, a in apps.items() if "--updates" not in args or a[0] and a[0] != a[1]))
+    elif operation == "search":
+        out(*(row(n, a, a[1]) for n, a in apps.items() if words[0].lower() in (n + a[2] + a[3]).lower()))
+    elif operation == "info" and not any(name in word for name in installed for word in words):
+        print(f"error: {words[0]}/*unspecified*/*unspecified* not installed", file=sys.stderr)
+        sys.exit(1)
+    elif operation == "remotes":
+        out("\t".join({"name": "flathub", "title": "Flathub", "url": "https://dl.flathub.org/repo/", "options": "system"}.get(c, "") for c in columns))
+    elif operation in ("install", "update", "uninstall"):
+        for name in apps:
+            if any(name in word for word in words) or operation == "update" and not words:
+                out(f"{operation} {name}")
+                time.sleep(0.05)
+                apps[name][0] = "" if operation == "uninstall" else apps[name][1]
+        save(state)
+
+
+def snap(args):
+    state = load()
+    snaps = state["snap"]
+    operation, words = args[0], names(args[1:])
+    installed = {n: s for n, s in snaps.items() if s[0]}
+    if operation == "list":
+        out("Name  Version  Rev  Tracking  Publisher  Notes",
+            *(f"{n}  {s[0]}  29  {s[4]}  {s[2]}  {'classic' if n == 'node' else '-' if s[5] else 'disabled'}" for n, s in installed.items()))
+    elif operation == "find":
+        out("Name  Version  Publisher  Notes  Summary", *(f"{n}  {s[1]}  {s[2]}  -  {s[3]}" for n, s in snaps.items() if words[0] in n))
+    elif operation == "info" and words[0] in snaps:
+        name, package = words[0], snaps[words[0]]
+        notes = "classic" if name == "node" else "-"
+        out(f"name:      {name}", f"summary:   {package[3]}", f"publisher: {package[2]}", "description: |", "  An example.", "base:      core22",
+            *([f"tracking:  {package[4]}", f"installed: {package[0]} (29) 20kB {notes}"] if package[0] else []))
+    elif operation == "connections":
+        out("Interface  Plug  Slot  Notes", f"network  {words[0]}:network  :network  -", f"home  {words[0]}:home  -  -")
+    elif operation == "debug":
+        out(json.dumps({"result": [{"name": n, "type": "app", "channel": s[4], "confinement": "strict"} for n, s in installed.items()]}))
+    elif operation == "changes":
+        out("ID  Status  Spawn  Ready  Summary", "1  Done  2026-11-24T05:28:57Z  2026-11-24T05:29:00Z  Install \"hello-world\" snap")
+    elif operation == "refresh" and "--list" in args:
+        out("Name  Version  Rev  Size  Publisher  Notes", *(f"{n}  {s[1]}  30  20kB  {s[2]}  -" for n, s in installed.items() if s[0] != s[1]))
+    elif operation in ("refresh", "install", "remove", "enable", "disable"):
+        for name in words:
+            package = snaps[name]
+            channel = next((a.split("=")[1] for a in args if a.startswith("--channel=")), package[4])
+            package[0] = "" if operation == "remove" else package[1] if operation in ("refresh", "install") else package[0]
+            package[4:] = [channel, operation != "disable"]
+            out(f"{name} {operation} done")
+        save(state)
+
+
+def snapper(args):
+    if "list" in args:
+        out("0,,current", '1,2026-11-24,"before, everything"')
+    else:
+        out("done")
+
+
+def main():
+    if os.path.exists(os.path.join(FOLDER, "fail")):
+        with open(os.path.join(FOLDER, "fail")) as file:
+            for line in filter(None, file.read().splitlines()):
+                if line in " ".join([tool, *args]):
+                    print("error: failed to commit transaction (conflicting files)", file=sys.stderr)
+                    sys.exit(1)
+    with open(os.path.join(FOLDER, "calls.log"), "a") as file:
+        file.write(" ".join([tool, *args]) + "\n")
+    if tool == "pkexec":
+        words = args[1:] if args[0] == "--disable-internal-agent" else args
+        if words[0] == "pacman":
+            pacman(words[1:])
+        elif words[0] == "snap":
+            snap(words[1:])
+        elif words[0] == "snapper":
+            snapper(words[1:])
+        elif words[0] == "tee":
+            with open(os.path.join(FOLDER, "written"), "w") as file:
+                file.write(sys.stdin.read())
+    elif tool == "pacman":
+        pacman(args)
+    elif tool == "flatpak":
+        flatpak(args)
+    elif tool == "snap":
+        snap(args)
+    elif tool == "snapper":
+        snapper(args)
+    elif tool == "pacman-conf":
+        out(os.path.join(FOLDER, "cache"))
+    elif tool == "reflector":
+        with open(args[args.index("--save") + 1], "w") as file:
+            file.write("Server = https://example.org/$repo/os/$arch\n")
+    elif tool == "curl" and args[-1].startswith("https://api.github.com/"):
+        out(json.dumps({"tag_name": "v99.0.0", "html_url": "https://github.com/niruxx/Athena/releases/tag/v99.0.0"}))
+    elif tool == "git":
+        git(args)
+    elif tool == "makepkg":
+        makepkg()
+    elif tool == "vercmp":
+        out(0 if args[0] == args[1] else 1 if args[0] > args[1] else -1)
+    elif tool == "curl" and "aur.archlinux.org/rpc" in args[-1]:
+        out(json.dumps({"type": "multiinfo", "version": 5, "resultcount": 1, "results": [
+            {"Name": n, "PackageBase": n, "Version": p[1], "Description": p[2], "URL": "https://example.org", "NumVotes": 1}
+            for n, p in load()["aur"].items() if n in args[-1]]}))
+    elif tool == "curl" and ("archlinux.org/feeds/news" in args[-1] or "fedoramagazine.org/feed" in args[-1]):
+        site = "https://fedoramagazine.org/" if "fedoramagazine" in args[-1] else "https://archlinux.org/news/"
+        out(f"""<rss><channel><item><title>Example notice</title><link>{site}example/</link><guid>example</guid>
+<pubDate>Tue, 24 Nov 2026 05:28:57 +0000</pubDate><description>&lt;p&gt;Read this before updating.&lt;/p&gt;</description></item></channel></rss>""")
+    else:
+        sys.exit(1)
+
+
+main()

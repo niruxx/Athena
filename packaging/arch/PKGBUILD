@@ -8,17 +8,21 @@
 pkgname=athena
 # Cargo.toml's version without hyphens (pacman doesn't allow them):
 # sh packaging/version.sh arch
-pkgver=4.0.2
+pkgver=5.0.0rc1
 pkgrel=1
-pkgdesc="Install, update, and remove software from pacman, Flatpak, and Snap in one GTK app"
+pkgdesc="Install, update, and remove software from pacman, Flatpak, and Snap in one Qt app"
 arch=('x86_64' 'aarch64')
 url="https://github.com/niruxx/Athena"
 license=('GPL-3.0-or-later')
 # pkexec is in polkit; its password prompt needs an authentication agent
 # running in the session. Athena starts polkit-gnome itself when the
 # desktop doesn't run an agent (bare compositors such as niri or sway).
-depends=('git' 'curl' 'gtk4' 'libadwaita' 'polkit' 'polkit-gnome')
-makedepends=('cargo' 'gettext')
+depends=('git' 'curl' 'polkit' 'polkit-gnome' 'hicolor-icon-theme'
+         'qt6-base' 'qt6-declarative' 'qt6-svg' 'kirigami' 'qqc2-desktop-style' 'breeze-icons'
+         'kcolorscheme' 'kconfig' 'kcoreaddons' 'kdbusaddons' 'ki18n' 'kiconthemes' 'kio'
+         'knotifications' 'kservice' 'kstatusnotifieritem' 'kwindowsystem')
+makedepends=('cargo' 'cmake' 'gettext')
+checkdepends=('python')
 optdepends=('base-devel: AUR build prerequisites'
             'pacman-contrib: retained-version package cache cleanup'
             'snapper: system snapshots (configure root first)'
@@ -37,18 +41,17 @@ _reporoot="$startdir/../.."
 
 build() {
     cd "$_reporoot"
-    export CARGO_TARGET_DIR="$srcdir/target"
-    cargo build --release --locked -p athena
+    ATHENA_SKIP_TESTS=1 sh packaging/build.sh "$srcdir/build"
 }
 
 check() {
     cd "$_reporoot"
-    export CARGO_TARGET_DIR="$srcdir/target"
-    cargo test --release --locked -p athena-core
+    CARGO_TARGET_DIR="$srcdir/build/cargo" cargo test --release --locked -p athena-core -p athena-bridge
+    ctest --test-dir "$srcdir/build" -j "$(nproc)" --output-on-failure
 }
 
 package() {
     cd "$_reporoot"
-    DESTDIR="$pkgdir" sh packaging/install.sh "$srcdir/target/release/athena"
+    DESTDIR="$pkgdir" cmake --install "$srcdir/build"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

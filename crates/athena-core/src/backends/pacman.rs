@@ -7,7 +7,7 @@ use regex::Regex;
 
 use super::{indented, log_tail, read_lines, write_file_as_root};
 use crate::backend::{Backend, field};
-use crate::package::{OperationResult, PackageGroupInfo, PackageInfo, RepositoryAddField, RepositoryInfo, TransactionPreview};
+use crate::package::{OperationResult, PackageExtras, PackageGroupInfo, PackageInfo, RepositoryAddField, RepositoryInfo, TransactionPreview};
 use crate::process::{self, Command, executable_exists, lines, run};
 
 const PACMAN_CONF: &str = "/etc/pacman.conf";
@@ -36,6 +36,20 @@ pub(crate) fn parse_info_blocks(text: &str) -> HashMap<String, HashMap<String, S
     }
     flush(&mut fields);
     blocks
+}
+
+/// The packages in `pacman -Si` output that are, or provide, `capability`.
+fn providers(text: &str, capability: &str) -> Vec<String> {
+    let mut names: Vec<_> = parse_info_blocks(text)
+        .into_iter()
+        .filter(|(name, fields)| {
+            let provides = fields.get("Provides").map(String::as_str).unwrap_or_default();
+            name == capability || provides.split_whitespace().any(|p| p == capability || p.split('=').next() == Some(capability))
+        })
+        .map(|(name, _)| name)
+        .collect();
+    names.sort();
+    names
 }
 
 /// `pacman -Ss`: "repo/name version [(groups)] [installed]" headers, each
@@ -139,6 +153,23 @@ pub(crate) fn toggle_repository(lines: &mut [String], header_index: usize, enabl
     true
 }
 
+/// A `-Qi`/`-Si` block's facts for the details page.
+pub(crate) fn extras_from(fields: &HashMap<String, String>) -> PackageExtras {
+    let text = |key: &str| fields.get(key).filter(|v| *v != "None").cloned().unwrap_or_default();
+    let list = |key: &str| text(key).split_whitespace().map(str::to_owned).collect::<Vec<_>>();
+    PackageExtras {
+        repository: text("Repository"),
+        download_size: text("Download Size"),
+        installed_size: text("Installed Size"),
+        licenses: text("Licenses"),
+        maintainer: text("Packager"),
+        groups: list("Groups"),
+        dependencies: list("Depends On"),
+        optional_dependencies: Vec::new(),
+        build_date: text("Build Date"),
+    }
+}
+
 impl PacmanBackend {
     fn plan(args: &[&str], names: &[String], heading: &str) -> TransactionPreview {
         let mut all: Vec<String> = args.iter().map(|s| (*s).to_owned()).collect();
@@ -193,18 +224,23 @@ impl Backend for PacmanBackend {
 
     fn dependency_query(&self, capability: &str, find_requires: bool) -> Vec<PackageInfo> {
         let capability = capability.trim();
-        // pacman can't list providers across the sync database without an
-        // interactive prompt, and "Required By" only exists for installed
-        // packages, so only that direction for installed packages.
-        if capability.is_empty() || !find_requires {
+        if capability.is_empty() || capability.starts_with('-') {
             return Vec::new();
         }
-        let blocks = parse_info_blocks(&run("pacman", &["-Qi", capability], process::SHORT).stdout);
-        let required_by = blocks.get(capability).and_then(|f| f.get("Required By")).map(|s| s.trim()).unwrap_or("");
-        if required_by.is_empty() || required_by.eq_ignore_ascii_case("none") {
-            return Vec::new();
+        if !find_requires {
+            // pacman has no query for this, but describes every package at once.
+            return self.package_details(&providers(&run("pacman", &["-Si"], process::LONG).stdout, capability));
         }
-        self.package_details(&required_by.split_whitespace().map(str::to_owned).collect::<Vec<_>>())
+        // What's installed, then what the repositories offer.
+        let mut names = Vec::new();
+        for flag in ["-Qi", "-Sii"] {
+            let blocks = parse_info_blocks(&run("pacman", &[flag, "--", capability], process::LONG).stdout);
+            let required_by = blocks.get(capability).and_then(|f| f.get("Required By")).map(String::as_str).unwrap_or("None");
+            names.extend(required_by.split_whitespace().filter(|n| *n != "None").map(str::to_owned));
+        }
+        names.sort();
+        names.dedup();
+        self.package_details(&names)
     }
 
     fn package_details(&self, names: &[String]) -> Vec<PackageInfo> {
@@ -255,6 +291,22 @@ impl Backend for PacmanBackend {
                 pkg
             })
             .collect()
+    }
+
+    fn package_extras(&self, names: &[String]) -> HashMap<String, PackageExtras> {
+        if names.is_empty() {
+            return HashMap::new();
+        }
+        let with = |flag: &str| std::iter::once(flag.to_owned()).chain(names.iter().cloned()).collect::<Vec<_>>();
+        let mut extras: HashMap<String, PackageExtras> = parse_info_blocks(&run("pacman", &with("-Qi"), process::SHORT).stdout)
+            .into_iter()
+            .map(|(name, fields)| (name, extras_from(&fields)))
+            .collect();
+        // The repository's entry describes what an install or update fetches.
+        for (name, fields) in parse_info_blocks(&run("pacman", &with("-Si"), process::SHORT).stdout) {
+            extras.insert(name, extras_from(&fields));
+        }
+        extras
     }
 
     fn list_groups(&self) -> Vec<PackageGroupInfo> {
@@ -336,17 +388,23 @@ impl Backend for PacmanBackend {
     }
 
     fn download_commands(&self, names: &[String], destination: &str, include_dependencies: bool) -> Vec<Command> {
-        // -Sw downloads dependencies too unless --nodeps. It still takes
-        // pacman's database lock, hence pkexec.
-        let mut args = vec!["pacman".to_owned(), "-Sw".into(), "--noconfirm".into()];
-        if !include_dependencies {
-            args.push("--nodeps".into());
-        }
+        // Once only skips version checks; twice leaves dependencies out.
+        let nodeps = if include_dependencies { &[][..] } else { &["--nodeps", "--nodeps"][..] };
+        // pacman downloads as a user of its own, who can't write to someone's
+        // home folder. So it fills its cache as always, checking signatures,
+        // and the files are copied from there.
+        let mut commands = vec![Command::privileged(["pacman", "-Sw", "--noconfirm"].iter().chain(nodeps).map(|a| a.to_string()).chain(names.iter().cloned()))];
         if !destination.is_empty() {
-            args.push(format!("--cachedir={destination}"));
+            let query: Vec<String> = ["-Sp", "--print-format", "%f"].iter().chain(nodeps).map(|a| a.to_string()).chain(names.iter().cloned()).collect();
+            let conf = run("pacman-conf", &["CacheDir"], process::SHORT);
+            let cache = lines(&conf.stdout).next().unwrap_or("/var/cache/pacman/pkg").trim_end_matches('/').to_owned();
+            let files = run("pacman", &query, process::LONG);
+            if files.success() {
+                let files = lines(&files.stdout).filter(|f| f.contains(".pkg.tar") && !f.contains('/')).map(|f| format!("{cache}/{f}"));
+                commands.push(Command::new("cp", ["--".to_owned()].into_iter().chain(files).chain([destination.to_owned()])));
+            }
         }
-        args.extend(names.iter().cloned());
-        vec![Command::privileged(args)]
+        commands
     }
 
     fn preview_install(&self, names: &[String]) -> TransactionPreview {
@@ -432,6 +490,14 @@ mod tests {
     use super::*;
 
     #[test]
+    fn finds_providers() {
+        let text = "Name            : bash\nProvides        : sh\n\nName            : acl\nProvides        : libacl.so=1-64\n\nName            : dash\nProvides        : None\n";
+        assert_eq!(providers(text, "sh"), ["bash"]);
+        assert_eq!(providers(text, "libacl.so"), ["acl"]);
+        assert_eq!(providers(text, "dash"), ["dash"]);
+        assert!(providers(text, "s").is_empty());
+    }
+    #[test]
     fn search_output() {
         let text = "core/linux 6.17.1.arch1-1 [installed]\n    The Linux kernel and modules\nextra/linux-docs 6.17.1.arch1-1 (docs)\n    Documentation\n";
         let results = parse_search(text);
@@ -475,5 +541,16 @@ mod tests {
         assert!(toggle_repository(&mut conf, 6, false));
         assert_eq!(conf[6], "#[core]");
         assert_eq!(conf[8], "# a comment", "unrelated comments stay");
+    }
+
+    #[test]
+    fn extras() {
+        let blocks = parse_info_blocks(
+            "Repository      : extra\nName            : demo\nGroups          : None\nLicenses        : GPL-3.0-or-later\nDepends On      : glibc  qt6-base>=6.8\nDownload Size   : 1.50 MiB\nInstalled Size  : 4.00 MiB\nPackager        : A <a@example.org>\n",
+        );
+        let extras = extras_from(&blocks["demo"]);
+        assert_eq!(extras.dependencies, ["glibc", "qt6-base>=6.8"]);
+        assert!(extras.groups.is_empty());
+        assert_eq!((extras.download_size.as_str(), extras.repository.as_str()), ("1.50 MiB", "extra"));
     }
 }

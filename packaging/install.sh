@@ -1,7 +1,7 @@
 #!/bin/sh
-# Installs a built Athena under $DESTDIR$PREFIX (default /usr): the binary,
-# its desktop entry, GSettings schema, and icons. Every package (Arch, Debian, Fedora) uses
-# this, so they lay files out the same way. Run from the repository root:
+# Installs the GTK version under $DESTDIR$PREFIX (default /usr): the binary,
+# its desktop entry, GSettings schema, and icons. Only the AppImage still uses
+# this; packages use build.sh. Run from the repository root:
 #   DESTDIR=/tmp/stage sh packaging/install.sh target/release/athena
 set -eu
 BIN="${1:-target/release/athena}"

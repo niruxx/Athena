@@ -1,8 +1,17 @@
-# Desktop integration and releasing 4.0.0
+# Desktop integration and releasing
 
-Version 4.0.0 is prepared in Cargo, native packaging and AppStream metadata.
+Version 5.0.0-rc1, a release candidate, is prepared in Cargo, native packaging and AppStream metadata.
 No tag, GitHub release or Flathub submission is created by the local implementation.
 The roadmap keeps publication and unverified distribution formats open.
+
+The sections below were written for the GTK version. For the Qt version:
+
+- `sh packaging/build.sh` builds and runs every test. Each package build in
+  `packaging/` does the same in a container of its distribution.
+- `ctest` includes the portal and tray test, on a private bus.
+- The AppImage job still builds the GTK version.
+- Before releasing, work through the items marked 🟡 in
+  [FEATURE_PARITY.md](../FEATURE_PARITY.md).
 
 ## Background checks
 

@@ -11,10 +11,11 @@ on:
   workflow_dispatch:
 
 jobs:
+  # The Qt application's own tests run inside the Arch and Fedora package builds.
   test:
-    # Ubuntu 24.04 ships GTK 4.14 and libadwaita 1.5, the oldest versions
-    # Athena supports, so this also checks that it still builds against them.
-    name: Test (GTK 4.14 / libadwaita 1.5)
+    # The GTK version, still the base of the AppImage. Ubuntu 24.04 has the
+    # oldest GTK and libadwaita it supports.
+    name: Test core and GTK version
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +34,9 @@ jobs:
         run: |
           appstreamcli validate --no-net data/io.github.niruxx.Athena.metainfo.xml
           desktop-file-validate data/io.github.niruxx.Athena.desktop
-          for language in $(cat po/LINGUAS); do msgfmt --check --check-format po/$language.po -o /tmp/athena-$language.mo; done
+          for folder in po app/po; do
+            for language in $(cat $folder/LINGUAS); do msgfmt --check --check-format $folder/$language.po -o /tmp/athena-$language.mo; done
+          done
       - name: Clippy
         run: cargo clippy --locked --workspace -- -D warnings
 
@@ -43,7 +46,11 @@ jobs:
     container: archlinux:latest
     steps:
       - name: Install dependencies
-        run: pacman -Syu --noconfirm --needed git base-devel rust gettext gtk4 libadwaita polkit polkit-gnome
+        run: |
+          pacman -Syu --noconfirm --needed base-devel rust dbus cmake gettext python git curl polkit polkit-gnome hicolor-icon-theme \
+            qt6-base qt6-declarative qt6-svg kirigami qqc2-desktop-style breeze-icons kcolorscheme kconfig \
+            kcoreaddons kdbusaddons ki18n kiconthemes kio knotifications kservice kstatusnotifieritem \
+            kwindowsystem
       - uses: actions/checkout@v4
       - name: Create unprivileged build user
         run: |
@@ -55,18 +62,6 @@ jobs:
         with:
           name: athena-archlinux
           path: /tmp/output/*.pkg.tar.zst
-
-  debian:
-    name: Debian (.deb)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build package
-        run: bash packaging/debian/build-in-podman.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: athena-debian
-          path: dist-debian/*.deb
 
   fedora:
     name: Fedora (.rpm)

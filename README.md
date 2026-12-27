@@ -6,24 +6,24 @@
 
 **One place for every package on your Linux system.**
 
-Install, update, and remove software from your distribution's package manager (pacman, DNF, or APT), Flatpak, and Snap, in one GTK app.
+Install, update, and remove software from your distribution's package manager (pacman, DNF, or APT), Flatpak, and Snap, in one app for KDE Plasma and other Linux desktops.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Build and test](https://github.com/niruxx/Athena/actions/workflows/build.yml/badge.svg)](https://github.com/niruxx/Athena/actions/workflows/build.yml)
 
-<img src="docs/screenshots/discover.png" width="88%" alt="Discovering applications across package sources">
+<img src="docs/screenshots/home.png" width="88%" alt="Software Home, with a featured application and categories">
 
 </div>
 
 > [!NOTE]
-> Athena 4 replaces the Qt version with **Rust, GTK 4 and libadwaita**. Version 4.0.0 is prepared locally; publication, AppImage validation on its Ubuntu build baseline, and Flathub review remain tracked in **[ROADMAP.md](ROADMAP.md)**. The Qt version remains in git history at `b169b76`.
+> Athena's interface is moving from GTK 4 to **Qt 6 and Kirigami**. The packages for Arch and Fedora build the Qt version. It has not been released yet. Real installs, updates and removals pass on both in containers, but it needs more use on real desktops: see [FEATURE_PARITY.md](FEATURE_PARITY.md). The AppImage is still the GTK version.
 
 ## What it does today
 
 - **Desktop integration:** optional periodic update checks with desktop notifications, a Background portal consent request, and an Update/Quit tray menu on compatible desktops. Checks run without installing packages; review opens Athena.
 - **Localization:** gettext catalogs, a Spanish starter translation, and AppStream metadata for software centers.
 - **Home and Tools:** source update counts, installed totals, cache sizes, recent activity, cleanup previews, configuration/Flatpak backups, portable package lists, and Snapper/Timeshift integration with optional snapshots before transactions. See [Tools and recovery](docs/tools-and-recovery.md).
-- **Discover:** a virtualized application grid backed by native and Flatpak AppStream catalogs, with categories, merged source choices, package/dependency queries, and repository/architecture filters.
+- **Discover:** an application grid or list backed by native and Flatpak AppStream catalogs, with categories, merged source choices, package/dependency queries, and repository/architecture filters.
 - **AUR on Arch:** RPC search, foreign-package updates, dependency planning, and mandatory build-file review before execution. Full updates open AUR review after other sources finish.
 - **Arch tools:** unread news on Home, a news check before full updates, PKGBUILD viewing, helper management, and ranked mirror previews with backups. DNF has a fastestmirror setting.
 - **Flatpak and Snap tools:** Flatpak permissions, app-data sizes/open/clear, and leftovers; Snap channels, revision revert, enable/disable, interface connections, and confinement information.
@@ -37,7 +37,7 @@ Install, update, and remove software from your distribution's package manager (p
 - **Repositories:** switch each repository or Flatpak remote on or off, add new ones (including COPR on Fedora), and update package lists.
 - **See before you commit:** installs and removals show the resolved plan, with the dependencies pulled in or cleaned up, before anything runs.
 - **Watch it happen:** every change runs in a window with a progress bar read from the package manager's own output, the current step, and the full log. Failures say why in plain words, including a dismissed password prompt or a missing polkit agent.
-- **Fits any window:** the sidebar collapses to one pane in narrow windows, and the app follows your system's light/dark style and accent color.
+- **Fits your desktop:** the app follows your system's colors, accent, fonts and icons, or uses its own dark theme. The sidebar collapses to icons in narrow windows.
 
 <table>
 <tr>
@@ -49,7 +49,7 @@ Install, update, and remove software from your distribution's package manager (p
 <td><img src="docs/screenshots/repositories.png" alt="Repositories with on/off switches"></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/home.png" alt="Home dashboard"></td>
+<td><img src="docs/screenshots/updates.png" alt="Updates with an inspector"></td>
 <td><img src="docs/screenshots/aur-review.png" alt="Mandatory AUR build-file review"></td>
 </tr>
 <tr>
@@ -64,7 +64,7 @@ Install, update, and remove software from your distribution's package manager (p
 | --- | --- | --- |
 | Arch Linux and derivatives | pacman | tested |
 | Fedora / RHEL | dnf5 or dnf | implemented, parsers unit-tested |
-| Debian / Ubuntu | APT | implemented, parsers unit-tested |
+| Debian / Ubuntu | APT | implemented, parsers unit-tested; no packages for now |
 | Any of the above | Flatpak | tested |
 | Any of the above | Snap | implemented, parsers unit-tested |
 
@@ -72,39 +72,41 @@ AUR builds on Arch use mandatory editable PKGBUILD review, including dependency 
 
 ## Building
 
-You need Rust 1.92 or newer, GTK 4.14+, and libadwaita 1.5+.
+You need Rust 1.92 or newer, CMake, Qt 6.8+ and KDE Frameworks 6.13+. Ubuntu 24.04 is too old: it has no KDE Frameworks 6.
 
 ```bash
 # Arch
-sudo pacman -S rust gtk4 libadwaita curl git
-# Optional: native catalog, AUR builds, JPEG XL icons, mirror ranking
-sudo pacman -S archlinux-appstream-data base-devel libjxl reflector
-# Fedora
-sudo dnf install cargo gtk4-devel libadwaita-devel curl
-# Debian 13 / Ubuntu 24.04+
-sudo apt install cargo libgtk-4-dev libadwaita-1-dev curl
+sudo pacman -S --needed base-devel rust cmake gettext python git curl qt6-base qt6-declarative qt6-svg kirigami \
+  qqc2-desktop-style breeze-icons kcolorscheme kconfig kcoreaddons kdbusaddons ki18n kiconthemes kio \
+  knotifications kservice kstatusnotifieritem kwindowsystem
+# Optional: native catalog, JPEG XL icons, mirror ranking
+sudo pacman -S archlinux-appstream-data libjxl reflector
 ```
+
+For Fedora, the package list is in [packaging/fedora/build-in-podman.sh](packaging/fedora/build-in-podman.sh).
 
 ```bash
 git clone https://github.com/niruxx/Athena.git
 cd Athena
-cargo run --release
-cargo test            # the backends' parsers
+sh packaging/build.sh       # builds and tests in app/build
+app/build/athena
+sudo cmake --install app/build --strip   # optional: installs to /usr
 ```
+
+The tests never touch your packages: they run against [fake package managers](docs/qt-migration.md#tests), or in [throwaway containers](docs/qt-migration.md#real-packages). The GTK version still builds with `cargo run --release -p athena`.
 
 `cargo run -p athena-core --example probe` prints what each backend sees on your system (installed counts, updates, a test search, repositories) without changing anything.
 
 ### Packages
 
-Each distribution's package is built in a container of that distribution, so it links against its own GTK:
+Each distribution's package is built in a container of that distribution, so it links against its own Qt:
 
 ```bash
 packaging/arch/build-in-podman.sh     # dist-arch/athena-….pkg.tar.zst
-packaging/debian/build-in-podman.sh   # dist-debian/athena_….deb
 packaging/fedora/build-in-podman.sh   # dist-fedora/athena-….rpm
 ```
 
-These need [podman](https://podman.io/). CI builds all three on every push.
+These need [podman](https://podman.io/). CI builds both on every push. Debian and Ubuntu packages are on hold.
 
 ## Privileges
 
@@ -117,10 +119,12 @@ Searching, listing, and previews never need a password.
 ## Project layout
 
 ```
-crates/athena-core   backends (pacman, DNF, APT, Flatpak, Snap), process running, polkit, parsers. No GTK
-crates/athena        the GTK 4 / libadwaita app
-data/                desktop entry and icons
-packaging/           PKGBUILD, Debian and Fedora container builds, shared install script
+crates/athena-core    backends (pacman, DNF, APT, Flatpak, Snap, AUR), process running, polkit, parsers. No GUI
+crates/athena-bridge  the service layer between the core and the interface
+app/                  the Qt 6 / Kirigami application, its tests and translations
+crates/athena         the GTK 4 version, kept until the Qt version has been validated
+data/                 desktop entry, metadata and icons
+packaging/            build script, PKGBUILD, Fedora container build (Debian's is on hold)
 ```
 
 ## Changelog and license
@@ -132,7 +136,7 @@ See [CHANGELOG.md](CHANGELOG.md). Athena is licensed under the [GNU General Publ
 Enable background package checks in Preferences to request desktop permission.
 The default interval is four hours; closing a window then keeps checks running.
 Use Quit to end the process. Login startup is managed by the Background portal.
-GNOME uses notifications; desktops with a StatusNotifierWatcher also get a tray menu.
+Desktops with a system tray also get a tray menu; the others only get notifications.
 
-See [release and packaging notes](docs/releasing.md), [translation instructions](po/README.md),
+See [release and packaging notes](docs/releasing.md), [translation instructions](app/po/README.md),
 and the [Flathub readiness assessment](packaging/flatpak/README.md).

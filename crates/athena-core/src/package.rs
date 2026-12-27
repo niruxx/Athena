@@ -65,6 +65,21 @@ pub struct TransactionPreview {
     pub plan_text: String,
 }
 
+/// Facts about one package beyond [`PackageInfo`], for its details page.
+/// Anything the source doesn't report stays empty.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct PackageExtras {
+    pub repository: String,
+    pub download_size: String,
+    pub installed_size: String,
+    pub licenses: String,
+    pub maintainer: String,
+    pub groups: Vec<String>,
+    pub dependencies: Vec<String>,
+    pub optional_dependencies: Vec<String>,
+    pub build_date: String,
+}
+
 /// Whether an operation that ran to completion in the background worked,
 /// with its output for an error message when it didn't.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

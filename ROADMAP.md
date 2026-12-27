@@ -1,6 +1,22 @@
-# Athena roadmap: Rust + GTK rewrite
+# Athena roadmap
 
-Athena is being rewritten from C++/Qt to **Rust with GTK 4 and libadwaita**. This file tracks what the new version needs to do everything the Qt version did (the last Qt release is **3.0.0**, recoverable from git history at commit `b169b76`), in the order it's planned.
+## Qt 6 and KDE Plasma
+
+The interface is moving to Qt 6 and Kirigami: [how it's built](docs/qt-migration.md), [state of each feature](FEATURE_PARITY.md).
+
+- [x] Service layer, application, tests, translations, and packages for Arch and Fedora
+- [x] Run real installs, updates and removals on Arch and Fedora, in containers
+- [ ] Take, undo and roll back snapshots with a real Snapper and Timeshift
+- [ ] Try it on GNOME, niri and Hyprland, and with a screen reader
+- [ ] AppImage of the Qt version, on a base newer than Ubuntu 24.04
+- [ ] Remove `crates/athena` (GTK), `po/` and `packaging/install.sh`
+- [ ] Release
+
+On hold: Debian and Ubuntu packages. `packaging/debian` last built on Debian 13 in December 2026 and isn't maintained for now.
+
+## Rust + GTK rewrite (4.0)
+
+Athena 4.0 was rewritten from C++/Qt to **Rust with GTK 4 and libadwaita**. This file tracks what the new version needs to do everything the Qt version did (the last Qt release is **3.0.0**, recoverable from git history at commit `b169b76`), in the order it's planned.
 
 `[x]` done · `[~]` partly done (what's missing is listed under it) · `[ ]` not started
 

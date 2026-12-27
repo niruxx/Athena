@@ -136,6 +136,22 @@ impl Backend for AurBackend {
         let installed = foreign();
         info(names).unwrap_or_default().into_iter().map(|p| package_info(p, &installed)).collect()
     }
+    fn package_extras(&self, names: &[String]) -> HashMap<String, crate::PackageExtras> {
+        info(names)
+            .unwrap_or_default()
+            .into_iter()
+            .map(|p| {
+                (
+                    p.name,
+                    crate::PackageExtras {
+                        repository: "AUR".into(),
+                        dependencies: p.depends,
+                        ..Default::default()
+                    },
+                )
+            })
+            .collect()
+    }
     fn list_installed(&self) -> Vec<PackageInfo> {
         let installed = foreign();
         info(&installed.keys().cloned().collect::<Vec<_>>())
@@ -714,7 +730,7 @@ pub fn execute_manifest(path: &Path) -> Result<(), String> {
         for entry in fs::read_dir(&artifacts).map_err(|e| e.to_string())?.flatten() {
             let path = entry.path();
             if path.to_string_lossy().contains(".pkg.tar") && !path.to_string_lossy().ends_with(".sig") {
-                let output = process::run("pacman", &["-Qp", "--print-format", "%n", "--", &path.to_string_lossy()], process::SHORT);
+                let output = process::run("pacman", &["-Qqp", "--", &path.to_string_lossy()], process::SHORT);
                 let name = output.stdout.trim();
                 if output.success() && unit.packages.iter().any(|p| p == name) {
                     selected.insert(name.to_owned(), path);

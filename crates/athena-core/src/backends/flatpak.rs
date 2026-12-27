@@ -7,7 +7,7 @@ use std::path::PathBuf;
 
 use super::{by_name, indented, tab_rows, with_names};
 use crate::backend::{Backend, field};
-use crate::package::{OperationResult, PackageInfo, RepositoryAddField, RepositoryInfo, TransactionPreview};
+use crate::package::{OperationResult, PackageExtras, PackageInfo, RepositoryAddField, RepositoryInfo, TransactionPreview};
 use crate::process::{self, Command, executable_exists, run};
 
 pub struct FlatpakBackend;
@@ -284,6 +284,30 @@ impl Backend for FlatpakBackend {
                 // exact match from a search.
                 let out = run("flatpak", &["search", name, SEARCH_COLUMNS], process::SHORT);
                 tab_rows(&out.stdout).find(|f| f.len() >= 6 && f[2] == name).map(|f| search_row(&f))
+            })
+            .collect()
+    }
+
+    fn package_extras(&self, names: &[String]) -> HashMap<String, PackageExtras> {
+        // --cached: the metadata the last refresh fetched, so this stays local.
+        let out = run(
+            "flatpak",
+            &["remote-ls", "--cached", "--app", "--columns=application,download-size,installed-size,runtime,origin"],
+            process::SHORT,
+        );
+        tab_rows(&out.stdout)
+            .filter(|f| f.len() >= 5 && names.iter().any(|n| n == f[0]))
+            .map(|f| {
+                (
+                    f[0].to_owned(),
+                    PackageExtras {
+                        download_size: f[1].replace('\u{a0}', " "),
+                        installed_size: f[2].replace('\u{a0}', " "),
+                        dependencies: Some(f[3]).filter(|r| !r.is_empty()).map(str::to_owned).into_iter().collect(),
+                        repository: f[4].to_owned(),
+                        ..Default::default()
+                    },
+                )
             })
             .collect()
     }

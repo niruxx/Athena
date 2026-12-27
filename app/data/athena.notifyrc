@@ -1,0 +1,12 @@
+[Global]
+IconName=io.github.niruxx.Athena
+DesktopEntry=io.github.niruxx.Athena
+Comment=Athena
+
+[Event/updatesAvailable]
+Name=Software updates available
+Name[es]=Actualizaciones de software disponibles
+Comment=Background checks found packages with updates
+Comment[es]=La comprobación en segundo plano encontró paquetes con actualizaciones
+Action=Popup
+Urgency=Low

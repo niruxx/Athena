@@ -1,4 +1,7 @@
-# Translating Athena
+# Translating the GTK version
+
+The Qt version's catalogs are in [app/po](../app/po/README.md). These are only for the
+GTK version in `crates/athena`, and update with `sh scripts/update-translations.sh --gtk`.
 
 The UI uses GNU gettext's `athena` domain and UTF-8 catalogs. English is the
 fallback. `es.po` is a starter Spanish catalog; untranslated messages fall back
@@ -7,7 +10,7 @@ to English. Package descriptions and manager output keep the source's language.
 With GNU gettext 0.26 or newer (Rust support), run:
 
 ```
-sh scripts/update-translations.sh
+sh scripts/update-translations.sh --gtk
 msginit --input=po/athena.pot --locale=LANGUAGE --output-file=po/LANGUAGE.po
 msgfmt --check --check-format po/LANGUAGE.po -o /tmp/athena.mo
 ```

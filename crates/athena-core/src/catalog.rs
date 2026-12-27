@@ -18,6 +18,14 @@ pub struct Offer {
     pub architecture: String,
     pub reference: String,
 }
+/// The newest release a catalog describes.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Release {
+    pub version: String,
+    /// Seconds since the epoch; 0 when the catalog gives no date.
+    pub timestamp: i64,
+    pub notes: String,
+}
 #[derive(Debug, Clone, Default)]
 pub struct App {
     pub id: String,
@@ -30,6 +38,9 @@ pub struct App {
     pub screenshots: Vec<String>,
     pub aliases: Vec<String>,
     pub offers: Vec<Offer>,
+    pub license: String,
+    pub developer: String,
+    pub release: Release,
 }
 #[derive(Debug, Default)]
 pub struct Catalog {
@@ -150,6 +161,15 @@ impl Catalog {
             if target.homepage.is_empty() {
                 target.homepage = app.homepage;
             }
+            if target.license.is_empty() {
+                target.license = app.license;
+            }
+            if target.developer.is_empty() {
+                target.developer = app.developer;
+            }
+            if app.release.timestamp > target.release.timestamp {
+                target.release = app.release;
+            }
             for screenshot in app.screenshots {
                 if !target.screenshots.contains(&screenshot) {
                     target.screenshots.push(screenshot);
@@ -219,6 +239,34 @@ fn icon_path(input: &Input, origin: &str, name: &str) -> String {
     String::new()
 }
 
+/// Fedora's catalog still uses the older name.
+fn is_application(kind: &str) -> bool {
+    ["desktop-application", "desktop"].contains(&kind)
+}
+
+const LANG: (&str, &str) = ("http://www.w3.org/XML/1998/namespace", "lang");
+
+/// The untranslated paragraphs and list items of a `<description>` as plain
+/// text. Translations are either whole descriptions or single paragraphs.
+fn paragraphs(node: roxmltree::Node<'_, '_>, separator: &str) -> String {
+    node.descendants()
+        .filter(|n| (n.has_tag_name("p") || n.has_tag_name("li")) && n.attribute(LANG).is_none())
+        .map(|n| {
+            let text = n.descendants().filter(|n| n.is_text()).filter_map(|n| n.text()).collect::<String>();
+            let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+            if n.has_tag_name("li") { format!("• {text}") } else { text }
+        })
+        .collect::<Vec<_>>()
+        .join(separator)
+}
+fn day_timestamp(date: &str) -> i64 {
+    date.get(..10)
+        .and_then(|d| chrono::NaiveDate::parse_from_str(d, "%Y-%m-%d").ok())
+        .and_then(|d| d.and_hms_opt(0, 0, 0))
+        .map(|d| d.and_utc().timestamp())
+        .unwrap_or(0)
+}
+
 pub fn parse_xml(xml: &str, input: &Input) -> Result<Vec<App>, String> {
     let doc = roxmltree::Document::parse(xml).map_err(|e| e.to_string())?;
     let root = doc.root_element();
@@ -227,7 +275,7 @@ pub fn parse_xml(xml: &str, input: &Input) -> Result<Vec<App>, String> {
     let mut apps = Vec::new();
     for node in doc
         .descendants()
-        .filter(|n| n.has_tag_name("component") && n.attribute("type") == Some("desktop-application"))
+        .filter(|n| n.has_tag_name("component") && n.attribute("type").is_some_and(is_application))
     {
         let id = unlocalized(node, "id");
         if id.is_empty() {
@@ -240,16 +288,39 @@ pub fn parse_xml(xml: &str, input: &Input) -> Result<Vec<App>, String> {
             ..Default::default()
         };
         for field in node.children() {
-            if field.has_tag_name("description") && field.attribute(("http://www.w3.org/XML/1998/namespace", "lang")).is_none() {
-                app.description = field
-                    .descendants()
-                    .filter(|n| n.has_tag_name("p") || n.has_tag_name("li"))
-                    .map(|n| n.descendants().filter(|n| n.is_text()).filter_map(|n| n.text()).collect::<String>())
-                    .collect::<Vec<_>>()
-                    .join("\n\n");
+            if field.has_tag_name("description") && field.attribute(LANG).is_none() {
+                app.description = paragraphs(field, "\n\n");
             }
             if field.has_tag_name("url") && field.attribute("type") == Some("homepage") {
                 app.homepage = field.text().unwrap_or_default().into();
+            }
+            if field.has_tag_name("project_license") {
+                app.license = field.text().unwrap_or_default().trim().into();
+            }
+            if field.has_tag_name("developer") {
+                app.developer = unlocalized(field, "name");
+            }
+            if field.has_tag_name("developer_name") && app.developer.is_empty() {
+                app.developer = field.text().unwrap_or_default().trim().into();
+            }
+            if field.has_tag_name("releases") {
+                app.release = field
+                    .children()
+                    .filter(|n| n.has_tag_name("release") && n.attribute("type") != Some("development"))
+                    .map(|n| Release {
+                        version: n.attribute("version").unwrap_or_default().into(),
+                        timestamp: n
+                            .attribute("timestamp")
+                            .and_then(|t| t.parse().ok())
+                            .unwrap_or_else(|| day_timestamp(n.attribute("date").unwrap_or_default())),
+                        notes: n
+                            .children()
+                            .find(|n| n.has_tag_name("description") && n.attribute(LANG).is_none())
+                            .map(|n| paragraphs(n, "\n"))
+                            .unwrap_or_default(),
+                    })
+                    .max_by_key(|r| r.timestamp)
+                    .unwrap_or_default();
             }
             if field.has_tag_name("categories") {
                 app.categories = field.children().filter_map(|n| n.text()).map(str::to_owned).collect();
@@ -358,7 +429,7 @@ pub fn parse_yaml(text: &str, input: &Input) -> Result<Vec<App>, String> {
             media = localized(&value["MediaBaseUrl"]);
             continue;
         }
-        if value["Type"].as_str() != Some("desktop-application") {
+        if !value["Type"].as_str().is_some_and(is_application) {
             continue;
         }
         let id = localized(&value["ID"]);
@@ -376,6 +447,21 @@ pub fn parse_yaml(text: &str, input: &Input) -> Result<Vec<App>, String> {
         };
         if let Some(categories) = value["Categories"].as_sequence() {
             app.categories = categories.iter().filter_map(|v| v.as_str().map(str::to_owned)).collect();
+        }
+        app.license = localized(&value["ProjectLicense"]);
+        app.developer = localized(&value["Developer"]["name"]);
+        if app.developer.is_empty() {
+            app.developer = localized(&value["DeveloperName"]);
+        }
+        if let Some(release) = value["Releases"]
+            .as_sequence()
+            .and_then(|r| r.iter().max_by_key(|r| r["unix-timestamp"].as_i64().unwrap_or(0)))
+        {
+            app.release = Release {
+                version: localized(&release["version"]),
+                timestamp: release["unix-timestamp"].as_i64().unwrap_or(0),
+                notes: plain_markup(&localized(&release["description"])),
+            };
         }
         let icons = &value["Icon"];
         app.icon = localized(&icons["stock"]);
@@ -467,7 +553,8 @@ fn flatpak_files(root: &Path, scope: &str, files: &mut Vec<Input>) {
         }
     }
 }
-pub fn load(native: &str) -> Catalog {
+/// Every catalog file there is right now.
+fn inputs(native: &str) -> Vec<Input> {
     let mut files = Vec::new();
     for root in [
         "/usr/share/swcatalog/xml",
@@ -510,6 +597,26 @@ pub fn load(native: &str) -> Catalog {
             .unwrap_or_else(|| PathBuf::from(home).join(".local/share"));
         flatpak_files(&data.join("flatpak/appstream"), "user", &mut files);
     }
+    files
+}
+type Stamp = Vec<(PathBuf, Option<std::time::SystemTime>)>;
+static LOADED: RwLock<Stamp> = RwLock::new(Vec::new());
+fn stamp(files: &[Input]) -> Stamp {
+    let mut stamp: Stamp = files
+        .iter()
+        // Flatpak switches a link to the newest data.
+        .map(|f| (fs::canonicalize(&f.path).unwrap_or(f.path.clone()), fs::metadata(&f.path).and_then(|m| m.modified()).ok()))
+        .collect();
+    stamp.sort();
+    stamp
+}
+/// Whether catalog files came, went or were updated since the last load.
+pub fn changed(native: &str) -> bool {
+    stamp(&inputs(native)) != *LOADED.read().unwrap()
+}
+pub fn load(native: &str) -> Catalog {
+    let files = inputs(native);
+    *LOADED.write().unwrap() = stamp(&files);
     let mut apps = Vec::new();
     let mut warnings = Vec::new();
     let mut seen = HashSet::new();
@@ -602,6 +709,13 @@ mod tests {
         assert_eq!(catalog.find("firefox-bin").unwrap().offers.len(), 2);
     }
     #[test]
+    fn fedora_names_applications_differently() {
+        let xml = r#"<components origin="fedora"><component type="desktop"><id>firefox.desktop</id><name>Firefox</name><pkgname>firefox</pkgname></component><component type="font"><id>a</id><pkgname>a</pkgname></component></components>"#;
+        let apps = parse_xml(xml, &Input { backend: "dnf".into(), ..Default::default() }).unwrap();
+        assert_eq!(apps.len(), 1);
+        assert_eq!(apps[0].offers[0].package, "firefox");
+    }
+    #[test]
     fn dep11_documents() {
         let yaml = "---\nFile: DEP-11\nOrigin: debian-main\nMediaBaseUrl: https://example.org/media\n---\nType: desktop-application\nID: org.example.App\nPackage: example\nName:\n  C: Example\nSummary:\n  C: Demo\nCategories: [Utility]\nScreenshots:\n- source-image:\n    url: app/image.png\n";
         let apps = parse_yaml(
@@ -659,5 +773,14 @@ mod tests {
         assert!(parse_yaml("Type: [broken", &Input::default()).is_err());
         assert!(icon_path(&Input::default(), "../../outside", "../../secret.png").is_empty());
         assert_eq!(plain_markup("<p>Hello <em>world</em>.</p>"), "Hello world.");
+    }
+    #[test]
+    fn newest_stable_release_license_and_developer() {
+        let input = Input { backend: "pacman".into(), ..Default::default() };
+        let xml = r#"<components><component type="desktop-application"><id>a</id><pkgname>a</pkgname><project_license>MIT</project_license><developer id="x"><name>Dev</name></developer><releases><release version="1" date="2026-01-02"/><release type="development" version="3" timestamp="1999999999"/><release version="2" timestamp="1780000000"><description xml:lang="ar"><p>لا</p></description><description><p>Fixes</p><ul><li>One</li></ul></description></release></releases></component></components>"#;
+        let app = &parse_xml(xml, &input).unwrap()[0];
+        assert_eq!((app.license.as_str(), app.developer.as_str(), app.release.version.as_str()), ("MIT", "Dev", "2"));
+        assert_eq!(app.release.notes, "Fixes\n• One");
+        assert_eq!(day_timestamp("1970-01-02"), 86400);
     }
 }

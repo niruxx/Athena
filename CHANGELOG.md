@@ -3,6 +3,51 @@
 All notable changes to Athena are documented in this file. Newest release first;
 append new entries above as changes land.
 
+## [5.0.0-rc1] - 2026-12-26
+
+A release candidate, for testing before 5.0.0.
+
+Athena's interface is now built with **Qt 6, KDE Frameworks and Kirigami**. The
+package handling underneath is the same. [FEATURE_PARITY.md](FEATURE_PARITY.md)
+lists every feature, what changed and what still needs testing.
+
+### Added
+
+- A Home page with a featured application, categories, suggested and recently
+  updated applications, and the system overview.
+- Updates as a table with sizes, a filter per source, and an inspector with
+  release notes.
+- License, dependencies, download size and release notes in package details.
+- An Athena color theme next to the system's colors, light and dark.
+- Stop After This Step, for transactions with several steps.
+- Shortcuts for the main pages: Alt+1 to Alt+6.
+- Clear All Selected, next to the selected packages' other actions, in the menu of
+  a package, and as Ctrl+Shift+A.
+- Transitions between pages, details and dialogs, and on buttons and lists. They
+  follow the desktop's animation speed.
+- Searching pacman packages by what they provide, and by what requires them even
+  when they aren't installed.
+
+### Changed
+
+- Choosing one pacman update updates the whole system. Arch Linux doesn't
+  support partial upgrades.
+- pacman no longer reinstalls a package that has a pending update, and warns
+  when you install something while updates are pending.
+- Preferences are stored in `athenarc`. Existing ones are copied once.
+- Athena needs Qt 6.8 and KDE Frameworks 6.13. Packages are built for Arch Linux
+  and Fedora; Debian and Ubuntu packages are on hold. The AppImage remains the
+  GTK version for now.
+
+### Fixed
+
+- AUR packages can be installed again: every build stopped after building.
+- Fedora's applications appear in Discover.
+- Downloading packages works with pacman 7, and leaves out dependencies when
+  asked to.
+- New catalog data appears without a restart.
+- Discover's categories and Home's suggested applications are visible.
+
 ## [4.0.2] - 2026-12-09
 
 - Fix installed-package selection, hover feedback, and filtered-list scrolling.

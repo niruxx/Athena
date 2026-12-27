@@ -40,7 +40,7 @@ dependencies = [
 
 [[package]]
 name = "athena"
-version = "4.0.2"
+version = "5.0.0-rc1"
 dependencies = [
  "async-channel",
  "athena-core",
@@ -50,8 +50,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "athena-bridge"
+version = "5.0.0-rc1"
+dependencies = [
+ "athena-core",
+ "serde_json",
+]
+
+[[package]]
 name = "athena-core"
-version = "4.0.2"
+version = "5.0.0-rc1"
 dependencies = [
  "chrono",
  "csv",
