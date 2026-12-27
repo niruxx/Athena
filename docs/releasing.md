@@ -4,12 +4,9 @@ Version 5.0.0-rc1, a release candidate, is prepared in Cargo, native packaging a
 No tag, GitHub release or Flathub submission is created by the local implementation.
 The roadmap keeps publication and unverified distribution formats open.
 
-The sections below were written for the GTK version. For the Qt version:
-
 - `sh packaging/build.sh` builds and runs every test. Each package build in
   `packaging/` does the same in a container of its distribution.
 - `ctest` includes the portal and tray test, on a private bus.
-- The AppImage job still builds the GTK version.
 - Before releasing, work through the items marked 🟡 in
   [FEATURE_PARITY.md](../FEATURE_PARITY.md).
 
@@ -40,47 +37,29 @@ registers with a watcher when it appears. GNOME does not require a tray.
 ## Checks
 
 ```
-cargo test --locked --workspace
+sh packaging/build.sh
 cargo clippy --locked --workspace -- -D warnings
-cargo build --release --locked -p athena
 appstreamcli validate --no-net data/io.github.niruxx.Athena.metainfo.xml
 desktop-file-validate data/io.github.niruxx.Athena.desktop
 ```
 
-The ignored portal/tray integration test uses a private bus and a GTK display;
-it must never run against a real session's service names:
-
-```
-ATHENA_PRIVATE_BUS_TEST=1 GDK_BACKEND=x11 GSK_RENDERER=cairo \
-  xvfb-run -a dbus-run-session -- cargo test --locked -p athena \
-  portal_consent_cancellation_and_tray_wire_protocol -- --ignored --test-threads=1
-```
-
-It covers portal grant, denial, cancellation/Close, watcher registration,
-DBusMenu's layout signature, tray properties and the Update action. The local
-Broadway run passed. Screenshots were refreshed with the debug harness; a Spanish
-catalog was compiled and exercised in the running interface. Native package
-staging validates schema, metainfo, desktop entry and compiled catalogs.
-
 ## Distribution artifacts
 
-Native build scripts remain in `packaging/{arch,debian,fedora}`. They install the
-same metadata and catalogs using `packaging/install.sh`. Debian installs Rust
-1.92 in its disposable container because the distribution compiler can be older
-than the GTK bindings' minimum. Building these packages requires the existing
-container tooling; no host packages are installed by validation.
+`packaging/{arch,fedora,appimage}/build-in-podman.sh` each build in a container
+and lay out the same files through `packaging/build.sh`. No host packages are
+installed.
 
-`packaging/appimage/build.sh` and the CI job target **Ubuntu 24.04 x86_64**. The
-upstream GTK plugin, linuxdeploy and their checksums are pinned in `tools.json`.
-The wrapper preserves Wayland selection and libadwaita appearance. Host package
-commands have the bundle's libraries/module paths removed so they use host
-libraries. The internal reviewed-AUR runner keeps its own bundle environment.
+The AppImage is built on **Debian 13**, the oldest distribution with the Qt and
+KDE Frameworks Athena needs. It runs there and on anything newer.
+`packaging/appimage/bundle.sh` adds the QML modules and Qt plugins, then
+`check.sh` starts the result without a display and fails if anything is missing.
+After importing a new QML module or using a new kind of plugin, run it again.
 
-The development Arch machine's newer GdkPixbuf uses Glycin helpers and lacks the
-legacy module directory expected by linuxdeploy's GTK plugin. The local build
-failed there. Do not label an AppImage validated until the Ubuntu CI artifact
-passes command-line and GUI checks on that baseline and another supported distro.
-The script rejects other build hosts rather than emitting a misleading artifact.
+The build tools are pinned in `tools.json`. Use numbered releases: upstream
+replaces the files of "continuous" ones, and the checksum then fails.
+
+`AppRun` puts the bundle first in `XDG_DATA_DIRS`. `athena-core` gives package
+tools the system's value back.
 
 The [Flathub assessment](../packaging/flatpak/README.md) records the remaining
 host-companion work and external permission review. There is no working Flatpak

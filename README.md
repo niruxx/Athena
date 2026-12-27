@@ -16,7 +16,7 @@ Install, update, and remove software from your distribution's package manager (p
 </div>
 
 > [!NOTE]
-> Athena's interface is moving from GTK 4 to **Qt 6 and Kirigami**. The packages for Arch and Fedora build the Qt version. It has not been released yet. Real installs, updates and removals pass on both in containers, but it needs more use on real desktops: see [FEATURE_PARITY.md](FEATURE_PARITY.md). The AppImage is still the GTK version.
+> Athena 5 has a new interface built with **Qt 6 and Kirigami**, replacing GTK 4. It's a release candidate: real installs, updates and removals pass on Arch and Fedora in containers, but it needs more use on real desktops. See [FEATURE_PARITY.md](FEATURE_PARITY.md).
 
 ## What it does today
 
@@ -93,7 +93,7 @@ app/build/athena
 sudo cmake --install app/build --strip   # optional: installs to /usr
 ```
 
-The tests never touch your packages: they run against [fake package managers](docs/qt-migration.md#tests), or in [throwaway containers](docs/qt-migration.md#real-packages). The GTK version still builds with `cargo run --release -p athena`.
+The tests never touch your packages: they run against [fake package managers](docs/qt-migration.md#tests), or in [throwaway containers](docs/qt-migration.md#real-packages).
 
 `cargo run -p athena-core --example probe` prints what each backend sees on your system (installed counts, updates, a test search, repositories) without changing anything.
 
@@ -104,9 +104,10 @@ Each distribution's package is built in a container of that distribution, so it 
 ```bash
 packaging/arch/build-in-podman.sh     # dist-arch/athena-….pkg.tar.zst
 packaging/fedora/build-in-podman.sh   # dist-fedora/athena-….rpm
+packaging/appimage/build-in-podman.sh # dist-appimage/Athena-….AppImage
 ```
 
-These need [podman](https://podman.io/). CI builds both on every push. Debian and Ubuntu packages are on hold.
+These need [podman](https://podman.io/). CI builds all three on every push. The AppImage is built on Debian 13 and needs glibc 2.41 or newer: Debian 13, Ubuntu 25.04, Fedora 42, Arch, or later. Debian and Ubuntu packages are on hold.
 
 ## Privileges
 
@@ -122,9 +123,8 @@ Searching, listing, and previews never need a password.
 crates/athena-core    backends (pacman, DNF, APT, Flatpak, Snap, AUR), process running, polkit, parsers. No GUI
 crates/athena-bridge  the service layer between the core and the interface
 app/                  the Qt 6 / Kirigami application, its tests and translations
-crates/athena         the GTK 4 version, kept until the Qt version has been validated
 data/                 desktop entry, metadata and icons
-packaging/            build script, PKGBUILD, Fedora container build (Debian's is on hold)
+packaging/            build script, PKGBUILD, Fedora and AppImage container builds (Debian's is on hold)
 ```
 
 ## Changelog and license

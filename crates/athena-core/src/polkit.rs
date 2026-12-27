@@ -33,7 +33,7 @@ const AGENT_NAMES: &[&str] = &[
 ];
 
 /// Where distributions install the agents Athena can start, in order of
-/// preference (GTK ones first, to match the app).
+/// preference: the one the packages depend on first.
 const AGENT_PATHS: &[&str] = &[
     "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1", // Arch, Debian
     "/usr/libexec/polkit-gnome-authentication-agent-1",          // Fedora

@@ -39,9 +39,9 @@ A request that would change the system returns a **token**, plus text describing
 6. Repositories, Flatpak, Snap, build tools, tools, news
 7. Notifications, tray, portal, settings import
 8. Packaging, translations, tests
-9. Remove `crates/athena` (GTK) after the Qt version has been validated on real systems
+9. Remove the GTK version (`crates/athena`)
 
-Phases 1 to 8 are done. Real transactions pass in containers. Phase 9 waits for use on real desktops.
+All are done. Real transactions pass in containers.
 
 ## Tests
 

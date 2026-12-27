@@ -1,8 +1,8 @@
 # Catalog, AUR review, and source tools
 
-Phases 3–5 extend the GTK app without adding GTK dependencies to `athena-core`.
+These features live in `athena-core`, which has no GUI dependencies.
 The core owns catalog parsing, RPC, dependency planning, review verification,
-and command construction. GTK pages call blocking work on worker threads.
+and command construction. The interface calls blocking work on worker threads.
 
 ## AppStream implementation choice
 

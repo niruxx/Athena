@@ -1,6 +1,6 @@
 # Feature parity: GTK 4 → Qt 6 / Kirigami
 
-Inventory of everything the GTK frontend (`crates/athena`) does, taken from its source, and where each item stands in the Qt frontend (`app/`, `crates/athena-bridge`).
+Inventory of everything the GTK frontend (`crates/athena`, removed after commit `028f972`) did, taken from its source, and where each item stands in the Qt frontend (`app/`, `crates/athena-bridge`).
 
 **Every feature is implemented, and all but one are verified.** Of 82 items, 78 are verified, 3 changed on purpose, and 1 (system snapshots) has only run against a fake Snapper.
 
@@ -153,11 +153,11 @@ Interface:
 - **The window keeps the desktop's title bar,** with the menu row below it. The mock-up joined the two, which needs client-side decorations.
 - **"Suggested applications", not "Popular".** No source reports popularity. It's a fixed list, and the featured application changes daily.
 - **"Recently updated", not "Recently added".** Catalogs only say when a release came out.
-- **Settings are in `athenarc`.** GSettings values are copied once and left alone, so the GTK version still works with its own.
+- **Settings are in `athenarc`.** GSettings values are copied once and left alone, so going back to 4.0 loses nothing.
 
 ## Found by the real runs
 
-These also affect the GTK version. They are fixed in the code both share, except where noted.
+These also affected the GTK version, except where noted.
 
 - **No AUR package could be installed.** After building, Athena read the package's name with an option pacman doesn't have.
 - **Fedora's applications never appeared in Discover.** Its catalog uses an older name for them.
@@ -169,8 +169,6 @@ These also affect the GTK version. They are fixed in the code both share, except
 
 ## Not done
 
-- **The AppImage is still the GTK version.** It is built on Ubuntu 24.04, which has no KDE Frameworks 6. A Qt AppImage needs a newer base.
-- **Debian and Ubuntu packages are on hold.** The Qt version passed its tests on Debian 13. Ubuntu 24.04 can't run it, for the same reason as the AppImage.
+- **Debian and Ubuntu packages are on hold.** The Qt version passed its tests on Debian 13. Ubuntu 24.04 can't run it: it has no KDE Frameworks 6.
 - **Not tried on GNOME, niri or Hyprland.** It has run on X11 and on a virtual KWin Wayland session. Nothing in it needs Plasma's shell.
 - **Not tried with a screen reader.** A test checks that every control has a name. With Qt 6.8 (Debian 13), Qt's own text buttons don't report theirs.
-- **`crates/athena` (GTK) is still here.** It should go once the Qt version has been used on real systems.

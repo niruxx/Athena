@@ -3,7 +3,6 @@
 # they all lay files out the same way. Run from anywhere:
 #   DESTDIR=/tmp/stage sh packaging/build.sh [build folder]
 # PREFIX defaults to /usr. ATHENA_SKIP_TESTS=1 leaves the tests out.
-# packaging/install.sh stages the GTK version instead.
 set -eu
 cd "$(dirname "$0")/.."
 BUILD="${1:-app/build}"

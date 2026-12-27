@@ -17,7 +17,7 @@ public:
             QDir().mkpath(path);
             qputenv(name, path.toUtf8());
         }
-        for (const char *name : {"APPDIR", "ATHENA_HOST_PATH"}) {
+        for (const char *name : {"APPDIR", "ATHENA_HOST_XDG_DATA_DIRS"}) {
             qunsetenv(name);
         }
         // Nothing but the fakes, and the interpreter they need: not even a

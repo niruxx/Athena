@@ -11,32 +11,26 @@ on:
   workflow_dispatch:
 
 jobs:
-  # The Qt application's own tests run inside the Arch and Fedora package builds.
+  # The application's own tests run inside the package builds.
   test:
-    # The GTK version, still the base of the AppImage. Ubuntu 24.04 has the
-    # oldest GTK and libadwaita it supports.
-    name: Test core and GTK version
+    name: Test core
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install GTK and libadwaita
+      - name: Install metadata tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgtk-4-dev libadwaita-1-dev pkg-config gettext appstream desktop-file-utils xvfb dbus-x11
+          sudo apt-get install -y gettext appstream desktop-file-utils
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
       - name: Test
         run: cargo test --locked --workspace
-      - name: Portal and tray protocol integration
-        run: ATHENA_PRIVATE_BUS_TEST=1 GIO_USE_VFS=local GDK_BACKEND=x11 GSK_RENDERER=cairo xvfb-run -a dbus-run-session -- cargo test --locked -p athena portal_consent_cancellation_and_tray_wire_protocol -- --ignored --test-threads=1
       - name: Desktop metadata and translations
         run: |
           appstreamcli validate --no-net data/io.github.niruxx.Athena.metainfo.xml
           desktop-file-validate data/io.github.niruxx.Athena.desktop
-          for folder in po app/po; do
-            for language in $(cat $folder/LINGUAS); do msgfmt --check --check-format $folder/$language.po -o /tmp/athena-$language.mo; done
-          done
+          for language in $(cat app/po/LINGUAS); do msgfmt --check --check-format app/po/$language.po -o /tmp/athena-$language.mo; done
       - name: Clippy
         run: cargo clippy --locked --workspace -- -D warnings
 
@@ -76,17 +70,12 @@ jobs:
           path: dist-fedora/*.rpm
 
   appimage:
-    name: AppImage (GTK 4, x86_64)
-    runs-on: ubuntu-24.04
+    name: AppImage (x86_64)
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install GTK packaging dependencies
-        run: sudo apt-get update && sudo apt-get install -y libgtk-4-dev libadwaita-1-dev libgirepository1.0-dev librsvg2-dev librsvg2-common gobject-introspection pkg-config gettext file patchelf appstream desktop-file-utils
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Build relocatable AppImage
-        run: bash packaging/appimage/build.sh
-      - name: Smoke check AppImage command line
-        run: APPIMAGE_EXTRACT_AND_RUN=1 dist-appimage/Athena-*-x86_64.AppImage --help
+      - name: Build AppImage
+        run: bash packaging/appimage/build-in-podman.sh
       - uses: actions/upload-artifact@v4
         with:
           name: athena-appimage

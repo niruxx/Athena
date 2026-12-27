@@ -116,22 +116,25 @@ pub fn std_command(command: &Command) -> std::process::Command {
     }
     let mut cmd = std::process::Command::new(&command.program);
     cmd.args(command.launch_args()).env("LC_ALL", "C");
-    if let Some(appdir)=std::env::var_os("APPDIR")
-        && !std::path::Path::new(&command.program).starts_with(&appdir) {
-            host_environment(&mut cmd);
-        }
+    if let Some(appdir) = std::env::var_os("APPDIR")
+        && !std::path::Path::new(&command.program).starts_with(&appdir)
+    {
+        host_environment(&mut cmd);
+    }
     if let Some(dir) = &command.working_dir {
         cmd.current_dir(dir);
     }
     cmd
 }
 
-/// AppImage GUI libraries must never be injected into native package tools.
-fn host_environment(cmd:&mut std::process::Command) {
-    for key in ["LD_LIBRARY_PATH","GSETTINGS_SCHEMA_DIR","GIO_MODULE_DIR","GIO_EXTRA_MODULES","GTK_PATH","GTK_EXE_PREFIX","GTK_DATA_PREFIX","GTK_IM_MODULE_FILE","GDK_PIXBUF_MODULE_FILE","GDK_PIXBUF_MODULEDIR","GI_TYPELIB_PATH","GTK_THEME"] {cmd.env_remove(key);}
-    for (target,source) in [("PATH","ATHENA_HOST_PATH"),("LD_LIBRARY_PATH","ATHENA_HOST_LD_LIBRARY_PATH"),("XDG_DATA_DIRS","ATHENA_HOST_XDG_DATA_DIRS")] {
-        if let Some(value)=std::env::var_os(source) { if value.is_empty(){cmd.env_remove(target);}else{cmd.env(target,value);} }
-    }
+/// The AppImage adds its own files to XDG_DATA_DIRS. Package tools and what they
+/// start get the system's.
+fn host_environment(cmd: &mut std::process::Command) {
+    match std::env::var_os("ATHENA_HOST_XDG_DATA_DIRS") {
+        Some(value) if !value.is_empty() => cmd.env("XDG_DATA_DIRS", value),
+        _ => cmd.env_remove("XDG_DATA_DIRS"),
+    };
+    cmd.env_remove("ATHENA_HOST_XDG_DATA_DIRS").env_remove("APPDIR");
 }
 
 fn run_command(command: &Command, stdin_data: Option<&[u8]>, timeout: Duration) -> Output {
@@ -268,10 +271,10 @@ mod tests {
 #[cfg(test)]
 mod bundle_tests {
     #[test]
-    fn host_commands_do_not_inherit_bundled_modules() {
-        let mut command=std::process::Command::new("true");
-        for key in ["GSETTINGS_SCHEMA_DIR","GTK_PATH","GIO_MODULE_DIR","GDK_PIXBUF_MODULE_FILE"]{command.env(key,"/bundle/resources");}
+    fn host_commands_do_not_inherit_the_bundle() {
+        let mut command = std::process::Command::new("true");
+        command.env("XDG_DATA_DIRS", "/bundle/share");
         super::host_environment(&mut command);
-        for key in ["GSETTINGS_SCHEMA_DIR","GTK_PATH","GIO_MODULE_DIR","GDK_PIXBUF_MODULE_FILE"]{assert!(command.get_envs().any(|(name,value)|name==key&&value.is_none()));}
+        assert!(command.get_envs().any(|(name, value)| name == "XDG_DATA_DIRS" && value.is_none()));
     }
 }

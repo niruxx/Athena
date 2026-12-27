@@ -36,6 +36,11 @@ SNAPS = {
     "node": ["22", "22", "iojs**", "Evented I/O for V8 JavaScript", "22/stable", True],
 }
 AUR = {"example-git": ["1.0-1", "1.1-1", "An example from the AUR"], "gimp": ["", "3.1-1", "GIMP, built from the AUR"]}
+NEWS = {
+    "archlinux.org/feeds/news": "https://archlinux.org/news/",
+    "fedoramagazine.org/feed": "https://fedoramagazine.org/",
+    "debian.org/News/news": "https://www.debian.org/",
+}
 GROUPS = {"example-group": ["bash", "gimp", "vlc"]}
 
 tool = os.path.basename(sys.argv[0])
@@ -298,8 +303,8 @@ def main():
         out(json.dumps({"type": "multiinfo", "version": 5, "resultcount": 1, "results": [
             {"Name": n, "PackageBase": n, "Version": p[1], "Description": p[2], "URL": "https://example.org", "NumVotes": 1}
             for n, p in load()["aur"].items() if n in args[-1]]}))
-    elif tool == "curl" and ("archlinux.org/feeds/news" in args[-1] or "fedoramagazine.org/feed" in args[-1]):
-        site = "https://fedoramagazine.org/" if "fedoramagazine" in args[-1] else "https://archlinux.org/news/"
+    elif tool == "curl" and any(feed in args[-1] for feed in NEWS):
+        site = next(site for feed, site in NEWS.items() if feed in args[-1])
         out(f"""<rss><channel><item><title>Example notice</title><link>{site}example/</link><guid>example</guid>
 <pubDate>Tue, 24 Nov 2026 05:28:57 +0000</pubDate><description>&lt;p&gt;Read this before updating.&lt;/p&gt;</description></item></channel></rss>""")
     else:

@@ -1,4 +1,4 @@
-//! Flatpak user data and Snap management, independent of GTK.
+//! Flatpak user data and Snap management, independent of the interface.
 use crate::{Backend, Command, backends::FlatpakBackend, process};
 use std::{
     collections::HashSet,

@@ -88,7 +88,7 @@ Timeshift listing is only started by **List as Administrator**. Home never promp
 for access; after an authorized list it can show the latest snapshot from that
 check. Restore opens the upstream `timeshift-launcher`: select the displayed
 snapshot in Timeshift, then use its restore wizard for disk and bootloader choices.
-The GTK launcher does not accept CLI snapshot/restore arguments. System snapshot
+Athena does not accept CLI snapshot/restore arguments. System snapshot
 coverage is determined by the provider configuration and may exclude home data.
 
 Upstream command references: [Snapper manual source](https://github.com/openSUSE/snapper/blob/master/doc/snapper.xml.in),
@@ -104,7 +104,7 @@ restoration through a linked parent, changed cleanup files/parents, malformed
 manifests, scoped refs, snapshot identifiers/listings and mutation classification.
 The read-only `cargo run -p athena-core --example tools_probe` round-tripped 188
 installed choices on the development Arch/Flatpak system with no missing entries.
-Wide/narrow GTK Broadway smoke checks exercise Home and every Tools destination.
+The interface tests open Home and every Tools page.
 
 Real package removals, personal-file cleanup and system snapshot restoration are
 not run by tests. Snapper/Timeshift are absent on the development machine, so their

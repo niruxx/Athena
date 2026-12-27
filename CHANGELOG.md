@@ -38,10 +38,11 @@ lists every feature, what changed and what still needs testing.
   trying and failing.
 - pacman no longer reinstalls a package that has a pending update, and warns
   when you install something while updates are pending.
+- The GTK interface is gone from the source, and the AppImage has the Qt one.
 - Preferences are stored in `athenarc`. Existing ones are copied once.
 - Athena needs Qt 6.8 and KDE Frameworks 6.13. Packages are built for Arch Linux
-  and Fedora; Debian and Ubuntu packages are on hold. The AppImage remains the
-  GTK version for now.
+  and Fedora; Debian and Ubuntu packages are on hold. The AppImage needs a system
+  as new as Debian 13.
 
 ### Fixed
 
