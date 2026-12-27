@@ -371,6 +371,8 @@ pub fn batch_with_prefix(ctx: &Rc<Context>, kind: Kind, groups: Vec<(usize, Vec<
         TransactionPreview {
             available: true,
             plan_text: format!("{prefix_preview}\n{text}"),
+            changes: None,
+            refusal: None,
         }
     });
     let (ctx2, backends) = (ctx.clone(), ctx.backends.clone());

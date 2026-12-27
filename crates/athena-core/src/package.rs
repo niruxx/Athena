@@ -63,6 +63,10 @@ pub struct RepositoryAddField {
 pub struct TransactionPreview {
     pub available: bool,
     pub plan_text: String,
+    /// The same package by package, when the plan could be read completely.
+    pub changes: Option<Vec<crate::changes::Change>>,
+    /// The package manager already refuses this, and why.
+    pub refusal: Option<crate::changes::Refusal>,
 }
 
 /// Facts about one package beyond [`PackageInfo`], for its details page.

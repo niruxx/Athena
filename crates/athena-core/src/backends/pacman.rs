@@ -171,13 +171,23 @@ pub(crate) fn extras_from(fields: &HashMap<String, String>) -> PackageExtras {
 }
 
 impl PacmanBackend {
-    fn plan(args: &[&str], names: &[String], heading: &str) -> TransactionPreview {
+    fn plan(action: &'static str, args: &[&str], names: &[String], heading: &str) -> TransactionPreview {
         let mut all: Vec<String> = args.iter().map(|s| (*s).to_owned()).collect();
         all.extend(names.iter().cloned());
         let out = run("pacman", &all, process::LONG);
+        if out.started && !out.success() {
+            return TransactionPreview {
+                available: true,
+                plan_text: out.combined(),
+                refusal: Some(crate::changes::pacman_refusal(&out.combined())),
+                ..Default::default()
+            };
+        }
         let lines = indented(lines(&out.stdout));
         TransactionPreview {
             available: out.started,
+            changes: crate::changes::pacman(action, &out.stdout),
+            refusal: None,
             plan_text: if lines.is_empty() {
                 String::new()
             } else {
@@ -408,12 +418,13 @@ impl Backend for PacmanBackend {
     }
 
     fn preview_install(&self, names: &[String]) -> TransactionPreview {
-        Self::plan(&["-S", "--print", "--print-format", "%n %v"], names, "Installing (including dependencies):")
+        Self::plan("install", &["-S", "--print", "--print-format", "%n %v"], names, "Installing (including dependencies):")
     }
 
     fn preview_remove(&self, names: &[String]) -> TransactionPreview {
         Self::plan(
-            &["-Rs", "--print", "--print-format", "%n"],
+            "remove",
+            &["-Rs", "--print", "--print-format", "%n %v"],
             names,
             "Removing (including now-unused dependencies):",
         )

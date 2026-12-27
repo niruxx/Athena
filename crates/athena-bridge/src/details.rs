@@ -184,6 +184,7 @@ pub fn versions(args: &Value) -> Answer {
                 "architecture": v.architecture,
                 "location": v.location,
                 "commands": [command.display()],
+                "changes": [{ "action": "install", "name": name, "version": v.version, "extra": false }],
                 "token": plans::keep(Plan::Commands(vec![command])),
             }))
         })

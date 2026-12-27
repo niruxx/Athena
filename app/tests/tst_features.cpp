@@ -422,7 +422,7 @@ private Q_SLOTS:
         push(u"GroupsPage"_s);
         // A failure stays on screen, and is logged at every level.
         settings->set(u"logLevel"_s, u"error"_s);
-        Environment::write(Environment::state("fail"), "pacman -Rs\n");
+        Environment::write(Environment::state("fail"), "pacman -Rs --noconfirm\n");
         m_transactions->perform(u"remove"_s, {find(m_store->installed(), u"bash"_s)});
         QTRY_COMPARE_WITH_TIMEOUT(finished.count(), 2, 20000);
         QCOMPARE(m_transactions->phase(), Transactions::Finished);
@@ -595,6 +595,9 @@ private Q_SLOTS:
         DO(settle());
         QCOMPARE(privileged().size(), 1);
         DO(clickFirst(u"Inspect…"_s));
+        if (arch()) {
+            QTRY_VERIFY(shows(u"orphan"_s));
+        }
         DO(click(u"Remove"_s));
         DO(settle());
         if (arch()) {

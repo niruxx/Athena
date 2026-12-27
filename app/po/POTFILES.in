@@ -12,6 +12,7 @@ app/qml/components/AppPage.qml
 app/qml/components/AppRow.qml
 app/qml/components/AppTile.qml
 app/qml/components/Appear.qml
+app/qml/components/ChangeList.qml
 app/qml/components/ColorFade.qml
 app/qml/components/Dashboard.qml
 app/qml/components/DialogButtons.qml

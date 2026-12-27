@@ -425,6 +425,8 @@ impl Backend for DnfBackend {
         TransactionPreview {
             available: out.started,
             plan_text: clean_plan(&out.stdout),
+            changes: crate::changes::dnf(&out.stdout),
+            refusal: None,
         }
     }
 
@@ -433,6 +435,8 @@ impl Backend for DnfBackend {
         TransactionPreview {
             available: out.started,
             plan_text: clean_plan(&out.stdout),
+            changes: crate::changes::dnf(&out.stdout),
+            refusal: None,
         }
     }
 

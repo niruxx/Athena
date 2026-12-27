@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Athena 4.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/niruxx/Athena/issues\n"
-"POT-Creation-Date: 2026-12-26 14:42-0600\n"
+"POT-Creation-Date: 2026-12-26 23:29-0600\n"
 "PO-Revision-Date: 2026-11-04 00:00-0600\n"
 "Last-Translator: Athena contributors\n"
 "Language-Team: Spanish\n"
@@ -408,6 +408,77 @@ msgctxt "@action:button"
 msgid "Back"
 msgstr "Atrás"
 
+#: app/qml/components/ChangeList.qml:17
+#, fuzzy
+msgid "Needed by"
+msgstr "Requerido por"
+
+#: app/qml/components/ChangeList.qml:18
+#, fuzzy
+msgid "Removed"
+msgstr "Eliminar"
+
+#: app/qml/components/ChangeList.qml:18
+#, fuzzy
+msgid "To remove"
+msgstr "Eliminar"
+
+#: app/qml/components/ChangeList.qml:19
+#: app/qml/components/PackageInspector.qml:99
+#: app/qml/dialogs/PreferencesDialog.qml:149
+#: app/qml/pages/BuildToolsPage.qml:70 app/qml/pages/DetailsPage.qml:100
+#: app/qml/pages/DetailsPage.qml:322 app/qml/pages/DiscoverPage.qml:81
+#: app/qml/pages/GroupPage.qml:34 app/qml/pages/GroupPage.qml:78
+#: app/qml/pages/GroupsPage.qml:59 app/qml/pages/SearchPage.qml:113
+msgid "Installed"
+msgstr "Instalados"
+
+#: app/qml/components/ChangeList.qml:19
+#, fuzzy
+msgid "To install"
+msgstr "No instalado"
+
+#: app/qml/components/ChangeList.qml:20
+#, fuzzy
+msgid "Updated"
+msgstr "Actualizar"
+
+#: app/qml/components/ChangeList.qml:20
+#, fuzzy
+msgid "To update"
+msgstr "Actualizar"
+
+#: app/qml/components/ChangeList.qml:21
+#, fuzzy
+msgid "Downgraded"
+msgstr "Descargar"
+
+#: app/qml/components/ChangeList.qml:21
+#, fuzzy
+msgid "To downgrade"
+msgstr "Descarga total: %1"
+
+#: app/qml/components/ChangeList.qml:22
+#, fuzzy
+msgid "Reinstalled"
+msgstr "Reinstalar"
+
+#: app/qml/components/ChangeList.qml:22
+#, fuzzy
+msgid "To reinstall"
+msgstr "Reinstalar"
+
+#: app/qml/components/ChangeList.qml:51
+#: app/qml/dialogs/TransactionDialog.qml:101
+msgid "What will change"
+msgstr ""
+
+#: app/qml/components/ChangeList.qml:73
+#, fuzzy
+msgctxt "a package that changes along with the ones chosen"
+msgid "dependency"
+msgstr "Depende de"
+
 #: app/qml/components/Dashboard.qml:39
 msgid "This system"
 msgstr "Este sistema"
@@ -418,7 +489,7 @@ msgid "Update Everything…"
 msgstr "Actualizar todo…"
 
 #: app/qml/components/Dashboard.qml:55 app/qml/components/Dashboard.qml:78
-#: app/qml/components/Dashboard.qml:104 app/qml/pages/CleanupPage.qml:85
+#: app/qml/components/Dashboard.qml:104 app/qml/pages/CleanupPage.qml:97
 #: app/qml/pages/DetailsPage.qml:98 app/qml/pages/FlatpakAppPage.qml:102
 msgid "Checking…"
 msgstr "Comprobando…"
@@ -447,7 +518,7 @@ msgctxt "installed packages · updates"
 msgid "%1 · %2"
 msgstr ""
 
-#: app/qml/components/Dashboard.qml:60 app/qml/pages/CleanupPage.qml:107
+#: app/qml/components/Dashboard.qml:60 app/qml/pages/CleanupPage.qml:119
 msgctxt "@action:button"
 msgid "Review…"
 msgstr ""
@@ -475,7 +546,7 @@ msgid "Up to %1"
 msgstr ""
 
 #: app/qml/components/Dashboard.qml:70 app/qml/pages/CleanupPage.qml:51
-#: app/qml/pages/CleanupPage.qml:97
+#: app/qml/pages/CleanupPage.qml:109
 msgid "%1 unreadable path"
 msgid_plural "%1 unreadable paths"
 msgstr[0] ""
@@ -534,7 +605,7 @@ msgstr ""
 
 #: app/qml/components/InstallButton.qml:15
 #: app/qml/components/SelectionBar.qml:36 app/qml/pages/DetailsPage.qml:137
-#: app/src/transactions.cpp:113
+#: app/src/transactions.cpp:118
 #, kde-format
 msgctxt "@action:button"
 msgid "Install"
@@ -588,15 +659,6 @@ msgstr "Nada seleccionado"
 #: app/qml/components/PackageInspector.qml:45
 msgid "Select a package to see its details."
 msgstr "Seleccione un paquete para ver sus detalles."
-
-#: app/qml/components/PackageInspector.qml:99
-#: app/qml/dialogs/PreferencesDialog.qml:149
-#: app/qml/pages/BuildToolsPage.qml:70 app/qml/pages/DetailsPage.qml:100
-#: app/qml/pages/DetailsPage.qml:322 app/qml/pages/DiscoverPage.qml:81
-#: app/qml/pages/GroupPage.qml:34 app/qml/pages/GroupPage.qml:78
-#: app/qml/pages/GroupsPage.qml:59 app/qml/pages/SearchPage.qml:113
-msgid "Installed"
-msgstr "Instalados"
 
 #: app/qml/components/PackageInspector.qml:100
 msgid "New version"
@@ -701,8 +763,8 @@ msgctxt "@action:inmenu"
 msgid "Copy Name"
 msgstr "Copiar nombre"
 
-#: app/qml/components/PackageMenu.qml:76
 #
+#: app/qml/components/PackageMenu.qml:76
 msgctxt "@action:inmenu"
 msgid "Deselect"
 msgstr "Deseleccionar"
@@ -712,8 +774,8 @@ msgctxt "@action:inmenu"
 msgid "Select"
 msgstr ""
 
-#: app/qml/components/PackageMenu.qml:82
 #
+#: app/qml/components/PackageMenu.qml:82
 msgctxt "@action:inmenu"
 msgid "Clear All Selected"
 msgstr "Quitar toda la selección"
@@ -745,7 +807,7 @@ msgstr[0] "%1 paquete seleccionado"
 msgstr[1] "%1 paquetes seleccionados"
 
 #: app/qml/components/SelectionBar.qml:42 app/qml/pages/DetailsPage.qml:146
-#: app/src/transactions.cpp:128 app/src/transactions.cpp:175
+#: app/src/transactions.cpp:133 app/src/transactions.cpp:181
 #, kde-format
 msgctxt "@action:button"
 msgid "Update"
@@ -765,8 +827,8 @@ msgctxt "@action:button"
 msgid "Remove…"
 msgstr "Eliminar…"
 
-#: app/qml/components/SelectionBar.qml:59
 #
+#: app/qml/components/SelectionBar.qml:59
 msgctxt "@action:button"
 msgid "Clear All Selected"
 msgstr "Quitar toda la selección"
@@ -826,14 +888,14 @@ msgstr "Añadir"
 
 #: app/qml/dialogs/AddRepositoryDialog.qml:66
 #: app/qml/dialogs/AurReviewDialog.qml:195
-#: app/qml/dialogs/DownloadDialog.qml:36 app/qml/dialogs/PreviewDialog.qml:38
-#: app/qml/dialogs/TransactionDialog.qml:166
+#: app/qml/dialogs/DownloadDialog.qml:36 app/qml/dialogs/PreviewDialog.qml:47
+#: app/qml/dialogs/TransactionDialog.qml:188
 msgctxt "@action:button"
 msgid "Cancel"
 msgstr "Cancelar"
 
 #: app/qml/dialogs/AppDialog.qml:37 app/qml/dialogs/MirrorDialog.qml:50
-#: app/qml/dialogs/TransactionDialog.qml:188
+#: app/qml/dialogs/TransactionDialog.qml:210
 msgctxt "@action:button"
 msgid "Close"
 msgstr "Cerrar"
@@ -1256,7 +1318,14 @@ msgstr ""
 msgid "Check interval in minutes"
 msgstr ""
 
-#: app/qml/dialogs/PreviewDialog.qml:20
+#: app/qml/dialogs/PreviewDialog.qml:22
+#, fuzzy
+msgid "%1 package will be removed."
+msgid_plural "%1 packages will be removed."
+msgstr[0] "%1 paquete seleccionado"
+msgstr[1] "%1 paquetes seleccionados"
+
+#: app/qml/dialogs/PreviewDialog.qml:22
 msgid "Review the exact changes below before continuing."
 msgstr ""
 
@@ -1421,8 +1490,8 @@ msgid "Finish Setup"
 msgstr "Finalizar configuración"
 
 #: app/qml/dialogs/SetupDialog.qml:168 app/qml/pages/SnapshotsPage.qml:36
-#: app/src/transactions.cpp:238 app/src/transactions.cpp:247
-#: app/src/transactions.cpp:261
+#: app/src/transactions.cpp:244 app/src/transactions.cpp:253
+#: app/src/transactions.cpp:267
 #, kde-format
 msgctxt "@action:button"
 msgid "Continue"
@@ -1467,8 +1536,8 @@ msgstr ""
 msgid "Select all in a table"
 msgstr ""
 
-#: app/qml/dialogs/ShortcutsDialog.qml:15
 #
+#: app/qml/dialogs/ShortcutsDialog.qml:15
 msgid "Clear all selected"
 msgstr "Quitar toda la selección"
 
@@ -1498,22 +1567,22 @@ msgstr ""
 msgid "Quit"
 msgstr "Salir"
 
-#: app/qml/dialogs/TransactionDialog.qml:18
+#: app/qml/dialogs/TransactionDialog.qml:24
 msgid "Check Arch News Before Updating"
 msgstr "Revise las noticias de Arch antes de actualizar"
 
-#: app/qml/dialogs/TransactionDialog.qml:43
+#: app/qml/dialogs/TransactionDialog.qml:52
 msgid ""
 "Arch news couldn't be checked. Try again later, or update anyway.\n"
 "\n"
 "%1"
 msgstr ""
 
-#: app/qml/dialogs/TransactionDialog.qml:44
+#: app/qml/dialogs/TransactionDialog.qml:53
 msgid "Read these notices before a full system update:"
 msgstr ""
 
-#: app/qml/dialogs/TransactionDialog.qml:69
+#: app/qml/dialogs/TransactionDialog.qml:78
 msgid ""
 "This updates every pacman package. Arch Linux doesn't support updating only "
 "some of them."
@@ -1521,7 +1590,7 @@ msgstr ""
 "Esto actualiza todos los paquetes de pacman. Arch Linux no admite actualizar "
 "solo algunos."
 
-#: app/qml/dialogs/TransactionDialog.qml:75
+#: app/qml/dialogs/TransactionDialog.qml:84
 msgid ""
 "%1 system update is pending. Updating first avoids mixing old and new "
 "packages."
@@ -1535,65 +1604,78 @@ msgstr[1] ""
 "Hay %1 actualizaciones del sistema pendientes. Actualizar antes evita "
 "mezclar paquetes antiguos y nuevos."
 
-#: app/qml/dialogs/TransactionDialog.qml:80
+#: app/qml/dialogs/TransactionDialog.qml:89
 msgid "Afterwards you'll review the build files of these AUR packages: %1"
 msgstr ""
 
-#: app/qml/dialogs/TransactionDialog.qml:85
+#: app/qml/dialogs/TransactionDialog.qml:94
 msgid "You may be asked for your password."
 msgstr "Es posible que se le pida la contraseña."
 
-#: app/qml/dialogs/TransactionDialog.qml:91
+#: app/qml/dialogs/TransactionDialog.qml:100
 msgid "Commands:"
 msgstr "Órdenes:"
 
-#: app/qml/dialogs/TransactionDialog.qml:92
-msgid "What will change"
-msgstr ""
-
-#: app/qml/dialogs/TransactionDialog.qml:101
+#: app/qml/dialogs/TransactionDialog.qml:110
 msgid "Completed successfully"
 msgstr "Completado correctamente"
 
-#: app/qml/dialogs/TransactionDialog.qml:102
+#: app/qml/dialogs/TransactionDialog.qml:111
 msgid ""
 "Stopped after the running step, as you asked. Steps that had already "
 "finished stay applied."
 msgstr ""
 
-#: app/qml/dialogs/TransactionDialog.qml:103
+#: app/qml/dialogs/TransactionDialog.qml:112
 msgid "Failed. See the output below."
 msgstr "Ha fallado. Consulte la salida."
 
-#: app/qml/dialogs/TransactionDialog.qml:108
+#: app/qml/dialogs/TransactionDialog.qml:112
+#, fuzzy
+msgid "Failed. Show Details has the output."
+msgstr "Ha fallado. Consulte la salida."
+
+#: app/qml/dialogs/TransactionDialog.qml:117
 msgid "Stopping after this step: %1"
 msgstr ""
 
-#: app/qml/dialogs/TransactionDialog.qml:121
+#: app/qml/dialogs/TransactionDialog.qml:137
 msgid "Output"
 msgstr ""
 
-#: app/qml/dialogs/TransactionDialog.qml:143
+#: app/qml/dialogs/TransactionDialog.qml:159
+#, fuzzy
+msgctxt "@action:button"
+msgid "Hide Details"
+msgstr "Ver detalles"
+
+#: app/qml/dialogs/TransactionDialog.qml:159
+#, fuzzy
+msgctxt "@action:button"
+msgid "Show Details"
+msgstr "Ver detalles"
+
+#: app/qml/dialogs/TransactionDialog.qml:165
 msgctxt "@action:button"
 msgid "Read First"
 msgstr "Leer primero"
 
-#: app/qml/dialogs/TransactionDialog.qml:152
+#: app/qml/dialogs/TransactionDialog.qml:174
 msgctxt "@action:button"
 msgid "Update Anyway"
 msgstr "Actualizar de todos modos"
 
-#: app/qml/dialogs/TransactionDialog.qml:174
+#: app/qml/dialogs/TransactionDialog.qml:196
 msgctxt "@action:button"
 msgid "Stop After This Step"
 msgstr "Detener tras este paso"
 
-#: app/qml/dialogs/TransactionDialog.qml:181
+#: app/qml/dialogs/TransactionDialog.qml:203
 msgctxt "@action:button"
 msgid "Copy Output"
 msgstr "Copiar salida"
 
-#: app/qml/dialogs/TransactionDialog.qml:188 app/qml/pages/SnapAppPage.qml:102
+#: app/qml/dialogs/TransactionDialog.qml:210 app/qml/pages/SnapAppPage.qml:102
 msgctxt "@action:button"
 msgid "Hide"
 msgstr "Ocultar"
@@ -1954,75 +2036,79 @@ msgid "%1 unused dependencies"
 msgstr ""
 
 #: app/qml/pages/CleanupPage.qml:76
-msgid "Shows the package manager's removal plan before removing anything."
+msgid "Lists the packages before removing anything."
 msgstr ""
 
-#: app/qml/pages/CleanupPage.qml:80
+#: app/qml/pages/CleanupPage.qml:81
 msgid "Remove unused dependencies?"
 msgstr ""
 
-#: app/qml/pages/CleanupPage.qml:80 app/src/transactions.cpp:118
+#: app/qml/pages/CleanupPage.qml:82 app/src/transactions.cpp:123
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove"
 msgstr "Eliminar"
 
-#: app/qml/pages/CleanupPage.qml:81
+#: app/qml/pages/CleanupPage.qml:83
 msgid "Remove unused dependencies"
 msgstr ""
 
-#: app/qml/pages/CleanupPage.qml:85
+#: app/qml/pages/CleanupPage.qml:89
+msgid "There are no unused dependencies."
+msgstr ""
+
+#: app/qml/pages/CleanupPage.qml:97
 msgctxt "@action:button"
 msgid "Inspect…"
 msgstr ""
 
-#: app/qml/pages/CleanupPage.qml:97
+#: app/qml/pages/CleanupPage.qml:109
 msgid "%1 file"
 msgid_plural "%1 files"
 msgstr[0] "%1 archivo"
 msgstr[1] "%1 archivos"
 
-#: app/qml/pages/CleanupPage.qml:101
+#: app/qml/pages/CleanupPage.qml:113
 msgid "Permanently delete these files?"
 msgstr ""
 
-#: app/qml/pages/CleanupPage.qml:102
+#: app/qml/pages/CleanupPage.qml:114
 msgid "%1 file, %2"
 msgid_plural "%1 files, %2"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/qml/pages/CleanupPage.qml:102
+#: app/qml/pages/CleanupPage.qml:114
 msgid ""
 "Files changed after this preview are refused. Empty directories are left in "
 "place."
 msgstr ""
 
-#: app/qml/pages/CleanupPage.qml:103 app/qml/pages/FlatpakAppPage.qml:115
+#: app/qml/pages/CleanupPage.qml:115 app/qml/pages/FlatpakAppPage.qml:115
 #: app/qml/pages/FlatpakPage.qml:92
 msgctxt "@action:button"
 msgid "Delete"
 msgstr "Borrar"
 
-#: app/qml/pages/CleanupPage.qml:114
+#: app/qml/pages/CleanupPage.qml:126
 msgid "Your files"
 msgstr "Tus archivos"
 
-#: app/qml/pages/CleanupPage.qml:115
+#: app/qml/pages/CleanupPage.qml:127
 msgid ""
 "Only regular files you own are included. Close apps first: caches may be in "
 "use. Temporary files must be older than seven days."
 msgstr ""
 
-#: app/qml/pages/CleanupPage.qml:117
+#: app/qml/pages/CleanupPage.qml:129
 msgid "Measuring…"
 msgstr ""
 
-#: app/qml/pages/CleanupPage.qml:120
+#: app/qml/pages/CleanupPage.qml:132
 msgid "Worth a second look"
 msgstr "Conviene revisarlo"
 
-#: app/qml/pages/CleanupPage.qml:121
+#: app/qml/pages/CleanupPage.qml:133
 msgid ""
 "Trash, history and recent-file lists may contain things you want to keep. "
 "Nothing is selected automatically."
@@ -3611,104 +3697,104 @@ msgstr ""
 msgid "Another transaction is still open. Finish it first."
 msgstr ""
 
-#: app/src/transactions.cpp:67
+#: app/src/transactions.cpp:70
 #, kde-format
 msgid "Completed"
 msgstr ""
 
-#: app/src/transactions.cpp:112
+#: app/src/transactions.cpp:117
 #, kde-format
 msgctxt "@title %1 is a package or “3 packages”"
 msgid "Install %1?"
 msgstr "¿Instalar %1?"
 
-#: app/src/transactions.cpp:114
+#: app/src/transactions.cpp:119
 #, kde-format
 msgid "Installed %1"
 msgstr "Se ha instalado %1"
 
-#: app/src/transactions.cpp:116
+#: app/src/transactions.cpp:121
 #, kde-format
 msgctxt "@title"
 msgid "Remove %1?"
 msgstr "¿Eliminar %1?"
 
-#: app/src/transactions.cpp:117
+#: app/src/transactions.cpp:122
 #, kde-format
 msgid "Dependencies nothing else needs are removed too."
 msgstr "También se eliminan las dependencias que nada más necesita."
 
-#: app/src/transactions.cpp:119
+#: app/src/transactions.cpp:124
 #, kde-format
 msgid "Removed %1"
 msgstr "Se ha eliminado %1"
 
-#: app/src/transactions.cpp:121
+#: app/src/transactions.cpp:126
 #, kde-format
 msgctxt "@title"
 msgid "Reinstall %1?"
 msgstr "¿Reinstalar %1?"
 
-#: app/src/transactions.cpp:122
+#: app/src/transactions.cpp:127
 #, kde-format
 msgid "Downloads and installs the same version again."
 msgstr ""
 
-#: app/src/transactions.cpp:123
+#: app/src/transactions.cpp:128
 #, kde-format
 msgctxt "@action:button"
 msgid "Reinstall"
 msgstr "Reinstalar"
 
-#: app/src/transactions.cpp:124
+#: app/src/transactions.cpp:129
 #, kde-format
 msgid "Reinstalled %1"
 msgstr ""
 
-#: app/src/transactions.cpp:126
+#: app/src/transactions.cpp:131
 #, kde-format
 msgctxt "@title"
 msgid "Update the system?"
 msgstr "¿Actualizar el sistema?"
 
-#: app/src/transactions.cpp:126
+#: app/src/transactions.cpp:131
 #, kde-format
 msgctxt "@title"
 msgid "Update %1?"
 msgstr "¿Actualizar %1?"
 
-#: app/src/transactions.cpp:127
+#: app/src/transactions.cpp:132
 #, kde-format
 msgid "Installs the newer version."
 msgstr ""
 
-#: app/src/transactions.cpp:129
+#: app/src/transactions.cpp:134
 #, kde-format
 msgid "System updated"
 msgstr "Sistema actualizado"
 
-#: app/src/transactions.cpp:129
+#: app/src/transactions.cpp:134
 #, kde-format
 msgid "Updated %1"
 msgstr "Se ha actualizado %1"
 
-#: app/src/transactions.cpp:132
+#: app/src/transactions.cpp:137
 #, kde-format
 msgid "Each source runs in order. If a command fails, the rest don't run."
 msgstr ""
 
-#: app/src/transactions.cpp:167
+#: app/src/transactions.cpp:173
 #, kde-format
 msgctxt "source name, number of updates"
 msgid "%1: %2"
 msgstr ""
 
-#: app/src/transactions.cpp:172
+#: app/src/transactions.cpp:178
 #, kde-format
 msgid "Everything is up to date."
 msgstr "Todo está al día."
 
-#: app/src/transactions.cpp:175
+#: app/src/transactions.cpp:181
 #, kde-format
 msgctxt "@title"
 msgid "Install %1 update?"
@@ -3716,59 +3802,79 @@ msgid_plural "Install %1 updates?"
 msgstr[0] "¿Instalar %1 actualización?"
 msgstr[1] "¿Instalar %1 actualizaciones?"
 
-#: app/src/transactions.cpp:178
+#: app/src/transactions.cpp:184
 #, kde-format
 msgid "Updates installed"
 msgstr "Actualizaciones instaladas"
 
-#: app/src/transactions.cpp:189
+#: app/src/transactions.cpp:195
 #, kde-format
 msgid "Checking Arch Linux news…"
 msgstr ""
 
-#: app/src/transactions.cpp:227
+#: app/src/transactions.cpp:233
 #, kde-format
 msgctxt "@title"
 msgid "Download packages"
 msgstr "Descargar paquetes"
 
-#: app/src/transactions.cpp:227
+#: app/src/transactions.cpp:233
 #, kde-format
 msgctxt "@action:button"
 msgid "Download"
 msgstr "Descargar"
 
-#: app/src/transactions.cpp:230
+#: app/src/transactions.cpp:236
 #, kde-format
 msgid "Download complete"
 msgstr ""
 
-#: app/src/transactions.cpp:247
+#: app/src/transactions.cpp:253
 #, kde-format
 msgid "Build reviewed AUR packages"
 msgstr ""
 
-#: app/src/transactions.cpp:269
+#: app/src/transactions.cpp:275
 #, kde-format
 msgid "Working out what will change…"
 msgstr "Calculando los cambios…"
 
-#: app/src/transactions.cpp:292
+#: app/src/transactions.cpp:313
+#, kde-format
+msgctxt "old version → new version"
+msgid "%1 → %2"
+msgstr ""
+
+#: app/src/transactions.cpp:343
+#, kde-format
+msgid ""
+"This can't be removed: other installed packages need it. Remove them first, "
+"or together with it."
+msgstr ""
+
+#: app/src/transactions.cpp:344
+#, kde-format
+msgid ""
+"This would break other installed packages. Updating the system first may "
+"help."
+msgstr ""
+
+#: app/src/transactions.cpp:352
 #, kde-format
 msgid "Nothing to do."
 msgstr "No hay nada que hacer."
 
-#: app/src/transactions.cpp:317
+#: app/src/transactions.cpp:377
 #, kde-format
 msgid "Starting…"
 msgstr ""
 
-#: app/src/transactions.cpp:349
+#: app/src/transactions.cpp:409
 #, kde-format
 msgid "Step %1 of %2: running %3…"
 msgstr "Paso %1 de %2: ejecutando %3…"
 
-#: app/src/transactions.cpp:349
+#: app/src/transactions.cpp:409
 #, kde-format
 msgid "Running %1…"
 msgstr "Ejecutando %1…"

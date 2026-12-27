@@ -22,6 +22,9 @@ class Transactions : public QObject
     // What the package managers say will change, and the exact commands.
     Q_PROPERTY(QString plan READ plan NOTIFY changed)
     Q_PROPERTY(QStringList commands READ commands NOTIFY changed)
+    // Each package that changes: action, name, title, version and whether it's
+    // extra (nobody asked for it by name). Empty when that isn't known.
+    Q_PROPERTY(QVariantList changes READ changes NOTIFY changed)
     Q_PROPERTY(bool fullUpgrade READ fullUpgrade NOTIFY changed)
     Q_PROPERTY(int pendingUpdates READ pendingUpdates NOTIFY changed)
     // Packages built from the AUR once this finishes, after a review.
@@ -53,6 +56,7 @@ public:
     bool destructive() const { return m_destructive; }
     QString plan() const { return m_plan; }
     QStringList commands() const { return m_commands; }
+    QVariantList changes() const { return m_changes; }
     bool fullUpgrade() const { return m_fullUpgrade; }
     int pendingUpdates() const { return m_pendingUpdates; }
     QStringList aurNames() const { return m_aurNames; }
@@ -107,6 +111,7 @@ private:
     void prepare(const QString &method, const QJsonObject &args);
     void checkNews();
     void prepared(const QJsonObject &plan);
+    QVariantList listChanges(const QJsonObject &plan) const;
     void run();
     void event(const QJsonObject &event);
     void setPhase(Phase phase);
@@ -117,6 +122,8 @@ private:
     int m_generation = 0;
     QString m_title, m_body, m_verb, m_plan, m_step, m_log, m_message, m_doneMessage, m_noticesError;
     QStringList m_commands, m_aurNames, m_notices, m_unreadIds;
+    QVariantList m_changes;
+    QHash<QString, QString> m_titles;
     QJsonObject m_request;
     double m_token = 0;
     double m_fraction = -1;

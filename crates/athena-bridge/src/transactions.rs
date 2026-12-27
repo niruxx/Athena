@@ -2,6 +2,7 @@
 //! runs.
 use std::path::Path;
 
+use athena_core::changes::Change;
 use athena_core::{Backend, Command, aur, distro, process, source_tools};
 use serde_json::{Value, json};
 
@@ -13,6 +14,11 @@ use crate::service::{Answer, all, position, sources};
 pub fn plan(commands: Vec<Command>) -> Value {
     let shown: Vec<String> = commands.iter().map(Command::display).collect();
     json!({ "token": plans::keep(Plan::Commands(commands)), "commands": shown })
+}
+
+/// `extra`: not asked for, but part of the change.
+pub fn shown(change: &Change, extra: bool) -> Value {
+    json!({ "action": change.action, "name": change.name, "version": change.version, "extra": extra })
 }
 
 fn commands(backend: &dyn Backend, kind: &str, names: &[String]) -> Result<Vec<Command>, String> {
@@ -31,11 +37,25 @@ fn commands(backend: &dyn Backend, kind: &str, names: &[String]) -> Result<Vec<C
 /// (no names: everything, for updates); `items`, catalog choices bound to a
 /// Flatpak installation and branch.
 ///
+/// `changes` lists every package, or is null when a source's plan couldn't be
+/// read: then `plan` has its text. Updates are left to the caller, who knows
+/// both versions.
+///
+/// `refused` means nothing can run: `changes` are the installed packages in
+/// the way.
+///
 /// AUR packages come back in `aur`: they go through review instead.
 pub fn prepare(args: &Value) -> Answer {
     let all = all();
     let kind = text(args, "kind");
     let (mut run, mut text_parts, mut aur_names) = (Vec::new(), Vec::new(), Vec::<String>::new());
+    let (mut changes, mut readable) = (Vec::new(), true);
+    let action = match kind.as_str() {
+        "install" => "install",
+        "remove" => "remove",
+        "reinstall" => "reinstall",
+        _ => "update",
+    };
     let (mut count, mut full, mut pending, mut wants_aur_updates) = (0usize, false, 0usize, false);
 
     for item in args["items"].as_array().into_iter().flatten() {
@@ -46,6 +66,7 @@ pub fn prepare(args: &Value) -> Answer {
         }
         run.extend(source_tools::flatpak_commands(&kind, &name, &repository, &reference).ok_or("Invalid Flatpak installation source.")?);
         text_parts.push(format!("{name}\n  {repository}"));
+        changes.push(shown(&Change::new(action, &name, ""), false));
         count += 1;
     }
     for group in args["groups"].as_array().into_iter().flatten() {
@@ -82,6 +103,18 @@ pub fn prepare(args: &Value) -> Answer {
             "remove" => backend.preview_remove(&names),
             _ => Default::default(),
         };
+        if let Some(refusal) = preview.refusal {
+            if refusal.needed_by.is_empty() {
+                return Err(if refusal.reason.is_empty() { "The package manager can't do this.".into() } else { refusal.reason });
+            }
+            let needed_by: Vec<Value> = refusal.needed_by.iter().map(|n| shown(&Change::new("needed", n, ""), false)).collect();
+            return Ok(json!({ "refused": true, "changes": needed_by }));
+        }
+        match preview.changes {
+            Some(list) if !list.is_empty() => changes.extend(list.iter().map(|c| shown(c, !names.contains(&c.name)))),
+            _ if preview.available && !preview.plan_text.is_empty() => readable = false,
+            _ => changes.extend(names.iter().map(|n| shown(&Change::new(action, n, ""), false))),
+        }
         if preview.available && !preview.plan_text.is_empty() {
             text_parts.push(preview.plan_text);
         } else if !names.is_empty() && !(kind == "update" && backend.key() == "pacman") {
@@ -97,6 +130,7 @@ pub fn prepare(args: &Value) -> Answer {
     aur_names.dedup();
     let mut answer = plan(run);
     answer["plan"] = json!(text_parts.join("\n\n"));
+    answer["changes"] = if readable { json!(changes) } else { Value::Null };
     answer["count"] = json!(count);
     answer["aur"] = json!(aur_names);
     answer["fullUpgrade"] = json!(full);

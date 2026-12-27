@@ -2,6 +2,7 @@
 //! or crosses mounts and only unlinks unchanged files owned by this user.
 use crate::{
     Command,
+    changes::{self, Change},
     process::{self, run},
 };
 use std::{
@@ -248,6 +249,20 @@ pub fn unused_preview(key: &str) -> String {
         "No unused dependencies reported.".into()
     } else {
         out.combined()
+    }
+}
+/// The same as a list, from the preview's text. `None` when it couldn't be read.
+pub fn unused_changes(key: &str, preview: &str) -> Option<Vec<Change>> {
+    match key {
+        "pacman" => changes::pacman("remove", &run("pacman", &["-Qdt"], process::SHORT).stdout),
+        "dnf" => changes::dnf(preview),
+        "apt" => changes::apt(preview),
+        // One part for each installation. All of them have to make sense.
+        "flatpak" => {
+            let parts = preview.split("\nInstalled runtime sizes").next()?.split(" (declined preview):\n").skip(1);
+            Some(parts.map(changes::flatpak_removals).collect::<Option<Vec<_>>>()?.concat())
+        }
+        _ => None,
     }
 }
 pub fn size(bytes: u64) -> String {

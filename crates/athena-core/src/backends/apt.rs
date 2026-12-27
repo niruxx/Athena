@@ -503,6 +503,8 @@ impl Backend for AptBackend {
         TransactionPreview {
             available: out.started,
             plan_text: plan(&out.stdout),
+            changes: crate::changes::apt(&out.stdout),
+            refusal: None,
         }
     }
 
@@ -511,6 +513,8 @@ impl Backend for AptBackend {
         TransactionPreview {
             available: out.started,
             plan_text: plan(&out.stdout),
+            changes: crate::changes::apt(&out.stdout),
+            refusal: None,
         }
     }
 

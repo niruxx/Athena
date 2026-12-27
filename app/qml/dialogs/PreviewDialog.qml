@@ -10,18 +10,27 @@ AppDialog {
     id: root
 
     property string text
+    // Packages to list instead of the text.
+    property var changes: []
     property string verb
     property var action
 
     wide: 40
-    tall: 30
+    tall: changes.length > 0 ? 0 : 30
     contentItem: ColumnLayout {
         QQC2.Label {
-            text: i18n("Review the exact changes below before continuing.")
+            text: root.changes.length > 0 ? i18np("%1 package will be removed.", "%1 packages will be removed.", root.changes.length) : i18n("Review the exact changes below before continuing.")
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
+        ChangeList {
+            visible: root.changes.length > 0
+            changes: root.changes
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+        }
         TextPane {
+            visible: root.changes.length === 0
             label: root.title
             text: root.text
             Layout.fillWidth: true

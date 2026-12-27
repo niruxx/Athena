@@ -186,6 +186,9 @@ impl Backend for AurBackend {
     fn remove_commands(&self, names: &[String]) -> Vec<Command> {
         PacmanBackend.remove_commands(names)
     }
+    fn preview_remove(&self, names: &[String]) -> crate::TransactionPreview {
+        PacmanBackend.preview_remove(names)
+    }
     fn clean_unused_commands(&self) -> Vec<Command> {
         Vec::new()
     }

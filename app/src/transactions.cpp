@@ -60,6 +60,9 @@ bool Transactions::begin(const QString &title, const QString &body, const QStrin
     m_destructive = destructive;
     m_plan.clear();
     m_commands.clear();
+    m_changes.clear();
+    m_titles.clear();
+    m_request = {};
     m_aurNames.clear();
     m_notices.clear();
     m_noticesError.clear();
@@ -84,6 +87,7 @@ void Transactions::perform(const QString &kind, const QVariantList &records)
     QMap<int, QJsonArray> groups;
     QJsonArray items;
     QStringList names;
+    QHash<QString, QString> titles;
     bool pacman = false;
     for (const QVariant &value : records) {
         const QVariantMap record = value.toMap();
@@ -93,6 +97,7 @@ void Transactions::perform(const QString &kind, const QVariantList &records)
         const int source = record.value(u"source"_s).toInt();
         const QString title = record.value(u"title"_s).toString();
         names.append(title.isEmpty() ? name : title);
+        titles.insert(name, names.last());
         pacman |= key == "pacman"_L1;
         // Keep a Flatpak choice bound to its installation and branch.
         if (key == "flatpak"_L1 && (repository.contains(u':') || (kind == "install"_L1 && !repository.isEmpty()))) {
@@ -135,6 +140,7 @@ void Transactions::perform(const QString &kind, const QVariantList &records)
         return;
     }
     m_doneMessage = done;
+    m_titles = titles;
     QJsonArray list;
     for (auto group = groups.cbegin(); group != groups.cend(); ++group) {
         list.append(QJsonObject{{u"source"_s, group.key()}, {u"names"_s, group.value()}});
@@ -276,14 +282,68 @@ void Transactions::prepare(const QString &method, const QJsonObject &args)
     });
 }
 
+QVariantList Transactions::listChanges(const QJsonObject &plan) const
+{
+    QVariantList changes;
+    if (m_request[u"kind"_s] != "update"_L1) {
+        for (const QJsonValue &value : plan["changes"_L1].toArray()) {
+            QVariantMap change = value.toObject().toVariantMap();
+            const QString name = change.value(u"name"_s).toString();
+            change.insert(u"title"_s, m_titles.value(name, name));
+            changes.append(change);
+        }
+        return changes;
+    }
+    const RecordModel *updates = Store::instance()->updates();
+    const auto add = [&](int source, const QStringList &names) {
+        for (int row = 0; row < updates->count(); ++row) {
+            const QString name = updates->value(row, RecordModel::Name).toString();
+            // Those from the AUR are built later, after their review.
+            if (updates->value(row, RecordModel::Source).toInt() != source || updates->value(row, RecordModel::SourceKey) == u"aur"_s
+                || !(names.isEmpty() || names.contains(name))) {
+                continue;
+            }
+            const QString title = updates->value(row, RecordModel::Title).toString();
+            const QString from = updates->value(row, RecordModel::InstalledVersion).toString();
+            const QString to = updates->value(row, RecordModel::AvailableVersion).toString();
+            changes.append(QVariantMap{
+                {u"action"_s, u"update"_s},
+                {u"name"_s, name},
+                {u"title"_s, title.isEmpty() ? name : title},
+                {u"version"_s, from.isEmpty() || to.isEmpty() || from == to ? to : i18nc("old version → new version", "%1 → %2", from, to)},
+                {u"extra"_s, false},
+            });
+        }
+    };
+    const int pacman = Store::instance()->sourceIndex(u"pacman"_s);
+    for (const QJsonValue &group : m_request[u"groups"_s].toArray()) {
+        const int source = group[u"source"_s].toInt();
+        // Any pacman update is a full system update.
+        add(source, source == pacman ? QStringList() : group[u"names"_s].toVariant().toStringList());
+    }
+    for (const QJsonValue &item : m_request[u"items"_s].toArray()) {
+        add(item[u"source"_s].toInt(), {item[u"name"_s].toString()});
+    }
+    return changes;
+}
+
 void Transactions::prepared(const QJsonObject &plan)
 {
     m_token = plan["token"_L1].toDouble();
     m_plan = plan["plan"_L1].toString();
     m_commands = plan["commands"_L1].toVariant().toStringList();
+    m_changes = listChanges(plan);
     m_aurNames = plan["aur"_L1].toVariant().toStringList();
     m_fullUpgrade = plan["fullUpgrade"_L1].toBool();
     m_pendingUpdates = plan["pendingUpdates"_L1].toInt();
+    if (plan["refused"_L1].toBool()) {
+        if (m_title.endsWith(u'?')) {
+            m_title.chop(1);
+        }
+        fail(m_destructive ? i18n("This can't be removed: other installed packages need it. Remove them first, or together with it.")
+                           : i18n("This would break other installed packages. Updating the system first may help."));
+        return;
+    }
     if (m_commands.isEmpty()) {
         const QStringList aur = m_aurNames;
         m_phase = Idle;
@@ -369,6 +429,18 @@ void Transactions::event(const QJsonObject &event)
         m_ok = event["ok"_L1].toBool();
         m_stopped = event["stopped"_L1].toBool();
         m_message = event["message"_L1].toString();
+        if (!m_ok && m_message.isEmpty()) {
+            // What the package manager itself calls the error.
+            QStringList errors;
+            for (const QString &line : m_log.split(u'\n')) {
+                for (const auto prefix : {"error: "_L1, "Error: "_L1, "E: "_L1}) {
+                    if (line.startsWith(prefix) && !errors.contains(line.mid(prefix.size()))) {
+                        errors.append(line.mid(prefix.size()));
+                    }
+                }
+            }
+            m_message = errors.mid(0, 5).join(u'\n');
+        }
         m_step.clear();
         m_snapshotTaken = true;
         const QStringList aur = m_ok ? m_aurNames : QStringList();

@@ -60,6 +60,8 @@ private Q_SLOTS:
         m_transactions->perform(u"update"_s, {find(m_store->updates(), u"mesa"_s)});
         finish();
         QVERIFY(m_transactions->fullUpgrade());
+        // All of them, not only the one chosen.
+        QCOMPARE(m_transactions->changes().size(), 7);
         QVERIFY(m_transactions->ok());
         QCOMPARE(Environment::calls(u"pkexec"_s), QStringList({u"pkexec --disable-internal-agent pacman -Syu --noconfirm"_s}));
         QCOMPARE(m_store->updates()->count(), 2 + aur() + snap());
@@ -97,6 +99,12 @@ private Q_SLOTS:
         QTRY_VERIFY(m_transactions->phase() == Transactions::Confirming);
         QVERIFY(m_transactions->destructive());
         QVERIFY(m_transactions->plan().contains("vlc"_L1));
+        QCOMPARE(m_transactions->changes().size(), 1);
+        const QVariantMap change = m_transactions->changes().constFirst().toMap();
+        QCOMPARE(change.value(u"action"_s), u"remove"_s);
+        QCOMPARE(change.value(u"name"_s), u"vlc"_s);
+        QVERIFY(!change.value(u"version"_s).toString().isEmpty());
+        QVERIFY(!change.value(u"extra"_s).toBool());
         m_transactions->cancel();
         QTest::qWait(300);
         QCOMPARE(Environment::calls(u"pkexec"_s), QStringList());
@@ -104,6 +112,17 @@ private Q_SLOTS:
         finish();
         QCOMPARE(Environment::calls(u"pkexec"_s), QStringList({u"pkexec --disable-internal-agent pacman -Rs --noconfirm vlc"_s}));
         QCOMPARE(m_store->installed()->find(u"vlc"_s), -1);
+    }
+
+    void neededPackagesAreNotRemoved()
+    {
+        m_transactions->perform(u"remove"_s, {find(m_store->installed(), u"qt6-base"_s)});
+        QTRY_VERIFY(m_transactions->phase() == Transactions::Finished);
+        QVERIFY(!m_transactions->ok());
+        QVERIFY(m_transactions->commands().isEmpty());
+        QCOMPARE(m_transactions->changes().size(), 1);
+        QCOMPARE(m_transactions->changes().constFirst().toMap().value(u"name"_s), u"plasma-desktop"_s);
+        QCOMPARE(Environment::calls(u"pkexec"_s), QStringList());
     }
 
     void installingWarnsAboutPendingUpdates()
@@ -133,6 +152,7 @@ private Q_SLOTS:
         finish();
         QVERIFY(!m_transactions->ok());
         QVERIFY(m_transactions->log().contains("conflicting files"_L1));
+        QVERIFY(m_transactions->message().contains("conflicting files"_L1));
         QCOMPARE(Environment::calls(u"flatpak update"_s), QStringList());
         QCOMPARE(m_store->updates()->count(), 9 + aur() + snap());
     }

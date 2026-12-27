@@ -32,6 +32,10 @@ lists every feature, what changed and what still needs testing.
 
 - Choosing one pacman update updates the whole system. Arch Linux doesn't
   support partial upgrades.
+- Installing, updating, removing and cleaning up unused dependencies show a list
+  of packages. The commands and their output are behind Show Details.
+- When other packages need what you're removing, Athena lists them instead of
+  trying and failing.
 - pacman no longer reinstalls a package that has a pending update, and warns
   when you install something while updates are pending.
 - Preferences are stored in `athenarc`. Existing ones are copied once.

@@ -22,6 +22,10 @@ QtObject {
     function preview(title: string, text: string, verb: string, accepted: var) {
         dialogRequested("PreviewDialog", {title: title, text: text, verb: verb, action: accepted});
     }
+    // The same for packages, as Transactions.changes lists them.
+    function previewChanges(title: string, changes: var, verb: string, accepted: var) {
+        dialogRequested("PreviewDialog", {title: title, changes: changes, verb: verb, action: accepted});
+    }
     // A record from any list. Catalog entries open their installed offer, or
     // else their first.
     function details(record: var) {

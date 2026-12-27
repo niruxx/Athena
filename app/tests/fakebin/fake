@@ -92,8 +92,8 @@ def pacman(args):
                 out(*(f"{group} {m}" for m in shown))
             elif not words and shown:
                 out(*([group] if operation == "-Sg" else (f"{group} {m}" for m in shown)))
-    elif operation == "-Qdtq":
-        out(*state.get("orphans", ["orphan"]))
+    elif operation in ("-Qdt", "-Qdtq"):
+        out(*(n if operation == "-Qdtq" else f"{n} 1.0-1" for n in state.get("orphans", ["orphan"])))
     elif operation == "-R":
         out(*(f"(1/1) removing {name}" for name in words))
         state["orphans"] = [o for o in state.get("orphans", ["orphan"]) if o not in words]
@@ -128,8 +128,13 @@ def pacman(args):
         for name, package in packages.items():
             if words[0].lower() in (name + package[2]).lower():
                 out(f"extra/{name} {package[1]}{' [installed]' if package[0] else ''}", f"    {package[2]}")
+    elif operation == "-Rs" and "qt6-base" in words and "plasma-desktop" in installed and "plasma-desktop" not in words:
+        out(":: removing qt6-base breaks dependency 'qt6-base' required by plasma-desktop")
+        print("error: failed to prepare transaction (could not satisfy dependencies)", file=sys.stderr)
+        sys.exit(1)
     elif "--print" in args:
-        out(*(f"{n} {packages[n][1]}" if operation == "-S" else n for n in args[args.index("--print-format") + 2:]))
+        known = {**state["aur"], **packages}
+        out(*(f"{n} {known.get(n, ['1-1', '1-1'])[1 if operation == '-S' else 0]}" for n in args[args.index("--print-format") + 2:]))
     elif operation == "-Syu":
         changing = [n for n, p in installed.items() if p[0] != p[1]]
         out(":: Synchronizing package databases...", ":: Starting full system upgrade...")

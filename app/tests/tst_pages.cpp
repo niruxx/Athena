@@ -261,6 +261,12 @@ private Q_SLOTS:
         QCOMPARE(Environment::calls(u"pkexec"_s), QStringList());
         m_transactions->perform(u"remove"_s, vlc);
         QTRY_COMPARE(m_transactions->phase(), Transactions::Confirming);
+        // The packages, and the commands only when asked for.
+        QTRY_VERIFY(findText(u"To remove"_s));
+        click(u"Show Details"_s);
+        QTRY_VERIFY(!findText(u"To remove"_s));
+        click(u"Hide Details"_s);
+        QTRY_VERIFY(findText(u"To remove"_s));
         click(m_transactions->verb());
         QTRY_COMPARE_WITH_TIMEOUT(m_transactions->phase(), Transactions::Finished, 10000);
         QVERIFY(m_transactions->ok());

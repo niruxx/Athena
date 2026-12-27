@@ -7,6 +7,7 @@ use std::path::PathBuf;
 
 use super::{by_name, indented, tab_rows, with_names};
 use crate::backend::{Backend, field};
+use crate::changes::Change;
 use crate::package::{OperationResult, PackageExtras, PackageInfo, RepositoryAddField, RepositoryInfo, TransactionPreview};
 use crate::process::{self, Command, executable_exists, run};
 
@@ -401,6 +402,7 @@ impl Backend for FlatpakBackend {
                     runtimes.push(runtime);
                 }
         }
+        let changes = names.iter().chain(&runtimes).map(|r| Change::from_ref("install", r)).collect();
         let mut plan = vec!["Installing:".to_owned()];
         plan.extend(installs);
         if !runtimes.is_empty() {
@@ -411,6 +413,8 @@ impl Backend for FlatpakBackend {
         TransactionPreview {
             available: true,
             plan_text: plan.join("\n"),
+            changes: Some(changes),
+            refusal: None,
         }
     }
 
@@ -427,6 +431,7 @@ impl Backend for FlatpakBackend {
                     orphaned.push(runtime.clone());
                 }
         }
+        let changes = names.iter().chain(&orphaned).map(|r| Change::from_ref("remove", r)).collect();
         let mut plan = vec!["Removing:".to_owned()];
         plan.extend(indented(names.iter().map(String::as_str)));
         if !orphaned.is_empty() {
@@ -437,6 +442,8 @@ impl Backend for FlatpakBackend {
         TransactionPreview {
             available: true,
             plan_text: plan.join("\n"),
+            changes: Some(changes),
+            refusal: None,
         }
     }
 

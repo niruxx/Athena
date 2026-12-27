@@ -73,12 +73,24 @@ ScrollPage {
                 id: unusedRow
                 required property var modelData
                 title: i18n("%1 unused dependencies", modelData.name)
-                subtitle: i18n("Shows the package manager's removal plan before removing anything.")
+                subtitle: i18n("Lists the packages before removing anything.")
                 iconName: "edit-clear"
                 Request {
                     id: unused
-                    onDone: plan => Nav.preview(i18n("Remove unused dependencies?"), plan.preview, i18nc("@action:button", "Remove"),
-                        () => Transactions.runPlan(plan, i18n("Remove unused dependencies"), "", true, true))
+                    onDone: plan => {
+                        const title = i18n("Remove unused dependencies?");
+                        const verb = i18nc("@action:button", "Remove");
+                        const remove = () => Transactions.runPlan(plan, i18n("Remove unused dependencies"), "", true, true);
+                        // No list: the package manager's own words.
+                        const changes = plan.changes ? Array.from(plan.changes) : null;
+                        if (!changes) {
+                            Nav.preview(title, plan.preview, verb, remove);
+                        } else if (changes.length === 0) {
+                            Store.toast(i18n("There are no unused dependencies."));
+                        } else {
+                            Nav.previewChanges(title, changes, verb, remove);
+                        }
+                    }
                     onFailed: error => Store.toast(error)
                 }
                 QQC2.Button {

@@ -13,12 +13,21 @@ AppDialog {
     readonly property bool asking: phase === Transactions.News || phase === Transactions.Confirming
     readonly property bool logged: phase === Transactions.Running || (phase === Transactions.Finished && Transactions.log !== "")
 
+    // Packages are listed. Commands and output are there for who asks, and for
+    // changes that aren't about packages.
+    readonly property bool listed: Transactions.changes.length > 0
+    property bool details: false
+    readonly property bool technical: details || !listed
+
     wide: 42
-    tall: logged || phase === Transactions.Confirming ? 30 : 0
+    tall: technical && (logged || phase === Transactions.Confirming) ? 30 : 0
     title: phase === Transactions.News ? i18n("Check Arch News Before Updating") : Transactions.title
     closePolicy: phase === Transactions.Running || phase === Transactions.Finished ? QQC2.Popup.CloseOnEscape : QQC2.Popup.NoAutoClose
 
     onPhaseChanged: {
+        if (phase === Transactions.Preparing || phase === Transactions.Idle) {
+            details = false;
+        }
         if (phase === Transactions.Idle) {
             close();
         } else if (phase === Transactions.Finished) {
@@ -87,7 +96,7 @@ AppDialog {
             Layout.fillWidth: true
         }
         TextPane {
-            visible: root.phase === Transactions.Confirming
+            visible: root.phase === Transactions.Confirming && root.technical
             text: [Transactions.plan, i18n("Commands:") + "\n" + Transactions.commands.join("\n")].filter(Boolean).join("\n\n")
             label: i18n("What will change")
             Layout.fillWidth: true
@@ -100,7 +109,7 @@ AppDialog {
             type: Transactions.ok ? Kirigami.MessageType.Positive : Transactions.stopped ? Kirigami.MessageType.Warning : Kirigami.MessageType.Error
             text: Transactions.ok ? i18n("Completed successfully")
                 : Transactions.stopped ? i18n("Stopped after the running step, as you asked. Steps that had already finished stay applied.")
-                : Transactions.message || i18n("Failed. See the output below.")
+                : Transactions.message || (root.technical ? i18n("Failed. See the output below.") : i18n("Failed. Show Details has the output."))
             Layout.fillWidth: true
         }
         QQC2.Label {
@@ -115,9 +124,16 @@ AppDialog {
             value: Math.max(0, Transactions.fraction)
             Layout.fillWidth: true
         }
+        ChangeList {
+            visible: root.listed && !root.technical && (root.phase === Transactions.Confirming || root.phase === Transactions.Running || root.phase === Transactions.Finished)
+            changes: Transactions.changes
+            done: root.phase === Transactions.Finished && Transactions.ok
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+        }
         TextPane {
             id: output
-            visible: root.logged
+            visible: root.logged && root.technical
             label: i18n("Output")
             Layout.fillWidth: true
             Layout.fillHeight: true
@@ -138,6 +154,12 @@ AppDialog {
         }
     }
     footer: DialogButtons {
+        QQC2.Button {
+            visible: root.listed && (root.phase === Transactions.Confirming || root.logged)
+            text: root.details ? i18nc("@action:button", "Hide Details") : i18nc("@action:button", "Show Details")
+            icon.name: "dialog-scripts"
+            onClicked: root.details = !root.details
+        }
         AccentButton {
             visible: root.phase === Transactions.News && Transactions.notices.length > 0
             text: i18nc("@action:button", "Read First")
@@ -177,7 +199,7 @@ AppDialog {
             onClicked: Transactions.stopAfterStep()
         }
         QQC2.Button {
-            visible: root.phase === Transactions.Finished && Transactions.log !== ""
+            visible: root.phase === Transactions.Finished && Transactions.log !== "" && root.technical
             text: i18nc("@action:button", "Copy Output")
             icon.name: "edit-copy"
             onClicked: Store.copy(Transactions.log)

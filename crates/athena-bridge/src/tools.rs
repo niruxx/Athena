@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 use crate::args::{flag, number, strings, text};
 use crate::plans::{self, Plan};
 use crate::service::{Answer, all, sources};
-use crate::transactions::plan;
+use crate::transactions::{plan, shown};
 
 pub fn cache_dir() -> PathBuf {
     std::env::var_os("XDG_CACHE_HOME")
@@ -37,9 +37,13 @@ pub fn cleanup_packages(args: &Value) -> Answer {
 }
 pub fn unused(args: &Value) -> Answer {
     let (all, source) = sources(args)?;
-    let preview = cleanup::unused_preview(all[source].key());
+    let key = all[source].key();
+    let preview = cleanup::unused_preview(key);
+    let changes = cleanup::unused_changes(key, &preview);
     let mut answer = plan(all[source].clean_unused_commands());
     answer["preview"] = json!(preview);
+    // Null when the preview has to speak for itself.
+    answer["changes"] = json!(changes.map(|list| list.iter().map(|c| shown(c, false)).collect::<Vec<_>>()));
     Ok(answer)
 }
 pub fn user_areas() -> Answer {

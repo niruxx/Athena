@@ -4,6 +4,7 @@
 
 pub mod backend;
 pub mod backends;
+pub mod changes;
 pub mod distro;
 pub mod package;
 pub mod polkit;

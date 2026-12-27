@@ -11,9 +11,10 @@ Native download-cache inventories cover pacman, APT and DNF. The size is an uppe
 bound, with unreadable paths counted separately. Pacman prefers `paccache -r`
 (its normal retained-version policy), falling back to `pacman -Sc --noconfirm`.
 APT uses `apt-get clean`; DNF uses `dnf clean all`. Unused-dependency inspections
-show native manager plans, including installed-size details for pacman. Flatpak
+list the packages that would go, or show the manager's own plan when it can't be
+read as a list. Flatpak
 previews explicitly answer **no** to each installation's proposed unused-runtime
-removal and show runtime sizes. Flatpak has no `--assumeno` flag, and
+removal. Flatpak has no `--assumeno` flag, and
 `--noninteractive` implies consent, so it must never be used for this preview.
 
 User cleanup includes owned regular files in `/tmp` older than seven days, the
