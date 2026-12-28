@@ -23,7 +23,7 @@ AppDialog {
             required property var modelData
             title: modelData.version
             subtitle: i18nc("architecture · file", "%1 · %2", modelData.architecture, modelData.location)
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Install…")
                 Accessible.name: i18nc("@action:button", "Install version %1", row.modelData.version)
                 enabled: !Transactions.running
@@ -36,7 +36,7 @@ AppDialog {
         }
     }
 
-    contentItem: QQC2.ScrollView {
+    contentItem: ScrollArea {
         id: scroll
         contentWidth: availableWidth
         ColumnLayout {
@@ -53,7 +53,7 @@ AppDialog {
             }
             Section {
                 title: i18n("Arch Linux Archive")
-                actions: QQC2.Button {
+                actions: PushButton {
                     text: archive.loading ? i18n("Loading archive…") : i18nc("@action:button", "Load Archive Versions")
                     enabled: !archive.loading
                     onClicked: archive.load("versions", {name: root.name, archive: true})

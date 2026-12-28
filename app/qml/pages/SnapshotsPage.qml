@@ -53,7 +53,7 @@ ScrollPage {
             title: i18n("Take a snapshot")
             subtitle: i18n("Creates one snapshot with the description “Athena manual snapshot”.")
             iconName: "list-add"
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Take…")
                 enabled: !Transactions.running
                 onClicked: Transactions.named({what: "snapshot", value: "create"}, i18n("Take a snapshot?"), i18n("Uses the snapshot tool's configured filesystems and destination."))
@@ -63,7 +63,7 @@ ScrollPage {
             title: i18n("List snapshots")
             subtitle: root.timeshift ? i18n("Authentication is requested only when you choose to list.") : i18n("Listing uses your configured Snapper permissions.")
             iconName: "view-list-details"
-            QQC2.Button {
+            PushButton {
                 text: list.loading ? i18n("Loading…") : root.timeshift ? i18nc("@action:button", "List as Administrator…") : i18nc("@action:button", "List")
                 enabled: !list.loading
                 onClicked: list.load("snapshot_list")
@@ -88,7 +88,7 @@ ScrollPage {
                 subtitle: modelData.description
                 Repeater {
                     model: root.actionsFor
-                    QQC2.Button {
+                    PushButton {
                         required property var modelData
                         text: modelData.label
                         QQC2.ToolTip.text: modelData.text

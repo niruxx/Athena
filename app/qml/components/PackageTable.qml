@@ -44,18 +44,18 @@ Pane {
             Kirigami.Theme.colorSet: Kirigami.Theme.Button
             color: Kirigami.Theme.backgroundColor
             implicitHeight: header.implicitHeight
-            topLeftRadius: Style.radius - 1
-            topRightRadius: Style.radius - 1
+            topLeftRadius: root.radius - 1
+            topRightRadius: root.radius - 1
             Layout.fillWidth: true
 
             RowLayout {
                 id: header
                 anchors.fill: parent
-                anchors.leftMargin: Kirigami.Units.largeSpacing
+                anchors.leftMargin: Kirigami.Units.largeSpacing * 1.5
                 anchors.rightMargin: Kirigami.Units.largeSpacing + list.QQC2.ScrollBar.vertical.width
                 spacing: Kirigami.Units.largeSpacing
 
-                QQC2.CheckBox {
+                CheckItem {
                     visible: root.checkable
                     enabled: root.filter.count > 0
                     checked: root.filter.allChecked
@@ -73,7 +73,7 @@ Pane {
                         required property int index
                         readonly property bool sorted: root.filter.sortKey === modelData.key
                         text: modelData.title
-                        implicitHeight: Kirigami.Units.gridUnit * 1.7
+                        implicitHeight: Style.control
                         Accessible.role: Accessible.ColumnHeader
                         Accessible.description: !sorted ? "" : root.filter.descending ? i18n("Sorted, descending") : i18n("Sorted, ascending")
                         onClicked: root.filter.sortBy(modelData.key)
@@ -84,6 +84,7 @@ Pane {
                             spacing: Kirigami.Units.smallSpacing
                             QQC2.Label {
                                 text: heading.text
+                                font.weight: Font.DemiBold
                                 color: heading.hovered || heading.visualFocus ? Kirigami.Theme.hoverColor : Kirigami.Theme.textColor
                                 elide: Text.ElideRight
                                 Layout.fillWidth: !heading.sorted
@@ -120,7 +121,7 @@ Pane {
             Layout.fillHeight: true
             Accessible.role: Accessible.Table
 
-            QQC2.ScrollBar.vertical: QQC2.ScrollBar {}
+            QQC2.ScrollBar.vertical: SlimBar {}
             Kirigami.WheelHandler { target: list }
 
             Keys.onReturnPressed: if (currentIndex >= 0) root.activated(root.filter.get(currentIndex))
@@ -159,14 +160,20 @@ Pane {
 
                 Rectangle {
                     anchors.fill: parent
+                    anchors.leftMargin: Kirigami.Units.smallSpacing
+                    anchors.rightMargin: Kirigami.Units.smallSpacing
+                    radius: Style.radiusSmall
                     color: row.index % 2 ? Kirigami.Theme.alternateBackgroundColor : "transparent"
                 }
                 // Apart from the stripes, which mustn't fade as rows are reused.
                 Rectangle {
                     anchors.fill: parent
+                    anchors.leftMargin: Kirigami.Units.smallSpacing
+                    anchors.rightMargin: Kirigami.Units.smallSpacing
+                    radius: Style.radiusSmall
                     color: row.current ? Kirigami.Theme.highlightColor
                         : row.checked ? Qt.alpha(Kirigami.Theme.highlightColor, 0.18)
-                        : Qt.alpha(Kirigami.Theme.hoverColor, hover.hovered ? 0.12 : 0)
+                        : Qt.alpha(Kirigami.Theme.textColor, hover.hovered ? 0.08 : 0)
                     Behavior on color { ColorFade {} }
                     opacity: row.current && !list.activeFocus ? 0.85 : 1
                 }
@@ -187,11 +194,11 @@ Pane {
                 }
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: Kirigami.Units.largeSpacing
+                    anchors.leftMargin: Kirigami.Units.largeSpacing * 1.5
                     anchors.rightMargin: Kirigami.Units.largeSpacing + list.QQC2.ScrollBar.vertical.width
                     spacing: Kirigami.Units.largeSpacing
 
-                    QQC2.CheckBox {
+                    CheckItem {
                         visible: root.checkable
                         checked: row.checked
                         focusPolicy: Qt.NoFocus

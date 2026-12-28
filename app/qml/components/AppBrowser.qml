@@ -29,12 +29,12 @@ Item {
         visible: Settings.gridView
         model: visible ? root.filter : null
         cellWidth: Math.floor((width - Kirigami.Units.gridUnit * 0.8) / columns)
-        cellHeight: Kirigami.Units.gridUnit * 6.4 + Kirigami.Units.largeSpacing
+        cellHeight: Style.tileHeight + Kirigami.Units.largeSpacing
         clip: true
         reuseItems: true
         activeFocusOnTab: true
         boundsBehavior: Flickable.StopAtBounds
-        QQC2.ScrollBar.vertical: QQC2.ScrollBar {}
+        QQC2.ScrollBar.vertical: SlimBar {}
         Kirigami.WheelHandler { target: grid }
         Keys.onReturnPressed: if (currentIndex >= 0) Nav.details(root.filter.get(currentIndex))
         delegate: Item {
@@ -64,7 +64,7 @@ Item {
             reuseItems: true
             activeFocusOnTab: true
             boundsBehavior: Flickable.StopAtBounds
-            QQC2.ScrollBar.vertical: QQC2.ScrollBar {}
+            QQC2.ScrollBar.vertical: SlimBar {}
             Kirigami.WheelHandler { target: list }
             Keys.onReturnPressed: if (currentIndex >= 0) Nav.details(root.filter.get(currentIndex))
             delegate: AppRow {

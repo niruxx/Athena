@@ -25,7 +25,7 @@ AppPage {
     iconName: "news-subscribe"
     subtitle: Store.unreadNews > 0 ? i18np("%1 unread notice", "%1 unread notices", Store.unreadNews) : i18n("Everything read")
     actions: [
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Mark All Read")
             icon.name: "mail-mark-read"
             enabled: Store.unreadNews > 0
@@ -47,13 +47,13 @@ AppPage {
     RowLayout {
         visible: root.split || !root.article
         Layout.fillWidth: true
-        Kirigami.SearchField {
+        SearchBox {
             id: search
             focusSequence: ""
             placeholderText: i18n("Search news…")
             Layout.fillWidth: true
         }
-        QQC2.CheckBox { id: unreadOnly; text: i18nc("@option:check", "Unread only") }
+        CheckItem { id: unreadOnly; text: i18nc("@option:check", "Unread only") }
     }
     RowLayout {
         visible: Store.news.length > 0
@@ -73,7 +73,7 @@ AppPage {
                 clip: true
                 activeFocusOnTab: true
                 boundsBehavior: Flickable.StopAtBounds
-                QQC2.ScrollBar.vertical: QQC2.ScrollBar {}
+                QQC2.ScrollBar.vertical: SlimBar {}
                 delegate: QQC2.ItemDelegate {
                     id: row
                     required property var modelData
@@ -85,10 +85,17 @@ AppPage {
                     Accessible.name: unread ? i18nc("accessible name", "Unread: %1", text) : text
                     onClicked: root.show(modelData.id)
                     Keys.onReturnPressed: click()
-                    background: Rectangle {
-                        color: row.current ? Kirigami.Theme.highlightColor : row.hovered || row.visualFocus ? Qt.alpha(Kirigami.Theme.hoverColor, 0.14) : Qt.alpha(Kirigami.Theme.hoverColor, 0)
-                        Behavior on color { ColorFade {} }
-                        Kirigami.Separator { visible: row.index > 0; anchors { left: parent.left; right: parent.right; top: parent.top } }
+                    leftInset: 0
+                    rightInset: 0
+                    topInset: 0
+                    bottomInset: 0
+                    leftPadding: Kirigami.Units.largeSpacing * 1.5
+                    rightPadding: Kirigami.Units.largeSpacing * 1.5
+                    topPadding: Kirigami.Units.largeSpacing
+                    bottomPadding: Kirigami.Units.largeSpacing
+                    background: RowFace {
+                        separated: row.index > 0
+                        fill: row.current ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, row.hovered || row.visualFocus ? 0.08 : 0)
                     }
                     contentItem: RowLayout {
                         spacing: Kirigami.Units.largeSpacing
@@ -161,7 +168,7 @@ AppPage {
                     Layout.fillWidth: true
                 }
                 Kirigami.Separator { Layout.fillWidth: true }
-                QQC2.ScrollView {
+                ScrollArea {
                     id: scroll
                     contentWidth: availableWidth
                     Layout.fillWidth: true
@@ -173,7 +180,7 @@ AppPage {
                         wrapMode: Text.Wrap
                     }
                 }
-                QQC2.Button {
+                PushButton {
                     text: i18nc("@action:button %1 is a website", "Read on %1", Store.system.news?.site ?? "")
                     icon.name: "internet-services"
                     onClicked: Store.openUrl(root.article.url)

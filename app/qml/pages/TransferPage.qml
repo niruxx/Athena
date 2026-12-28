@@ -42,13 +42,13 @@ ScrollPage {
             title: i18n("Export installed choices")
             subtitle: i18n("Writes a versioned JSON file. Dependencies will be resolved during import.")
             iconName: "document-export"
-            QQC2.Button { text: save.loading ? i18n("Exporting…") : i18nc("@action:button", "Export…"); enabled: !save.loading; onClicked: exportFile.open() }
+            PushButton { text: save.loading ? i18n("Exporting…") : i18nc("@action:button", "Export…"); enabled: !save.loading; onClicked: exportFile.open() }
         }
         SectionRow {
             title: i18n("Import package list")
             subtitle: i18n("Shows missing packages to select. AUR packages always require source review.")
             iconName: "document-import"
-            QQC2.Button { text: open.loading ? i18n("Reading…") : i18nc("@action:button", "Import…"); enabled: !open.loading; onClicked: importFile.open() }
+            PushButton { text: open.loading ? i18n("Reading…") : i18nc("@action:button", "Import…"); enabled: !open.loading; onClicked: importFile.open() }
         }
     }
 }

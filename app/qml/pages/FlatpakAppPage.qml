@@ -74,7 +74,7 @@ ScrollPage {
         }
         onFailed: error => Store.toast(error)
     }
-    actions: QQC2.Button {
+    actions: PushButton {
         text: i18nc("@action:button", "Reset Overrides…")
         icon.name: "edit-undo"
         enabled: !change.loading && permissions.error === ""
@@ -101,12 +101,12 @@ ScrollPage {
             title: i18n("Data folder")
             subtitle: details.value?.[0] ? i18nc("path · size", "%1 · %2", details.value[0].path, details.value[0].size) : details.error || i18n("Checking…")
             iconName: "folder"
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Open")
                 enabled: details.value?.[0]?.hasData ?? false
                 onClicked: Store.openFolder(details.value[0].path)
             }
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Clear…")
                 icon.name: "edit-delete"
                 enabled: (details.value?.[0]?.hasData ?? false) && !clear.loading
@@ -156,7 +156,7 @@ ScrollPage {
                 subtitle: grant.kinds.find(kind => kind.key === modelData.kind)?.label ?? modelData.kind
                 iconName: modelData.broad ? "data-warning" : ""
                 warning: modelData.broad
-                QQC2.Button {
+                PushButton {
                     text: i18nc("@action:button", "Revoke")
                     Accessible.name: i18nc("@action:button", "Revoke %1", resource.modelData.value)
                     enabled: !change.loading
@@ -171,21 +171,21 @@ ScrollPage {
                 {key: "system talk", label: i18n("System service: talk")}, {key: "system own", label: i18n("System service: own")}, {key: "environment", label: i18n("Environment variable")}
             ]
             title: i18n("Grant access")
-            QQC2.ComboBox {
+            DropDown {
                 id: kind
                 model: grant.kinds
                 textRole: "label"
                 valueRole: "key"
                 Accessible.name: i18n("Kind of access")
             }
-            QQC2.TextField {
+            TextBox {
                 id: value
                 placeholderText: ({filesystem: "~/Documents:ro", environment: "KEY=value"})[kind.currentValue] ?? "org.example.Service"
                 Accessible.name: i18n("Value")
                 onAccepted: add.clicked()
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 13
             }
-            QQC2.Button {
+            PushButton {
                 id: add
                 text: i18nc("@action:button", "Grant")
                 enabled: value.text.trim() !== "" && !change.loading

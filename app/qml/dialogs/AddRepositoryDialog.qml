@@ -36,7 +36,7 @@ AppDialog {
             Layout.fillWidth: true
             Repeater {
                 model: fields.value ?? []
-                QQC2.TextField {
+                TextBox {
                     required property var modelData
                     required property int index
                     focus: index === 0
@@ -56,13 +56,13 @@ AppDialog {
         }
     }
     footer: DialogButtons {
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Add")
             icon.name: "list-add"
             enabled: root.complete && !add.loading
             onClicked: add.load("repository_add", {source: root.source, values: root.values})
         }
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Cancel")
             icon.name: "dialog-cancel"
             onClicked: root.close()

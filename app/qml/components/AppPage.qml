@@ -63,7 +63,8 @@ FocusScope {
                 Kirigami.Heading {
                     text: root.title
                     level: 1
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Bold
+                    font.letterSpacing: -0.2
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                 }

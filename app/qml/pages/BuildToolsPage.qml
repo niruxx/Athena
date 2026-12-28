@@ -19,14 +19,14 @@ ScrollPage {
             title: i18n("Rank mirrors")
             subtitle: i18n("Compare download performance and review the proposed mirror list before saving it.")
             iconName: "network-server"
-            QQC2.Button { text: i18nc("@action:button", "Preview…"); onClicked: Nav.dialog("MirrorDialog") }
+            PushButton { text: i18nc("@action:button", "Preview…"); onClicked: Nav.dialog("MirrorDialog") }
         }
         SectionRow {
             visible: Store.sourceIndex("dnf") >= 0
             title: i18n("Fastest DNF mirror")
             subtitle: i18n("Let DNF select a mirror based on connection speed.")
             iconName: "network-server"
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Enable…")
                 enabled: !Transactions.running
                 onClicked: Transactions.named({what: "fastest_mirror"}, i18n("Enable the fastest mirror?"), i18n("Saves DNF's fastestmirror option."))
@@ -41,14 +41,14 @@ ScrollPage {
             title: i18n("Build files")
             subtitle: i18n("Open a package's PKGBUILD and accompanying sources.")
             iconName: "text-x-script"
-            QQC2.TextField {
+            TextBox {
                 id: name
                 placeholderText: i18n("Package name")
                 Accessible.name: placeholderText
                 onAccepted: view.clicked()
             }
-            QQC2.CheckBox { id: aur; text: i18nc("@option:check", "From the AUR") }
-            QQC2.Button {
+            CheckItem { id: aur; text: i18nc("@option:check", "From the AUR") }
+            PushButton {
                 id: view
                 text: i18nc("@action:button", "View…")
                 enabled: name.text.trim() !== ""
@@ -69,12 +69,12 @@ ScrollPage {
                 title: modelData
                 subtitle: present ? i18n("Installed") : i18n("Not installed")
                 iconName: "utilities-terminal"
-                QQC2.Button {
+                PushButton {
                     text: helper.present ? i18nc("@action:button", "Review Update…") : i18nc("@action:button", "Review and Install…")
                     enabled: !Transactions.running
                     onClicked: Nav.dialog("AurReviewDialog", {names: [helper.modelData]})
                 }
-                QQC2.Button {
+                PushButton {
                     text: i18nc("@action:button", "Remove…")
                     enabled: helper.present && !Transactions.running
                     onClicked: Transactions.perform("remove", [{source: Store.sourceIndex("pacman"), sourceKey: "pacman", name: helper.modelData}])

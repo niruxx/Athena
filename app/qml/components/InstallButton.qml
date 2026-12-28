@@ -28,11 +28,11 @@ AccentButton {
         }
     }
 
-    QQC2.Menu {
+    MenuPane {
         id: menu
         Instantiator {
             model: menu.visible ? root.offers : []
-            delegate: QQC2.MenuItem {
+            delegate: MenuEntry {
                 required property var modelData
                 text: i18nc("@action:inmenu %1 is a source, %2 a repository", "%1 (%2)", Store.sourceLabel(modelData.source), modelData.repository || modelData.name)
                 onTriggered: Transactions.perform("install", [Object.assign({}, modelData, {title: root.record.title})])

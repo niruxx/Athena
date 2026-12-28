@@ -2,6 +2,7 @@
 #include "applicationtest.h"
 
 #include <QAccessible>
+#include <QQmlComponent>
 #include <QQmlContext>
 #include <QQmlExpression>
 #include <QQuickItem>
@@ -123,6 +124,130 @@ private Q_SLOTS:
         QVERIFY(item);
         press(item);
         QTRY_VERIFY(!popup || !popup->property("visible").toBool());
+    }
+
+    // Through every step and back, with the mouse and the arrow keys.
+    void setup()
+    {
+        ONLY_IN_PART(2);
+        Settings::instance()->set(u"setupComplete"_s, false);
+        QVariant dialog;
+        QVERIFY(QMetaObject::invokeMethod(m_window, "dialog", Q_RETURN_ARG(QVariant, dialog), Q_ARG(QString, u"SetupDialog"_s), Q_ARG(QVariant, QVariantMap())));
+        const QPointer<QObject> popup = dialog.value<QObject *>();
+        QVERIFY(popup);
+        QTRY_VERIFY(popup->property("opened").toBool());
+        const auto reaches = [&](int step, const QString &title) {
+            return QTest::qWaitFor([&] { return popup->property("shownStep").toInt() == step && findText(title); }) && popup->property("step").toInt() == step;
+        };
+        const auto click = [this](const QString &text) {
+            QQuickItem *item = nullptr;
+            QTRY_VERIFY2(item = findText(text), qPrintable(text));
+            press(item);
+        };
+        QVERIFY(reaches(0, u"Welcome to Athena"_s));
+        click(u"Get Started"_s);
+        QVERIFY(reaches(1, u"Choose your sources"_s));
+        QTest::keyClick(m_window, Qt::Key_Right);
+        QVERIFY(reaches(2, u"Make it yours"_s));
+        QTest::keyClick(m_window, Qt::Key_Left);
+        QVERIFY(reaches(1, u"Choose your sources"_s));
+        // Faster than the steps can follow.
+        QTest::keyClick(m_window, Qt::Key_Right);
+        QTest::keyClick(m_window, Qt::Key_Right);
+        QVERIFY(reaches(3, u"Ready to go"_s));
+        click(u"Back"_s);
+        QVERIFY(reaches(2, u"Make it yours"_s));
+        click(u"Continue"_s);
+        QVERIFY(reaches(3, u"Ready to go"_s));
+        QVERIFY(!Settings::instance()->flag(u"setupComplete"_s));
+        click(u"Finish Setup"_s);
+        QTRY_VERIFY(!popup || !popup->property("visible").toBool());
+        QVERIFY(Settings::instance()->flag(u"setupComplete"_s));
+    }
+
+    // Athena's own title bar works with a dialog open, as the desktop's would.
+    void windowButtons()
+    {
+        ONLY_IN_PART(0);
+        const auto button = [this](const QString &name) {
+            QList<QQuickItem *> items{m_window->contentItem()};
+            while (!items.isEmpty()) {
+                auto *item = items.takeLast();
+                if (!item->isVisible()) {
+                    continue;
+                }
+                const auto *accessible = item->inherits("QQuickAbstractButton") ? QAccessible::queryAccessibleInterface(item) : nullptr;
+                if (accessible && accessible->text(QAccessible::Name) == name) {
+                    return item;
+                }
+                items += item->childItems();
+            }
+            return static_cast<QQuickItem *>(nullptr);
+        };
+        QVariant dialog;
+        QVERIFY(QMetaObject::invokeMethod(m_window, "dialog", Q_RETURN_ARG(QVariant, dialog), Q_ARG(QString, u"AboutDialog"_s), Q_ARG(QVariant, QVariantMap())));
+        const QPointer<QObject> popup = dialog.value<QObject *>();
+        QTRY_VERIFY(popup && popup->property("opened").toBool());
+        QVERIFY(m_window->flags().testFlag(Qt::FramelessWindowHint));
+        QVERIFY(button(u"Maximize"_s));
+        press(button(u"Maximize"_s));
+        QTRY_COMPARE(m_window->visibility(), QWindow::Maximized);
+        QTRY_VERIFY(button(u"Restore"_s));
+        press(button(u"Restore"_s));
+        QTRY_COMPARE(m_window->visibility(), QWindow::Windowed);
+        QVERIFY(popup && popup->property("opened").toBool());
+        QMetaObject::invokeMethod(popup, "close");
+        QTRY_VERIFY(!popup || !popup->property("visible").toBool());
+        press(button(u"Close Window"_s));
+        QTRY_VERIFY(!m_window->isVisible());
+        m_window->show();
+        m_window->resize(1366, 900);
+    }
+
+    // However long the summaries, the buttons in a grid sit at the same height.
+    void tileButtonsLineUp()
+    {
+        ONLY_IN_PART(0);
+        const auto *context = qmlContext(m_window);
+        const QString code = uR"(
+            import QtQuick
+            import io.github.niruxx.athena
+            Row {
+                Repeater {
+                    model: ["", "Short", "A summary that is long enough to need two lines, and then to be cut off at the end of the second"]
+                    AppTile {
+                        required property string modelData
+                        width: 300
+                        app: ({name: "example", title: "Example", summary: modelData, offers: []})
+                    }
+                }
+            })"_s;
+        QQmlComponent component(context->engine());
+        component.setData(code.toUtf8(), QUrl());
+        const std::unique_ptr<QObject> object(component.create());
+        auto *row = qobject_cast<QQuickItem *>(object.get());
+        QVERIFY2(row, qPrintable(component.errorString()));
+        row->setParentItem(m_window->contentItem());
+        QTest::qWait(100);
+
+        QList<qreal> bottoms;
+        const auto tiles = row->childItems();
+        for (QQuickItem *tile : tiles) {
+            QList<QQuickItem *> items = tile->childItems();
+            while (!items.isEmpty()) {
+                auto *item = items.takeLast();
+                if (item->inherits("QQuickAbstractButton")) {
+                    bottoms << tile->height() - item->mapToItem(tile, QPointF(0, item->height())).y();
+                } else {
+                    items += item->childItems();
+                }
+            }
+        }
+        QCOMPARE(bottoms.size(), 3);
+        const qreal padding = tiles.constFirst()->property("bottomPadding").toReal();
+        for (const qreal bottom : std::as_const(bottoms)) {
+            QVERIFY2(qAbs(bottom - padding) < 1, qPrintable(u"%1 from the bottom, not %2"_s.arg(bottom).arg(padding)));
+        }
     }
 
     void settingsReachQml()

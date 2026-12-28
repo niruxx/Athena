@@ -72,7 +72,8 @@ qt_add_qml_module(athena_app
         src/request.cpp src/request.h
         src/settings.cpp src/settings.h
         src/store.cpp src/store.h
-        src/transactions.cpp src/transactions.h)
+        src/transactions.cpp src/transactions.h
+        src/windowframe.cpp src/windowframe.h)
 target_include_directories(athena_app PUBLIC src)
 target_compile_definitions(athena_app PUBLIC QT_NO_CAST_FROM_ASCII TRANSLATION_DOMAIN="athena" ATHENA_VERSION="${ATHENA_VERSION}")
 target_compile_options(athena_app PRIVATE -Wall -Wextra)

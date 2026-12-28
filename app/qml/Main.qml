@@ -76,6 +76,28 @@ Kirigami.AbstractApplicationWindow {
         return dialog;
     }
 
+    // Athena draws its own title bar, in the row of the menus.
+    readonly property bool maximized: visibility === Window.Maximized || visibility === Window.FullScreen
+    // Buttons on the left go before the logo, where the folded sidebar has no room.
+    readonly property var leftButtons: sidebar.collapsed ? [] : WindowFrame.left
+    readonly property var rightButtons: sidebar.collapsed ? WindowFrame.left.concat(WindowFrame.right) : WindowFrame.right
+    function toggleMaximized() {
+        maximized ? showNormal() : showMaximized();
+    }
+    function showWindowMenu(item: Item, x: real, y: real) {
+        windowMenu.popup(item, x, y);
+    }
+    flags: Qt.Window | Qt.FramelessWindowHint
+    color: "transparent"
+    background: Rectangle {
+        color: Kirigami.Theme.backgroundColor
+        radius: Style.windowRadius
+    }
+    Binding { target: Style; property: "windowRadius"; value: root.maximized || WindowFrame.square ? 0 : Style.radiusLarge }
+    Binding { target: Style; property: "controlsWidth"; value: controls.width + controls.anchors.rightMargin }
+
+    Binding { target: Style; property: "leftControlsWidth"; value: leftControls.visible ? leftControls.width + leftControls.x : 0 }
+
     title: currentPage?.title ? i18nc("@title:window page, application", "%1 — Athena", currentPage.title) : "Athena"
     width: Kirigami.Units.gridUnit * 76
     height: Kirigami.Units.gridUnit * 50
@@ -276,35 +298,69 @@ Kirigami.AbstractApplicationWindow {
         onTriggered: root.dialog("AboutDialog", {})
     }
 
-    component PageMenuItem: QQC2.MenuItem {
+    component PageMenuItem: MenuEntry {
         visible: (action as Kirigami.Action)?.visible ?? true
         height: visible ? implicitHeight : 0
     }
 
     menuBar: QQC2.ToolBar {
         id: menuRow
-        topPadding: 0
-        bottomPadding: 0
-        contentItem: RowLayout {
-            spacing: Kirigami.Units.smallSpacing
+        // Also the title bar: the sidebar's surface and the page's go on
+        // behind it, and its empty space moves the window.
+        readonly property real head: sidebar.width
+        padding: 0
+        implicitHeight: Style.titleBar
+        background: Item {
+            Rectangle {
+                width: menuRow.head
+                height: parent.height
+                topLeftRadius: Style.windowRadius
+                color: sidebar.color
+                OrbitArt {
+                    anchors.fill: parent
+                    ground: sidebar.color
+                    opacity: sidebar.unfolded
+                    visible: opacity > 0
+                    center: Qt.point(logo.x + logo.width / 2, logo.y + logo.height / 2)
+                    progress: Math.max(0, Object.keys(root.pages).indexOf(root.page)) / (Object.keys(root.pages).length - 1)
+                }
+                // Goes on as the split's handle.
+                Rectangle { anchors.left: parent.right; width: 1; height: parent.height; color: Style.mix(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.1) }
+            }
+            WindowDrag { anchors.fill: parent; window: root }
+        }
+        contentItem: Item {
             Image {
+                id: logo
+                readonly property real inset: root.leftButtons.length > 0 ? leftControls.x + leftControls.width + Kirigami.Units.smallSpacing : 0
+                x: inset > 0 ? inset : Style.sidebarCollapsedWidth / 2 - width / 2 + Kirigami.Units.smallSpacing * sidebar.unfolded
+                y: Math.round((parent.height - height) / 2)
+                width: Math.round(Kirigami.Units.gridUnit * 1.5)
+                height: width
                 source: "qrc:/athena/io.github.niruxx.Athena.svg"
-                sourceSize: Qt.size(Kirigami.Units.iconSizes.smallMedium * Screen.devicePixelRatio, Kirigami.Units.iconSizes.smallMedium * Screen.devicePixelRatio)
-                Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
-                Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
-                Layout.leftMargin: Kirigami.Units.smallSpacing
+                sourceSize: Qt.size(width * Screen.devicePixelRatio, height * Screen.devicePixelRatio)
                 Accessible.ignored: true
             }
             QQC2.Label {
+                anchors.verticalCenter: parent.verticalCenter
+                x: logo.x + logo.width + Kirigami.Units.largeSpacing
+                width: Math.max(0, menuRow.head - x - Kirigami.Units.smallSpacing)
+                visible: opacity > 0
+                opacity: sidebar.unfolded
                 text: "Athena"
-                font.weight: Font.DemiBold
-                Layout.rightMargin: Kirigami.Units.gridUnit
+                font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.25
+                font.weight: Font.Bold
+                elide: Text.ElideRight
             }
             QQC2.MenuBar {
+                x: menuRow.head + Kirigami.Units.smallSpacing
+                anchors.verticalCenter: parent.verticalCenter
+                Kirigami.Theme.inherit: true
                 background: null
-                Layout.fillWidth: true
+                spacing: 2
+                delegate: MenuTitle {}
 
-                QQC2.Menu {
+                MenuPane {
                     title: i18nc("@title:menu", "&Store")
                     PageMenuItem { action: homeAction }
                     PageMenuItem { action: discoverAction }
@@ -317,7 +373,7 @@ Kirigami.AbstractApplicationWindow {
                     PageMenuItem { action: closeAction }
                     PageMenuItem { action: quitAction }
                 }
-                QQC2.Menu {
+                MenuPane {
                     title: i18nc("@title:menu", "&Packages")
                     PageMenuItem { action: installedAction }
                     PageMenuItem { action: updatesAction }
@@ -328,7 +384,7 @@ Kirigami.AbstractApplicationWindow {
                     PageMenuItem { action: updateAllAction }
                     PageMenuItem { action: refreshListsAction }
                 }
-                QQC2.Menu {
+                MenuPane {
                     title: i18nc("@title:menu", "&Tools")
                     PageMenuItem { action: repositoriesAction }
                     PageMenuItem { action: flatpakAction }
@@ -340,7 +396,7 @@ Kirigami.AbstractApplicationWindow {
                     PageMenuItem { action: transferAction }
                     PageMenuItem { action: snapshotsAction }
                 }
-                QQC2.Menu {
+                MenuPane {
                     title: i18nc("@title:menu", "&Help")
                     PageMenuItem { action: newsAction }
                     PageMenuItem { action: shortcutsAction }
@@ -371,9 +427,11 @@ Kirigami.AbstractApplicationWindow {
             badges: ({updates: Store.updates.count, news: Store.unreadNews})
             onCollapseRequested: collapse => Settings.sidebarCollapsed = collapse
 
-            QQC2.SplitView.minimumWidth: collapsed ? Style.sidebarCollapsedWidth : Style.sidebarWidth * 0.8
-            QQC2.SplitView.maximumWidth: collapsed ? Style.sidebarCollapsedWidth : Style.sidebarWidth * 1.8
-            QQC2.SplitView.preferredWidth: collapsed ? Style.sidebarCollapsedWidth : Settings.sidebarWidth || Style.sidebarWidth
+            // Folding, every limit is the width it has reached.
+            readonly property real reached: Style.sidebarCollapsedWidth + ((Settings.sidebarWidth || Style.sidebarWidth) - Style.sidebarCollapsedWidth) * unfolded
+            QQC2.SplitView.minimumWidth: unfolded < 1 ? reached : Style.sidebarWidth * 0.8
+            QQC2.SplitView.maximumWidth: unfolded < 1 ? reached : Style.sidebarWidth * 1.8
+            QQC2.SplitView.preferredWidth: reached
             Connections {
                 target: split
                 function onResizingChanged() {
@@ -387,10 +445,6 @@ Kirigami.AbstractApplicationWindow {
         Item {
             QQC2.SplitView.fillWidth: true
 
-            Rectangle {
-                anchors.fill: parent
-                color: Kirigami.Theme.backgroundColor
-            }
             ColumnLayout {
                 anchors.fill: parent
                 spacing: 0
@@ -497,5 +551,55 @@ Kirigami.AbstractApplicationWindow {
     footer: StatusBar {
         pageStatus: root.currentPage?.status ?? ""
         onTransactionClicked: transactionDialog.open()
+    }
+
+    // Above dialogs too, as a title bar from the desktop would be.
+    Item {
+        id: frame
+        parent: QQC2.Overlay.overlay.parent
+        anchors.fill: parent
+        z: QQC2.Overlay.overlay.z + 1
+
+        WindowDrag {
+            visible: Nav.dialogs > 0
+            width: parent.width
+            height: Style.titleBar
+            window: root
+        }
+        WindowButtons {
+            id: leftControls
+            x: Kirigami.Units.largeSpacing
+            y: (Style.titleBar - height) / 2
+            window: root
+            names: root.leftButtons
+        }
+        WindowButtons {
+            id: controls
+            anchors.right: parent.right
+            anchors.rightMargin: Kirigami.Units.largeSpacing
+            y: (Style.titleBar - height) / 2
+            window: root
+            names: root.rightButtons
+        }
+        Rectangle {
+            anchors.fill: parent
+            visible: !root.maximized && !WindowFrame.square
+            color: "transparent"
+            radius: Style.windowRadius
+            border.width: 1
+            border.color: Style.mix(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.18)
+        }
+        WindowEdges {
+            anchors.fill: parent
+            visible: !root.maximized
+            window: root
+        }
+    }
+    MenuPane {
+        id: windowMenu
+        MenuEntry { text: i18nc("@action:button window", "Minimize"); icon.name: "window-minimize"; onTriggered: root.showMinimized() }
+        MenuEntry { text: root.maximized ? i18nc("@action:button window", "Restore") : i18nc("@action:button window", "Maximize"); icon.name: root.maximized ? "window-restore" : "window-maximize"; onTriggered: root.toggleMaximized() }
+        QQC2.MenuSeparator {}
+        MenuEntry { text: i18nc("@action:button window", "Close Window"); icon.name: "window-close"; onTriggered: root.close() }
     }
 }

@@ -38,7 +38,7 @@ GridLayout {
     Section {
         title: i18n("This system")
         Layout.alignment: Qt.AlignTop
-        actions: QQC2.Button {
+        actions: PushButton {
             text: i18nc("@action:button", "Update Everything…")
             icon.name: "system-software-update"
             enabled: Store.updates.count > 0 && !Transactions.running
@@ -55,7 +55,7 @@ GridLayout {
                 subtitle: Store.installedLoading && installed === 0 ? i18n("Checking…")
                     : i18nc("installed packages · updates", "%1 · %2", i18np("%1 installed", "%1 installed", installed),
                         modelData.key === "aur" ? i18np("%1 update waiting for review", "%1 updates waiting for review", pending) : i18np("%1 pending update", "%1 pending updates", pending))
-                QQC2.Button {
+                PushButton {
                     visible: sourceRow.pending > 0
                     text: sourceRow.modelData.key === "aur" ? i18nc("@action:button", "Review…") : i18nc("@action:button", "Update…")
                     Accessible.name: i18nc("@action:button accessible: action, source", "%1 %2", text, sourceRow.modelData.label)
@@ -68,7 +68,7 @@ GridLayout {
             title: i18n("Package cache")
             subtitle: cache.loading ? i18n("Calculating…") : cache.error || (cache.value
                 ? i18n("Up to %1", cache.value.size) + (cache.value.errors > 0 ? " · " + i18np("%1 unreadable path", "%1 unreadable paths", cache.value.errors) : "") : "")
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Free Up Space…")
                 onClicked: Nav.push("CleanupPage")
             }
@@ -76,7 +76,7 @@ GridLayout {
         SectionRow {
             title: i18n("Latest snapshot")
             subtitle: snapshot.loading ? i18n("Checking…") : snapshot.error || (snapshot.value ?? "")
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Snapshots…")
                 onClicked: Nav.push("SnapshotsPage")
             }
@@ -87,7 +87,7 @@ GridLayout {
         Layout.alignment: Qt.AlignTop
         Section {
             title: i18n("Recent activity")
-            actions: QQC2.ToolButton {
+            actions: FlatButton {
                 text: i18nc("@action:button", "View all")
                 onClicked: Nav.open("history")
             }
@@ -107,7 +107,7 @@ GridLayout {
         Section {
             visible: Store.news.length > 0
             title: Store.system.news?.name ?? ""
-            actions: QQC2.ToolButton {
+            actions: FlatButton {
                 text: i18nc("@action:button", "View all")
                 onClicked: Nav.open("news")
             }

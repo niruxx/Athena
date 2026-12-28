@@ -47,7 +47,7 @@ AppPage {
 
     RowLayout {
         Layout.fillWidth: true
-        Kirigami.SearchField {
+        SearchBox {
             id: search
             focus: true
             focusSequence: ""
@@ -73,7 +73,7 @@ AppPage {
             clip: true
             activeFocusOnTab: true
             boundsBehavior: Flickable.StopAtBounds
-            QQC2.ScrollBar.vertical: QQC2.ScrollBar {}
+            QQC2.ScrollBar.vertical: SlimBar {}
             delegate: SectionRow {
                 required property var modelData
                 width: ListView.view.width - ListView.view.QQC2.ScrollBar.vertical.width

@@ -31,31 +31,31 @@ RowLayout {
         elide: Text.ElideRight
         Layout.fillWidth: true
     }
-    QQC2.Button {
+    PushButton {
         visible: root.canInstall
         text: i18nc("@action:button", "Install")
         icon.name: "download"
         enabled: root.missing.length > 0
         onClicked: Transactions.perform("install", root.missing)
     }
-    QQC2.Button {
+    PushButton {
         text: i18nc("@action:button", "Update")
         icon.name: "system-software-update"
         enabled: root.updatable.length > 0
         onClicked: Transactions.perform("update", root.updatable)
     }
-    QQC2.Button {
+    PushButton {
         text: i18nc("@action:button", "Download…")
         icon.name: "document-save"
         onClicked: Nav.dialog("DownloadDialog", {records: root.records})
     }
-    QQC2.Button {
+    PushButton {
         text: i18nc("@action:button", "Remove…")
         icon.name: "edit-delete"
         enabled: root.installed.length > 0
         onClicked: Transactions.perform("remove", root.installed)
     }
-    QQC2.Button {
+    PushButton {
         text: i18nc("@action:button", "Clear All Selected")
         icon.name: "edit-select-none"
         // Beside the others, there's no room for its label in a narrow window.

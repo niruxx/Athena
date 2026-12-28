@@ -17,30 +17,47 @@ QQC2.ItemDelegate {
         return labels.join(", ");
     }
 
-    padding: Kirigami.Units.largeSpacing
-    implicitHeight: Kirigami.Units.gridUnit * 6.4
+    leftInset: 0
+    rightInset: 0
+    topInset: 0
+    bottomInset: 0
+    padding: Style.tilePadding
+    // The desktop style sets its own.
+    topPadding: padding
+    bottomPadding: padding
+    implicitHeight: Style.tileHeight
     text: app.title ?? ""
     Accessible.name: text
     Accessible.description: app.summary ?? ""
     onClicked: Nav.details(app)
     // Gives a little under the pointer.
     scale: down ? 0.98 : 1
-    Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
+    Behavior on scale { NumberAnimation { duration: Style.fast; easing.type: Easing.OutCubic } }
     Keys.onReturnPressed: click()
 
     background: Pane {
-        color: root.hovered || root.visualFocus ? Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.hoverColor, 0.1) : Kirigami.Theme.backgroundColor
+        color: Style.mix(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, root.down ? 0.12 : root.hovered || root.visualFocus ? 0.06 : 0)
         Behavior on color { ColorFade {} }
-        border.width: root.framed || root.visualFocus ? 1 : 0
+        radius: root.framed ? Style.radiusLarge : Style.radius
+        border.width: root.visualFocus || root.highlighted ? 2 : root.framed ? 1 : 0
+        border.color: root.visualFocus || root.highlighted ? Kirigami.Theme.focusColor
+            : Style.mix(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, root.hovered ? 0.3 : 0.14)
+        Behavior on border.color { ColorFade {} }
         anchors.fill: parent
-        anchors.leftMargin: root.framed ? 0 : 1
+        anchors.leftMargin: root.framed ? 0 : Kirigami.Units.smallSpacing
+        anchors.rightMargin: anchors.leftMargin
     }
     contentItem: ColumnLayout {
         spacing: Kirigami.Units.smallSpacing
         RowLayout {
             spacing: Kirigami.Units.largeSpacing
             Layout.fillWidth: true
+            // Takes what the button leaves, so buttons line up between tiles
+            // whatever the length of the summary.
             Layout.fillHeight: true
+            Layout.minimumHeight: 0
+            Layout.preferredHeight: 0
+            Layout.maximumHeight: root.height
             AppIcon {
                 source: root.app.icon ?? ""
                 name: root.app.name ?? ""

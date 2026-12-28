@@ -13,7 +13,7 @@ AppPage {
 
     maximumContentWidth: Style.readableWidth
 
-    QQC2.ScrollView {
+    ScrollArea {
         id: scroll
         visible: !root.loading
         contentWidth: availableWidth

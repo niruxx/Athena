@@ -23,9 +23,10 @@ ColumnLayout {
         Kirigami.Heading {
             text: root.title
             level: 4
+            font.weight: Font.DemiBold
             Layout.fillWidth: true
         }
-        QQC2.ToolButton {
+        FlatButton {
             text: i18nc("@action:button", "View all")
             icon.name: "go-next"
             LayoutMirroring.enabled: true
@@ -35,12 +36,12 @@ ColumnLayout {
     }
     Pane {
         visible: root.grid
-        implicitHeight: tiles.implicitHeight + Kirigami.Units.largeSpacing * 2
+        implicitHeight: tiles.implicitHeight + Kirigami.Units.smallSpacing * 2
         Layout.fillWidth: true
         RowLayout {
             id: tiles
             anchors.fill: parent
-            anchors.margins: Kirigami.Units.largeSpacing
+            anchors.margins: Kirigami.Units.smallSpacing
             spacing: 0
             uniformCellSizes: true
             Repeater {
@@ -52,9 +53,11 @@ ColumnLayout {
                     framed: false
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    Kirigami.Separator {
+                    Rectangle {
                         visible: parent.index > 0
-                        anchors { left: parent.left; top: parent.top; bottom: parent.bottom }
+                        anchors { left: parent.left; top: parent.top; bottom: parent.bottom; topMargin: Kirigami.Units.largeSpacing; bottomMargin: Kirigami.Units.largeSpacing }
+                        width: 1
+                        color: Style.mix(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.1)
                     }
                 }
             }

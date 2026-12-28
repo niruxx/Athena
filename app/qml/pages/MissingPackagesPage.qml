@@ -15,7 +15,7 @@ AppPage {
     iconName: "document-import"
     subtitle: i18np("%1 missing package", "%1 missing packages", packages.length)
     status: selected.length > 0 ? i18np("%1 package selected", "%1 packages selected", selected.length) : ""
-    actions: QQC2.Button {
+    actions: PushButton {
         text: i18nc("@action:button", "Install Selected…")
         icon.name: "download"
         enabled: root.selected.length > 0 && !Transactions.running
@@ -38,7 +38,7 @@ AppPage {
             model: root.packages
             clip: true
             boundsBehavior: Flickable.StopAtBounds
-            QQC2.ScrollBar.vertical: QQC2.ScrollBar {}
+            QQC2.ScrollBar.vertical: SlimBar {}
             delegate: QQC2.CheckDelegate {
                 required property var modelData
                 required property int index

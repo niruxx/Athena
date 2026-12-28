@@ -48,7 +48,7 @@ AppPage {
 
     RowLayout {
         Layout.fillWidth: true
-        Kirigami.SearchField {
+        SearchBox {
             id: search
             placeholderText: i18n("Filter applications…")
             focusSequence: ""
@@ -61,7 +61,7 @@ AppPage {
             except: ["aur"]
             onChosen: chosen => source = chosen
         }
-        QQC2.ComboBox {
+        DropDown {
             id: sorting
             textRole: "label"
             valueRole: "key"
@@ -73,27 +73,27 @@ AppPage {
         id: filters
         visible: false
         Layout.fillWidth: true
-        QQC2.ComboBox {
+        DropDown {
             id: installState
             textRole: "label"
             valueRole: "key"
             Accessible.name: i18nc("@label", "Install state")
             model: [{key: "", label: i18n("Installed or not")}, {key: "installed", label: i18n("Installed")}, {key: "available", label: i18n("Not installed")}]
         }
-        QQC2.TextField {
+        TextBox {
             id: repository
             placeholderText: i18n("Repository, such as extra or flathub")
             Accessible.name: i18n("Repository")
             Layout.fillWidth: true
         }
-        QQC2.TextField {
+        TextBox {
             id: architecture
             placeholderText: i18n("Architecture, such as x86_64")
             Accessible.name: i18n("Architecture")
             Layout.fillWidth: true
         }
     }
-    QQC2.ScrollView {
+    ScrollArea {
         id: strip
         contentHeight: categories.implicitHeight
         QQC2.ScrollBar.vertical.policy: QQC2.ScrollBar.AlwaysOff
@@ -104,10 +104,9 @@ AppPage {
             spacing: Kirigami.Units.smallSpacing
             Repeater {
                 model: [{key: "", label: i18n("All"), icon: "view-grid"}].concat(Collections.categories)
-                QQC2.ToolButton {
+                FlatButton {
                     required property var modelData
-                    // An ampersand would mark a keyboard shortcut.
-                    text: modelData.label.replace("&", "&&")
+                    text: modelData.label
                     icon.name: modelData.icon
                     checkable: true
                     autoExclusive: true

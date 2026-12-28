@@ -3,6 +3,7 @@
 #include "environment.h"
 #include "recordmodel.h"
 #include "settings.h"
+#include "windowframe.h"
 
 #include <KConfigGroup>
 #include <QElapsedTimer>
@@ -30,6 +31,16 @@ class Units : public QObject
     }
 
 private Q_SLOTS:
+    void readsWindowButtons()
+    {
+        QCOMPARE(WindowFrame::fromKWin(u"HIAX"_s), QStringList({u"minimize"_s, u"maximize"_s, u"close"_s}));
+        QCOMPARE(WindowFrame::fromKWin(u"XIA"_s), QStringList({u"close"_s, u"minimize"_s, u"maximize"_s}));
+        QCOMPARE(WindowFrame::fromKWin(u"MS"_s), QStringList());
+        QCOMPARE(WindowFrame::fromGnome(u"icon,appmenu"_s), QStringList());
+        QCOMPARE(WindowFrame::fromGnome(u"minimize,maximize,close"_s), QStringList({u"minimize"_s, u"maximize"_s, u"close"_s}));
+        const WindowFrame frame;
+        QVERIFY(frame.property("left").toStringList().contains(u"close"_s) || frame.property("right").toStringList().contains(u"close"_s));
+    }
     void readsGtkSettings()
     {
         const auto dump = Settings::parseGSettings(u"[/]\nstart-page='updates'\ncompact-rows=true\nupdate-check-minutes=uint32 60\narch-news-read=['a', 'it\\'s']\n"_s);

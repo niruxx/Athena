@@ -36,7 +36,7 @@ AppDialog {
         }
     }
     footer: DialogButtons {
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Save Mirror List…")
             icon.name: "document-save"
             enabled: ranking.loaded && ranking.error === "" && !Transactions.running
@@ -46,7 +46,7 @@ AppDialog {
                 Transactions.runPlan(plan, i18n("Save the ranked mirrors?"), i18n("The existing mirror list is backed up first."));
             }
         }
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Close")
             icon.name: "dialog-close"
             onClicked: root.close()

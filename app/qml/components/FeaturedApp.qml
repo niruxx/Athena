@@ -28,7 +28,7 @@ Pane {
     Rectangle {
         anchors.fill: parent
         anchors.margins: 1
-        radius: Style.radius - 1
+        radius: root.radius - 1
         gradient: Gradient {
             orientation: Gradient.Horizontal
             GradientStop { position: 0.1; color: "transparent" }
@@ -63,6 +63,21 @@ Pane {
         }
     }
 
+    // The screenshot reaches into the frame's corners.
+    Corners {
+        anchors.fill: parent
+        radius: root.radius
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.Window
+    }
+    Rectangle {
+        anchors.fill: parent
+        radius: root.radius
+        color: "transparent"
+        border.width: 1
+        border.color: root.border.color
+    }
+
     RowLayout {
         id: content
         anchors { left: parent.left; verticalCenter: parent.verticalCenter; margins: Kirigami.Units.gridUnit }
@@ -85,7 +100,7 @@ Pane {
             Kirigami.Heading {
                 text: root.app?.title ?? ""
                 level: 1
-                font.weight: Font.DemiBold
+                font.weight: Font.Bold
                 elide: Text.ElideRight
                 Layout.fillWidth: true
             }

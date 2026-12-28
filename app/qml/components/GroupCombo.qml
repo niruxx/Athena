@@ -4,7 +4,7 @@ import io.github.niruxx.athena
 
 // Picks a package group. `members` is {source, names} of the chosen one, or
 // null for all groups.
-QQC2.ComboBox {
+DropDown {
     id: root
 
     property var members: null

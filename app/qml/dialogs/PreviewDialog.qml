@@ -38,12 +38,12 @@ AppDialog {
         }
     }
     footer: DialogButtons {
-        QQC2.Button {
+        PushButton {
             text: root.verb
             icon.name: "data-warning"
             onClicked: root.accept()
         }
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Cancel")
             icon.name: "dialog-cancel"
             focus: true

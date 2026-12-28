@@ -96,8 +96,8 @@ ScrollPage {
         SectionRow {
             title: create.loading ? i18n("Saving…") : i18np("%1 folder selected", "%1 folders selected", root.paths.length)
             iconName: "document-save"
-            QQC2.Button { text: i18nc("@action:button", "Compressed Backup…"); enabled: root.paths.length > 0 && !create.loading; onClicked: saveFile.open() }
-            QQC2.Button { text: i18nc("@action:button", "Plain Folder Copy…"); enabled: root.paths.length > 0 && !create.loading; onClicked: saveFolder.open() }
+            PushButton { text: i18nc("@action:button", "Compressed Backup…"); enabled: root.paths.length > 0 && !create.loading; onClicked: saveFile.open() }
+            PushButton { text: i18nc("@action:button", "Plain Folder Copy…"); enabled: root.paths.length > 0 && !create.loading; onClicked: saveFolder.open() }
         }
     }
     Section {
@@ -107,15 +107,15 @@ ScrollPage {
             title: i18n("Files")
             subtitle: i18n("Restore files into your home directory. This doesn't install packages.")
             iconName: "document-revert"
-            QQC2.Button { text: i18nc("@action:button", "From Compressed Backup…"); enabled: !preview.loading && !restore.loading; onClicked: { root.appsOnly = false; openFile.open(); } }
-            QQC2.Button { text: i18nc("@action:button", "From Folder…"); enabled: !preview.loading && !restore.loading; onClicked: { root.appsOnly = false; openFolder.open(); } }
+            PushButton { text: i18nc("@action:button", "From Compressed Backup…"); enabled: !preview.loading && !restore.loading; onClicked: { root.appsOnly = false; openFile.open(); } }
+            PushButton { text: i18nc("@action:button", "From Folder…"); enabled: !preview.loading && !restore.loading; onClicked: { root.appsOnly = false; openFolder.open(); } }
         }
         SectionRow {
             title: i18n("Apps")
             subtitle: i18n("Choose missing apps to install without restoring files.")
             iconName: "download"
-            QQC2.Button { text: i18nc("@action:button", "From Compressed Backup…"); enabled: !packages.loading; onClicked: { root.appsOnly = true; openFile.open(); } }
-            QQC2.Button { text: i18nc("@action:button", "From Folder…"); enabled: !packages.loading; onClicked: { root.appsOnly = true; openFolder.open(); } }
+            PushButton { text: i18nc("@action:button", "From Compressed Backup…"); enabled: !packages.loading; onClicked: { root.appsOnly = true; openFile.open(); } }
+            PushButton { text: i18nc("@action:button", "From Folder…"); enabled: !packages.loading; onClicked: { root.appsOnly = true; openFolder.open(); } }
         }
     }
 }

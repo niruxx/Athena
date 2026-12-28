@@ -33,7 +33,7 @@ AppPage {
 
     RowLayout {
         Layout.fillWidth: true
-        Kirigami.SearchField {
+        SearchBox {
             id: search
             focus: true
             placeholderText: i18n("Filter installed software…")
@@ -46,7 +46,7 @@ AppPage {
             onChosen: chosen => source = chosen
         }
         GroupCombo { id: groups }
-        QQC2.CheckBox {
+        CheckItem {
             id: apps
             text: i18nc("@option:check", "Apps only")
         }
@@ -54,7 +54,7 @@ AppPage {
     RowLayout {
         visible: groups.members !== null || (apps.checked && packages.hiddenByAppsOnly > 0)
         Layout.fillWidth: true
-        QQC2.Button {
+        PushButton {
             visible: groups.members !== null
             text: i18nc("@action:button", "Remove All Installed in Group…")
             icon.name: "edit-delete"
@@ -67,7 +67,7 @@ AppPage {
             sourceModel: Store.installed
             group: groups.members ?? ({source: -2, names: []})
         }
-        QQC2.Button {
+        PushButton {
             visible: apps.checked && packages.hiddenByAppsOnly > 0
             flat: true
             text: i18np("Show all (%1 hidden by “Apps only”)", "Show all (%1 hidden by “Apps only”)", packages.hiddenByAppsOnly)
@@ -103,19 +103,19 @@ AppPage {
             Layout.preferredWidth: Style.inspectorWidth
             Layout.fillHeight: true
 
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Open")
                 icon.name: "media-playback-start"
                 visible: DesktopIndex.revision >= 0 && table.currentRecord !== null && DesktopIndex.canOpen(table.currentRecord.name)
                 onClicked: DesktopIndex.open(table.currentRecord.name)
             }
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Details")
                 icon.name: "documentinfo"
                 enabled: table.currentRecord !== null
                 onClicked: Nav.details(table.currentRecord)
             }
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Remove…")
                 icon.name: "edit-delete"
                 enabled: table.currentRecord !== null && !Transactions.running

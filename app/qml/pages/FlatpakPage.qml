@@ -78,12 +78,12 @@ ScrollPage {
                 subtitle: [modelData.path, modelData.size, modelData.hasOverride ? i18n("Custom permissions") : ""].filter(Boolean).join(" · ")
                 iconSource: modelData.icon
                 iconName: modelData.name
-                QQC2.Button {
+                PushButton {
                     visible: leftover.modelData.hasData
                     text: i18nc("@action:button", "Open Folder")
                     onClicked: Store.openFolder(leftover.modelData.path)
                 }
-                QQC2.Button {
+                PushButton {
                     text: i18nc("@action:button", "Remove…")
                     icon.name: "edit-delete"
                     enabled: !clear.loading

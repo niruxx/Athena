@@ -20,7 +20,7 @@ AppPage {
     function reload() { Store.loadUpdates(); }
 
     actions: [
-        QQC2.Button {
+        PushButton {
             display: root.narrow ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
             QQC2.ToolTip.text: text
             QQC2.ToolTip.visible: root.narrow && hovered
@@ -29,7 +29,7 @@ AppPage {
             enabled: !Store.updatesLoading
             onClicked: Store.loadUpdates()
         },
-        QQC2.Button {
+        PushButton {
             display: root.narrow ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
             QQC2.ToolTip.text: text
             QQC2.ToolTip.visible: root.narrow && hovered
@@ -64,7 +64,7 @@ AppPage {
             id: sources
             onChosen: chosen => source = chosen
         }
-        QQC2.CheckBox {
+        CheckItem {
             height: sources.height
             text: i18nc("@option:check", "Select all")
             checked: updates.allChecked
@@ -79,20 +79,20 @@ AppPage {
             options: [{key: "", label: i18n("All Updates")}, {key: "system", label: i18n("System Packages")}, {key: "flatpak", label: i18n("Flatpak")}]
             onChosen: key => current = key
         }
-        QQC2.Button {
+        PushButton {
             visible: Store.updates.checkedCount > 0
             text: i18nc("@action:button", "Download…")
             icon.name: "document-save"
             onClicked: Nav.dialog("DownloadDialog", {records: Store.updates.checkedRecords()})
         }
-        QQC2.Button {
+        PushButton {
             visible: Store.updates.checkedCount > 0
             text: i18nc("@action:button", "Remove…")
             icon.name: "edit-delete"
             enabled: !Transactions.running
             onClicked: Transactions.perform("remove", Store.updates.checkedRecords())
         }
-        Kirigami.SearchField {
+        SearchBox {
             id: search
             placeholderText: i18n("Filter updates…")
             focusSequence: ""
@@ -134,14 +134,14 @@ AppPage {
             update: true
             Layout.preferredWidth: Style.inspectorWidth
             Layout.fillHeight: true
-            QQC2.Button {
+            PushButton {
                 readonly property bool pacman: table.currentRecord?.sourceKey === "pacman"
                 text: pacman ? i18nc("@action:button", "Update System…") : i18nc("@action:button", "Update…")
                 icon.name: "download"
                 enabled: table.currentRecord !== null && !Transactions.running
                 onClicked: Transactions.perform("update", [table.currentRecord])
             }
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Details")
                 icon.name: "documentinfo"
                 enabled: table.currentRecord !== null

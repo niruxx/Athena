@@ -43,12 +43,12 @@ ScrollPage {
         SectionRow {
             title: i18n("Channel")
             subtitle: i18n("Follow another release track, such as latest/stable or latest/edge.")
-            QQC2.TextField {
+            TextBox {
                 id: channel
                 placeholderText: root.info.channel || "latest/stable"
                 Accessible.name: i18n("Channel")
             }
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Switch…")
                 enabled: channel.text.trim() !== "" && !Transactions.running
                 onClicked: root.run(i18n("Switch Snap channel?"), i18n("Refreshes this snap from the selected channel."), "channel", root.name, channel.text.trim())
@@ -57,13 +57,13 @@ ScrollPage {
         SectionRow {
             title: i18n("Previous revision")
             subtitle: i18n("Roll back to the revision installed before the last refresh.")
-            QQC2.Button { text: i18nc("@action:button", "Revert…"); enabled: !Transactions.running; onClicked: root.run(i18n("Revert to the previous revision?"), "", "revert", root.name) }
+            PushButton { text: i18nc("@action:button", "Revert…"); enabled: !Transactions.running; onClicked: root.run(i18n("Revert to the previous revision?"), "", "revert", root.name) }
         }
         SectionRow {
             title: i18n("Enabled")
             subtitle: i18n("Allow the snap's apps and services to run, or stop them without removing their data.")
-            QQC2.Button { text: i18nc("@action:button", "Enable…"); enabled: !Transactions.running; onClicked: root.run(i18n("Enable this snap?"), "", "enable", root.name) }
-            QQC2.Button { text: i18nc("@action:button", "Disable…"); enabled: !Transactions.running; onClicked: root.run(i18n("Disable this snap?"), i18n("Its data stays."), "disable", root.name) }
+            PushButton { text: i18nc("@action:button", "Enable…"); enabled: !Transactions.running; onClicked: root.run(i18n("Enable this snap?"), "", "enable", root.name) }
+            PushButton { text: i18nc("@action:button", "Disable…"); enabled: !Transactions.running; onClicked: root.run(i18n("Disable this snap?"), i18n("Its data stays."), "disable", root.name) }
         }
     }
     Section {
@@ -77,7 +77,7 @@ ScrollPage {
                 title: modelData.interface
                 subtitle: i18nc("plug → slot", "%1 → %2", modelData.plug, modelData.slot)
                 iconName: modelData.connected ? "network-connect" : "network-disconnect"
-                QQC2.Button {
+                PushButton {
                     text: i18nc("@action:button", "Disconnect…")
                     enabled: connection.modelData.connected && !Transactions.running
                     onClicked: root.run(i18n("Disconnect this interface?"), "", "disconnect", connection.modelData.plug)
@@ -86,9 +86,9 @@ ScrollPage {
         }
         SectionRow {
             title: i18n("Connect interface")
-            QQC2.TextField { id: plug; placeholderText: i18n("Plug (snap:plug)"); Accessible.name: i18n("Plug") }
-            QQC2.TextField { id: slot; placeholderText: i18n("Slot (snap:slot or :slot)"); Accessible.name: i18n("Slot") }
-            QQC2.Button {
+            TextBox { id: plug; placeholderText: i18n("Plug (snap:plug)"); Accessible.name: i18n("Plug") }
+            TextBox { id: slot; placeholderText: i18n("Slot (snap:slot or :slot)"); Accessible.name: i18n("Slot") }
+            PushButton {
                 text: i18nc("@action:button", "Connect…")
                 enabled: plug.text.trim() !== "" && !Transactions.running
                 onClicked: root.run(i18n("Connect this interface?"), i18n("Grants the snap access through this interface."), "connect", plug.text.trim(), slot.text.trim())
@@ -97,7 +97,7 @@ ScrollPage {
     }
     Section {
         title: i18n("Snap information")
-        actions: QQC2.Button {
+        actions: PushButton {
             id: showRaw
             text: checked ? i18nc("@action:button", "Hide") : i18nc("@action:button", "Show")
             checkable: true

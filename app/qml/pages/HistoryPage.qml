@@ -39,7 +39,7 @@ AppPage {
     }
     RowLayout {
         Layout.fillWidth: true
-        Kirigami.SearchField {
+        SearchBox {
             id: search
             enabled: !raw.checked
             focusSequence: ""
@@ -57,7 +57,7 @@ AppPage {
                 }
             }
         }
-        QQC2.CheckBox {
+        CheckItem {
             id: raw
             text: i18nc("@option:check", "Original log")
             onToggled: if (checked) root.loadRaw()
@@ -76,7 +76,7 @@ AppPage {
             focus: true
             activeFocusOnTab: true
             boundsBehavior: Flickable.StopAtBounds
-            QQC2.ScrollBar.vertical: QQC2.ScrollBar {}
+            QQC2.ScrollBar.vertical: SlimBar {}
             delegate: QQC2.ItemDelegate {
                 id: row
                 required property var modelData
@@ -90,7 +90,12 @@ AppPage {
                 QQC2.ToolTip.text: modelData.summary
                 QQC2.ToolTip.visible: hovered
                 QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-                background: Rectangle { color: row.hovered ? Qt.alpha(Kirigami.Theme.hoverColor, 0.12) : row.index % 2 ? Kirigami.Theme.alternateBackgroundColor : "transparent" }
+                leftInset: 0
+                rightInset: 0
+                topInset: 0
+                bottomInset: 0
+                leftPadding: Kirigami.Units.largeSpacing * 1.5
+                background: RowFace { fill: row.hovered || row.visualFocus ? Qt.alpha(Kirigami.Theme.textColor, 0.08) : row.index % 2 ? Kirigami.Theme.alternateBackgroundColor : Qt.alpha(Kirigami.Theme.alternateBackgroundColor, 0) }
                 contentItem: RowLayout {
                     spacing: Kirigami.Units.largeSpacing
                     QQC2.Label { text: row.when; color: Kirigami.Theme.disabledTextColor; elide: Text.ElideRight; Layout.preferredWidth: Kirigami.Units.gridUnit * 9 }

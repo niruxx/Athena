@@ -13,7 +13,7 @@ SectionRow {
     onClicked: requested(!active)
     focusPolicy: Qt.NoFocus
 
-    QQC2.Switch {
+    ToggleSwitch {
         id: toggle
         checked: root.active
         Accessible.name: root.title

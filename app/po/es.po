@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Athena 4.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/niruxx/Athena/issues\n"
-"POT-Creation-Date: 2026-12-26 23:29-0600\n"
+"POT-Creation-Date: 2026-12-27 19:33-0600\n"
 "PO-Revision-Date: 2026-11-04 00:00-0600\n"
 "Last-Translator: Athena contributors\n"
 "Language-Team: Spanish\n"
@@ -64,346 +64,366 @@ msgctxt "@item application category"
 msgid "System"
 msgstr "Sistema"
 
-#: app/qml/Main.qml:79
+#: app/qml/Main.qml:101
 msgctxt "@title:window page, application"
 msgid "%1 — Athena"
 msgstr ""
 
-#: app/qml/Main.qml:132
+#: app/qml/Main.qml:154
 msgid "Athena can close once the running transaction has finished."
 msgstr ""
 
-#: app/qml/Main.qml:142 app/qml/dialogs/PreferencesDialog.qml:85
+#: app/qml/Main.qml:164 app/qml/dialogs/PreferencesDialog.qml:90
 msgctxt "@title"
 msgid "Home"
 msgstr "Inicio"
 
-#: app/qml/Main.qml:143 app/qml/dialogs/PreferencesDialog.qml:85
+#: app/qml/Main.qml:165 app/qml/dialogs/PreferencesDialog.qml:90
 #: app/qml/pages/DiscoverPage.qml:10
 msgctxt "@title"
 msgid "Discover"
 msgstr "Descubrir"
 
-#: app/qml/Main.qml:144 app/qml/dialogs/PreferencesDialog.qml:85
+#: app/qml/Main.qml:166 app/qml/dialogs/PreferencesDialog.qml:90
 #: app/qml/pages/SearchPage.qml:10
 msgctxt "@title"
 msgid "Search"
 msgstr "Buscar"
 
-#: app/qml/Main.qml:145 app/qml/dialogs/PreferencesDialog.qml:86
+#: app/qml/Main.qml:167 app/qml/dialogs/PreferencesDialog.qml:91
 #: app/qml/pages/InstalledPage.qml:10
 msgctxt "@title"
 msgid "Installed"
 msgstr "Instalados"
 
-#: app/qml/Main.qml:146 app/qml/dialogs/PreferencesDialog.qml:86
+#: app/qml/Main.qml:168 app/qml/dialogs/PreferencesDialog.qml:91
 #: app/qml/pages/UpdatesPage.qml:13
 msgctxt "@title"
 msgid "Updates"
 msgstr "Actualizaciones"
 
-#: app/qml/Main.qml:147 app/qml/dialogs/PreferencesDialog.qml:86
+#: app/qml/Main.qml:169 app/qml/dialogs/PreferencesDialog.qml:91
 #: app/qml/pages/HistoryPage.qml:13
 msgctxt "@title"
 msgid "History"
 msgstr "Historial"
 
-#: app/qml/Main.qml:148 app/qml/dialogs/PreferencesDialog.qml:87
+#: app/qml/Main.qml:170 app/qml/dialogs/PreferencesDialog.qml:92
 #: app/qml/pages/RepositoriesPage.qml:12
 msgctxt "@title"
 msgid "Repositories"
 msgstr "Repositorios"
 
-#: app/qml/Main.qml:149 app/qml/dialogs/PreferencesDialog.qml:87
+#: app/qml/Main.qml:171 app/qml/dialogs/PreferencesDialog.qml:92
 #: app/qml/pages/FlatpakPage.qml:13
 msgctxt "@title"
 msgid "Flatpak"
 msgstr ""
 
-#: app/qml/Main.qml:150 app/qml/dialogs/PreferencesDialog.qml:87
+#: app/qml/Main.qml:172 app/qml/dialogs/PreferencesDialog.qml:92
 #: app/qml/pages/SnapPage.qml:10
 msgctxt "@title"
 msgid "Snap"
 msgstr ""
 
-#: app/qml/Main.qml:151 app/qml/dialogs/PreferencesDialog.qml:88
+#: app/qml/Main.qml:173 app/qml/dialogs/PreferencesDialog.qml:93
 #: app/qml/pages/BuildToolsPage.qml:12
 msgctxt "@title"
 msgid "Mirrors & Build Tools"
 msgstr "Réplicas y compilación"
 
-#: app/qml/Main.qml:152 app/qml/dialogs/PreferencesDialog.qml:88
+#: app/qml/Main.qml:174 app/qml/dialogs/PreferencesDialog.qml:93
 #: app/qml/pages/ToolsPage.qml:5
 msgctxt "@title"
 msgid "Tools"
 msgstr "Herramientas"
 
-#: app/qml/Main.qml:153 app/qml/dialogs/PreferencesDialog.qml:88
+#: app/qml/Main.qml:175 app/qml/dialogs/PreferencesDialog.qml:93
 #: app/qml/pages/NewsPage.qml:24
 msgctxt "@title"
 msgid "News"
 msgstr "Noticias"
 
-#: app/qml/Main.qml:157
+#: app/qml/Main.qml:179
 msgctxt "@action:inmenu"
 msgid "Find"
 msgstr "Buscar"
 
-#: app/qml/Main.qml:164
+#: app/qml/Main.qml:186
 msgctxt "@action:inmenu"
 msgid "Reload"
 msgstr "Recargar"
 
-#: app/qml/Main.qml:173
+#: app/qml/Main.qml:195
 msgctxt "@action:inmenu"
 msgid "Preferences…"
 msgstr "Preferencias…"
 
-#: app/qml/Main.qml:180
+#: app/qml/Main.qml:202
 msgctxt "@action:inmenu"
 msgid "Close Window"
 msgstr "Cerrar ventana"
 
-#: app/qml/Main.qml:187
+#: app/qml/Main.qml:209
 msgctxt "@action:inmenu"
 msgid "Quit"
 msgstr "Salir"
 
-#: app/qml/Main.qml:200
+#: app/qml/Main.qml:222
 msgctxt "@action:inmenu"
 msgid "Update Everything…"
 msgstr "Actualizar todo…"
 
-#: app/qml/Main.qml:207
+#: app/qml/Main.qml:229
 msgctxt "@action:inmenu"
 msgid "Check for Updates"
 msgstr "Buscar actualizaciones"
 
-#: app/qml/Main.qml:217
+#: app/qml/Main.qml:239
 msgctxt "@action:inmenu"
 msgid "Update Package Lists…"
 msgstr "Actualizar listas de paquetes…"
 
-#: app/qml/Main.qml:220 app/qml/pages/RepositoriesPage.qml:22
+#: app/qml/Main.qml:242 app/qml/pages/RepositoriesPage.qml:22
 msgid "Update package lists"
 msgstr ""
 
-#: app/qml/Main.qml:220 app/qml/pages/RepositoriesPage.qml:22
+#: app/qml/Main.qml:242 app/qml/pages/RepositoriesPage.qml:22
 msgid "Downloads the current package lists from every source."
 msgstr ""
 
-#: app/qml/Main.qml:224
+#: app/qml/Main.qml:246
 msgctxt "@action:inmenu"
 msgid "Package Groups"
 msgstr "Grupos de paquetes"
 
-#: app/qml/Main.qml:231
+#: app/qml/Main.qml:253
 msgctxt "@action:inmenu"
 msgid "Free Up Space"
 msgstr "Liberar espacio"
 
-#: app/qml/Main.qml:237
+#: app/qml/Main.qml:259
 msgctxt "@action:inmenu"
 msgid "Backup & Restore"
 msgstr "Copias de seguridad"
 
-#: app/qml/Main.qml:243
+#: app/qml/Main.qml:265
 msgctxt "@action:inmenu"
 msgid "Export & Import"
 msgstr "Exportar e importar"
 
-#: app/qml/Main.qml:249
+#: app/qml/Main.qml:271
 msgctxt "@action:inmenu"
 msgid "Snapshots"
 msgstr "Instantáneas"
 
-#: app/qml/Main.qml:255
+#: app/qml/Main.qml:277
 msgctxt "@action:inmenu"
 msgid "Keyboard Shortcuts"
 msgstr "Atajos de teclado"
 
-#: app/qml/Main.qml:262
+#: app/qml/Main.qml:284
 msgctxt "@action:inmenu"
 msgid "Run First-Time Setup Again"
 msgstr ""
 
-#: app/qml/Main.qml:268
+#: app/qml/Main.qml:290
 msgctxt "@action:inmenu"
 msgid "Report an Issue…"
 msgstr "Informar de un problema…"
 
-#: app/qml/Main.qml:274
+#: app/qml/Main.qml:296
 msgctxt "@action:inmenu"
 msgid "About Athena"
 msgstr "Acerca de Athena"
 
-#: app/qml/Main.qml:308
+#: app/qml/Main.qml:364
 msgctxt "@title:menu"
 msgid "&Store"
 msgstr "&Tienda"
 
-#: app/qml/Main.qml:321
+#: app/qml/Main.qml:377
 msgctxt "@title:menu"
 msgid "&Packages"
 msgstr "&Paquetes"
 
-#: app/qml/Main.qml:332
+#: app/qml/Main.qml:388
 msgctxt "@title:menu"
 msgid "&Tools"
 msgstr "&Herramientas"
 
-#: app/qml/Main.qml:344
+#: app/qml/Main.qml:400
 msgctxt "@title:menu"
 msgid "&Help"
 msgstr "&Ayuda"
 
-#: app/qml/Main.qml:366
+#: app/qml/Main.qml:422
 msgctxt "@title:group"
 msgid "Store"
 msgstr "Tienda"
 
-#: app/qml/Main.qml:367
+#: app/qml/Main.qml:423
 msgctxt "@title:group"
 msgid "Management"
 msgstr "Gestión"
 
-#: app/qml/Main.qml:368
+#: app/qml/Main.qml:424
 msgctxt "@title:group"
 msgid "Sources"
 msgstr "Fuentes"
 
-#: app/qml/Main.qml:369
+#: app/qml/Main.qml:425
 msgctxt "@title:group"
 msgid "News"
 msgstr "Noticias"
 
-#: app/qml/Main.qml:403
+#: app/qml/Main.qml:457
 msgid "Athena %1 is available."
 msgstr ""
 
-#: app/qml/Main.qml:407
+#: app/qml/Main.qml:461
 msgctxt "@action:button"
 msgid "View Release"
 msgstr ""
 
-#: app/qml/Main.qml:420
+#: app/qml/Main.qml:474
 msgctxt "@info:progress"
 msgid "Looking for package managers…"
 msgstr ""
 
-#: app/qml/Main.qml:426
+#: app/qml/Main.qml:480
 msgid "No Package Manager Found"
 msgstr "No se encontró ningún gestor de paquetes"
 
-#: app/qml/Main.qml:427
+#: app/qml/Main.qml:481
 msgid ""
 "Athena works with pacman, DNF, APT, Flatpak, and Snap, and couldn't find any "
 "of them on this system."
 msgstr ""
 
-#: app/qml/Sidebar.qml:24
+#: app/qml/Main.qml:600 app/qml/components/WindowButtons.qml:33
+msgctxt "@action:button window"
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: app/qml/Main.qml:601 app/qml/components/WindowButtons.qml:34
+msgctxt "@action:button window"
+msgid "Restore"
+msgstr "Restaurar"
+
+#: app/qml/Main.qml:601 app/qml/components/WindowButtons.qml:34
+msgctxt "@action:button window"
+msgid "Maximize"
+msgstr "Maximizar"
+
+#: app/qml/Main.qml:603 app/qml/components/WindowButtons.qml:33
+msgctxt "@action:button window"
+msgid "Close Window"
+msgstr "Cerrar ventana"
+
+#: app/qml/Sidebar.qml:27
 msgctxt "@title:group accessible"
 msgid "Destinations"
 msgstr ""
 
-#: app/qml/Sidebar.qml:122
+#: app/qml/Sidebar.qml:166
 msgctxt "accessible name: page, number"
 msgid "%1, %2"
 msgstr ""
 
-#: app/qml/Sidebar.qml:190
+#: app/qml/Sidebar.qml:243
 msgctxt "@action:button"
 msgid "Expand sidebar"
 msgstr ""
 
-#: app/qml/Sidebar.qml:190
+#: app/qml/Sidebar.qml:243
 msgctxt "@action:button"
 msgid "Collapse sidebar"
 msgstr ""
 
-#: app/qml/StatusBar.qml:32 app/qml/pages/DiscoverPage.qml:12
+#: app/qml/StatusBar.qml:38 app/qml/pages/DiscoverPage.qml:12
 msgid "Loading the catalog…"
 msgstr ""
 
-#: app/qml/StatusBar.qml:32 app/qml/pages/CollectionPage.qml:14
+#: app/qml/StatusBar.qml:38 app/qml/pages/CollectionPage.qml:14
 #: app/qml/pages/DiscoverPage.qml:13
 msgid "%1 application"
 msgid_plural "%1 applications"
 msgstr[0] "%1 aplicación"
 msgstr[1] "%1 aplicaciones"
 
-#: app/qml/StatusBar.qml:33 app/qml/pages/UpdatesPage.qml:15
+#: app/qml/StatusBar.qml:39 app/qml/pages/UpdatesPage.qml:15
 #: app/qml/pages/UpdatesPage.qml:154
 msgid "Checking for updates…"
 msgstr "Buscando actualizaciones…"
 
-#: app/qml/StatusBar.qml:34
+#: app/qml/StatusBar.qml:40
 msgid "Up to date"
 msgstr "Al día"
 
-#: app/qml/StatusBar.qml:34 app/qml/pages/UpdatesPage.qml:15
+#: app/qml/StatusBar.qml:40 app/qml/pages/UpdatesPage.qml:15
 msgid "%1 update available"
 msgid_plural "%1 updates available"
 msgstr[0] "%1 actualización disponible"
 msgstr[1] "%1 actualizaciones disponibles"
 
-#: app/qml/StatusBar.qml:31
+#: app/qml/StatusBar.qml:37
 msgctxt "applications | updates"
 msgid "%1  |  %2"
 msgstr ""
 
-#: app/qml/StatusBar.qml:42
+#: app/qml/StatusBar.qml:48
 msgid "%1 problem"
 msgid_plural "%1 problems"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/qml/StatusBar.qml:45
+#: app/qml/StatusBar.qml:51
 msgid "Some information couldn't be loaded"
 msgstr ""
 
-#: app/qml/StatusBar.qml:58
+#: app/qml/StatusBar.qml:64
 msgctxt "step, percent"
 msgid "%1 (%2%)"
 msgstr ""
 
-#: app/qml/StatusBar.qml:60
+#: app/qml/StatusBar.qml:66
 msgid "Completed: %1"
 msgstr ""
 
-#: app/qml/StatusBar.qml:60
+#: app/qml/StatusBar.qml:66
 msgid "Stopped: %1"
 msgstr ""
 
-#: app/qml/StatusBar.qml:60
+#: app/qml/StatusBar.qml:66
 msgid "Failed: %1"
 msgstr ""
 
-#: app/qml/StatusBar.qml:62
+#: app/qml/StatusBar.qml:68
 msgid "Waiting for you: %1"
 msgstr ""
 
-#: app/qml/StatusBar.qml:79 app/qml/components/PackageInspector.qml:114
+#: app/qml/StatusBar.qml:85 app/qml/components/PackageInspector.qml:114
 #: app/qml/dialogs/VersionsDialog.qml:51 app/qml/pages/SnapshotsPage.qml:67
 msgid "Loading…"
 msgstr "Cargando…"
 
-#: app/qml/StatusBar.qml:79
+#: app/qml/StatusBar.qml:85
 msgid "Ready"
 msgstr "Listo"
 
-#: app/qml/components/AppCollection.qml:29 app/qml/components/Dashboard.qml:91
+#: app/qml/components/AppCollection.qml:30 app/qml/components/Dashboard.qml:91
 #: app/qml/components/Dashboard.qml:111
 msgctxt "@action:button"
 msgid "View all"
 msgstr "Ver todo"
 
-#: app/qml/components/AppCollection.qml:32
+#: app/qml/components/AppCollection.qml:33
 msgctxt "@action:button accessible"
 msgid "View all: %1"
 msgstr ""
 
-#: app/qml/components/AppPage.qml:48 app/qml/dialogs/SetupDialog.qml:162
+#: app/qml/components/AppPage.qml:48 app/qml/dialogs/SetupDialog.qml:389
 msgctxt "@action:button"
 msgid "Back"
 msgstr "Atrás"
@@ -425,7 +445,7 @@ msgstr "Eliminar"
 
 #: app/qml/components/ChangeList.qml:19
 #: app/qml/components/PackageInspector.qml:99
-#: app/qml/dialogs/PreferencesDialog.qml:149
+#: app/qml/dialogs/PreferencesDialog.qml:154
 #: app/qml/pages/BuildToolsPage.qml:70 app/qml/pages/DetailsPage.qml:100
 #: app/qml/pages/DetailsPage.qml:322 app/qml/pages/DiscoverPage.qml:81
 #: app/qml/pages/GroupPage.qml:34 app/qml/pages/GroupPage.qml:78
@@ -579,12 +599,12 @@ msgstr ""
 msgid "No recent activity reported."
 msgstr ""
 
-#: app/qml/components/FeaturedApp.qml:81
+#: app/qml/components/FeaturedApp.qml:96
 msgctxt "@title above the application of the day"
 msgid "Featured"
 msgstr "Destacada"
 
-#: app/qml/components/FeaturedApp.qml:103
+#: app/qml/components/FeaturedApp.qml:118
 msgctxt "@action:button"
 msgid "View Details"
 msgstr "Ver detalles"
@@ -793,7 +813,7 @@ msgstr ""
 msgid "Sorted, ascending"
 msgstr ""
 
-#: app/qml/components/PackageTable.qml:198
+#: app/qml/components/PackageTable.qml:205
 msgctxt "@option:check"
 msgid "Select %1"
 msgstr ""
@@ -819,7 +839,7 @@ msgid "Download…"
 msgstr "Descargar…"
 
 #: app/qml/components/SelectionBar.qml:53
-#: app/qml/dialogs/PreferencesDialog.qml:151
+#: app/qml/dialogs/PreferencesDialog.qml:156
 #: app/qml/pages/BuildToolsPage.qml:78 app/qml/pages/DetailsPage.qml:163
 #: app/qml/pages/FlatpakPage.qml:87 app/qml/pages/InstalledPage.qml:119
 #: app/qml/pages/UpdatesPage.qml:90
@@ -894,7 +914,7 @@ msgctxt "@action:button"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: app/qml/dialogs/AppDialog.qml:37 app/qml/dialogs/MirrorDialog.qml:50
+#: app/qml/dialogs/AppDialog.qml:67 app/qml/dialogs/MirrorDialog.qml:50
 #: app/qml/dialogs/TransactionDialog.qml:210
 msgctxt "@action:button"
 msgid "Close"
@@ -1066,255 +1086,255 @@ msgctxt "@title:window"
 msgid "Preferences"
 msgstr "Preferencias"
 
-#: app/qml/dialogs/PreferencesDialog.qml:43
+#: app/qml/dialogs/PreferencesDialog.qml:48
 msgctxt "@title:tab"
 msgid "General"
 msgstr "General"
 
-#: app/qml/dialogs/PreferencesDialog.qml:44
+#: app/qml/dialogs/PreferencesDialog.qml:49
 msgctxt "@title:tab"
 msgid "Transactions"
 msgstr "Transacciones"
 
-#: app/qml/dialogs/PreferencesDialog.qml:45
+#: app/qml/dialogs/PreferencesDialog.qml:50
 msgctxt "@title:tab"
 msgid "Sources"
 msgstr "Fuentes"
 
-#: app/qml/dialogs/PreferencesDialog.qml:46
+#: app/qml/dialogs/PreferencesDialog.qml:51
 msgctxt "@title:tab"
 msgid "Background"
 msgstr "Segundo plano"
 
-#: app/qml/dialogs/PreferencesDialog.qml:68
+#: app/qml/dialogs/PreferencesDialog.qml:73
 msgid "Appearance"
 msgstr "Aspecto"
 
-#: app/qml/dialogs/PreferencesDialog.qml:70 app/qml/dialogs/SetupDialog.qml:123
-#: app/qml/dialogs/SetupDialog.qml:128
+#: app/qml/dialogs/PreferencesDialog.qml:75 app/qml/dialogs/SetupDialog.qml:356
+#: app/qml/dialogs/SetupDialog.qml:361
 msgid "Colors"
 msgstr "Colores"
 
-#: app/qml/dialogs/PreferencesDialog.qml:71
+#: app/qml/dialogs/PreferencesDialog.qml:76
 msgid "Fonts, icons and controls always follow your desktop."
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:73 app/qml/dialogs/SetupDialog.qml:126
+#: app/qml/dialogs/PreferencesDialog.qml:78 app/qml/dialogs/SetupDialog.qml:359
 msgid "Follow System"
 msgstr "Seguir el sistema"
 
-#: app/qml/dialogs/PreferencesDialog.qml:73 app/qml/dialogs/SetupDialog.qml:126
+#: app/qml/dialogs/PreferencesDialog.qml:78 app/qml/dialogs/SetupDialog.qml:359
 msgid "Light"
 msgstr "Claro"
 
-#: app/qml/dialogs/PreferencesDialog.qml:73 app/qml/dialogs/SetupDialog.qml:126
+#: app/qml/dialogs/PreferencesDialog.qml:78 app/qml/dialogs/SetupDialog.qml:359
 msgid "Dark"
 msgstr "Oscuro"
 
-#: app/qml/dialogs/PreferencesDialog.qml:73 app/qml/dialogs/SetupDialog.qml:126
+#: app/qml/dialogs/PreferencesDialog.qml:78 app/qml/dialogs/SetupDialog.qml:359
 msgid "Athena"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:75
+#: app/qml/dialogs/PreferencesDialog.qml:80
 msgid "Compact rows"
 msgstr "Filas compactas"
 
-#: app/qml/dialogs/PreferencesDialog.qml:76
+#: app/qml/dialogs/PreferencesDialog.qml:81
 msgid "Show architecture"
 msgstr "Mostrar arquitectura"
 
-#: app/qml/dialogs/PreferencesDialog.qml:77
+#: app/qml/dialogs/PreferencesDialog.qml:82
 msgid "Show size"
 msgstr "Mostrar tamaño"
 
-#: app/qml/dialogs/PreferencesDialog.qml:80
+#: app/qml/dialogs/PreferencesDialog.qml:85
 msgid "Everyday use"
 msgstr "Uso diario"
 
-#: app/qml/dialogs/PreferencesDialog.qml:82
+#: app/qml/dialogs/PreferencesDialog.qml:87
 msgid "Start on page"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:91
+#: app/qml/dialogs/PreferencesDialog.qml:96
 msgid "Check for Athena updates on startup"
 msgstr "Buscar actualizaciones de Athena al iniciar"
 
-#: app/qml/dialogs/PreferencesDialog.qml:94
+#: app/qml/dialogs/PreferencesDialog.qml:99
 msgid "Support"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:96
+#: app/qml/dialogs/PreferencesDialog.qml:101
 msgid "Report an issue"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:97
+#: app/qml/dialogs/PreferencesDialog.qml:102
 msgctxt "@action:button"
 msgid "Open GitHub"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:103
+#: app/qml/dialogs/PreferencesDialog.qml:108
 msgid "Running"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:104
-#: app/qml/dialogs/SetupDialog.qml:132
+#: app/qml/dialogs/PreferencesDialog.qml:109
+#: app/qml/dialogs/SetupDialog.qml:365
 msgid "Close the progress window when a change succeeds"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:106
+#: app/qml/dialogs/PreferencesDialog.qml:111
 msgid "Run transactions without asking"
 msgstr "Ejecutar operaciones sin preguntar"
 
-#: app/qml/dialogs/PreferencesDialog.qml:107
+#: app/qml/dialogs/PreferencesDialog.qml:112
 msgid "AUR build reviews, unread Arch news and deleting files always ask."
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:111
+#: app/qml/dialogs/PreferencesDialog.qml:116
 msgid "Take one system snapshot before each transaction batch"
 msgstr "Crear una instantánea antes de cada lote de operaciones"
 
-#: app/qml/dialogs/PreferencesDialog.qml:112
+#: app/qml/dialogs/PreferencesDialog.qml:117
 msgid "Needs Snapper or Timeshift. Without one, transactions won't start."
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:117 app/qml/pages/HistoryPage.qml:104
+#: app/qml/dialogs/PreferencesDialog.qml:122 app/qml/pages/HistoryPage.qml:109
 msgid "Log"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:119
 #: app/qml/dialogs/PreferencesDialog.qml:124
+#: app/qml/dialogs/PreferencesDialog.qml:129
 msgid "Log folder"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:120
+#: app/qml/dialogs/PreferencesDialog.qml:125
 msgid "Leave empty to keep no log."
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:128
+#: app/qml/dialogs/PreferencesDialog.qml:133
 msgctxt "@action:button"
 msgid "Choose…"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:132
+#: app/qml/dialogs/PreferencesDialog.qml:137
 msgid "Logging level"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:134
+#: app/qml/dialogs/PreferencesDialog.qml:139
 msgid "Only failures"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:134
+#: app/qml/dialogs/PreferencesDialog.qml:139
 msgid "Results"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:134
+#: app/qml/dialogs/PreferencesDialog.qml:139
 msgid "Everything"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:140
+#: app/qml/dialogs/PreferencesDialog.qml:145
 msgid "Package sources"
 msgstr "Fuentes de paquetes"
 
-#: app/qml/dialogs/PreferencesDialog.qml:141
+#: app/qml/dialogs/PreferencesDialog.qml:146
 msgid "Restart Athena after changing source support."
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:148
+#: app/qml/dialogs/PreferencesDialog.qml:153
 msgid "%1 support"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:149
+#: app/qml/dialogs/PreferencesDialog.qml:154
 #: app/qml/pages/BuildToolsPage.qml:70 app/qml/pages/DetailsPage.qml:100
 #: app/qml/pages/DiscoverPage.qml:81 app/qml/pages/GroupPage.qml:34
 #: app/qml/pages/SearchPage.qml:113
 msgid "Not installed"
 msgstr "No instalado"
 
-#: app/qml/dialogs/PreferencesDialog.qml:151
+#: app/qml/dialogs/PreferencesDialog.qml:156
 #: app/qml/dialogs/VersionsDialog.qml:27
 msgctxt "@action:button"
 msgid "Install…"
 msgstr "Instalar…"
 
-#: app/qml/dialogs/PreferencesDialog.qml:157
+#: app/qml/dialogs/PreferencesDialog.qml:162
 msgid "Remove %1 support?"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:157
+#: app/qml/dialogs/PreferencesDialog.qml:162
 msgid "Install %1 support?"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:158
+#: app/qml/dialogs/PreferencesDialog.qml:163
 msgid ""
 "The system package manager changes source support. Restart Athena afterwards."
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:163
+#: app/qml/dialogs/PreferencesDialog.qml:168
 msgid "Show Flatpak"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:163
-#: app/qml/dialogs/PreferencesDialog.qml:164
+#: app/qml/dialogs/PreferencesDialog.qml:168
+#: app/qml/dialogs/PreferencesDialog.qml:169
 msgid "In navigation and search. Applies after a restart."
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:164
+#: app/qml/dialogs/PreferencesDialog.qml:169
 msgid "Show Snap"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:165
-#: app/qml/dialogs/SetupDialog.qml:111
+#: app/qml/dialogs/PreferencesDialog.qml:170
+#: app/qml/dialogs/SetupDialog.qml:347
 msgid "Arch User Repository"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:165
+#: app/qml/dialogs/PreferencesDialog.qml:170
 msgid "Every build requires a review. Applies after a restart."
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:168
+#: app/qml/dialogs/PreferencesDialog.qml:173
 msgid "Metadata"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:170
+#: app/qml/dialogs/PreferencesDialog.qml:175
 msgid "DNF metadata expiry"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:171
+#: app/qml/dialogs/PreferencesDialog.qml:176
 msgid "In hours. Applies after a restart."
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:172
+#: app/qml/dialogs/PreferencesDialog.qml:177
 msgid "DNF metadata expiry in hours"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:176
+#: app/qml/dialogs/PreferencesDialog.qml:181
 msgctxt "@action:button"
 msgid "Run First-Time Setup Again"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:183
+#: app/qml/dialogs/PreferencesDialog.qml:188
 msgid "Update checks"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:185
+#: app/qml/dialogs/PreferencesDialog.qml:190
 msgid "Check package updates in the background"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:186
+#: app/qml/dialogs/PreferencesDialog.qml:191
 msgid ""
 "Asks your desktop for permission and starts at login. Closing Athena keeps "
 "checks running; Quit stops them."
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:190
+#: app/qml/dialogs/PreferencesDialog.qml:195
 msgid "Check interval"
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:191
+#: app/qml/dialogs/PreferencesDialog.qml:196
 msgid "In minutes."
 msgstr ""
 
-#: app/qml/dialogs/PreferencesDialog.qml:192
+#: app/qml/dialogs/PreferencesDialog.qml:197
 msgid "Check interval in minutes"
 msgstr ""
 
@@ -1344,152 +1364,152 @@ msgctxt "@action:button"
 msgid "Next"
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:27
-msgid "Configure package sources"
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:27
-msgid "Restart Athena afterwards to detect the new sources."
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:37
+#: app/qml/dialogs/SetupDialog.qml:23
 msgctxt "@title:window"
 msgid "Welcome to Athena"
 msgstr "Le damos la bienvenida a Athena"
 
-#: app/qml/dialogs/SetupDialog.qml:69
+#: app/qml/dialogs/SetupDialog.qml:23
 msgid ""
 "One place for every package on your system: your distribution, Flatpak and "
 "Snap together."
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:82
-msgid "Discover and search everywhere"
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:82
-msgid ""
-"Browse apps with sizes and sources, or search every package manager at once."
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:83
-msgid "Updates in one place"
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:83
-msgid ""
-"See every pending update by source, then update everything or just what you "
-"choose."
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:84
-msgid "Safe by default"
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:84
-msgid ""
-"Every change is previewed first, AUR builds are reviewed, and Flatpak "
-"permissions are yours to edit."
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:88
+#: app/qml/dialogs/SetupDialog.qml:24
 msgid "Choose your sources"
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:90
+#: app/qml/dialogs/SetupDialog.qml:24
 msgid ""
 "Your distribution's package manager is detected automatically. Installing "
 "another source asks for your password."
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:97
-msgid "Sandboxed desktop apps from Flathub, with permissions you control."
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:104
-msgid "Canonical's app store. Only shown in Athena when snapd is installed."
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:112
-msgid ""
-"Community packages. Every build is reviewed before it runs. Applies after a "
-"restart."
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:119
+#: app/qml/dialogs/SetupDialog.qml:25
 msgid "Make it yours"
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:120
+#: app/qml/dialogs/SetupDialog.qml:25
 msgid "A few common choices. Everything else is in Preferences."
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:133
-msgid "Check for updates in the background"
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:133
-msgid "Get notified about pending updates while Athena is closed."
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:134
-msgid "Check for Athena releases"
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:134
-msgid "Show a banner when a new version of Athena is out."
-msgstr ""
-
-#: app/qml/dialogs/SetupDialog.qml:138
+#: app/qml/dialogs/SetupDialog.qml:26
 msgid "Ready to go"
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:139
+#: app/qml/dialogs/SetupDialog.qml:26
 msgid ""
 "Finish applies these choices. Anything that installs software asks for your "
 "password first."
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:147
+#: app/qml/dialogs/SetupDialog.qml:52
+msgid "Configure package sources"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:52
+msgid "Restart Athena afterwards to detect the new sources."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:325
+msgid "Discover and search everywhere"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:325
+msgid ""
+"Browse apps with sizes and sources, or search every package manager at once."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:326
+msgid "Updates in one place"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:326
+msgid ""
+"See every pending update by source, then update everything or just what you "
+"choose."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:327
+msgid "Safe by default"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:327
+msgid ""
+"Every change is previewed first, AUR builds are reviewed, and Flatpak "
+"permissions are yours to edit."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:333
+msgid "Sandboxed desktop apps from Flathub, with permissions you control."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:340
+msgid "Canonical's app store. Only shown in Athena when snapd is installed."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:348
+msgid ""
+"Community packages. Every build is reviewed before it runs. Applies after a "
+"restart."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:366
+msgid "Check for updates in the background"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:366
+msgid "Get notified about pending updates while Athena is closed."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:367
+msgid "Check for Athena releases"
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:367
+msgid "Show a banner when a new version of Athena is out."
+msgstr ""
+
+#: app/qml/dialogs/SetupDialog.qml:377
 msgid "Will be installed"
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:147
+#: app/qml/dialogs/SetupDialog.qml:377
 msgid "Will be removed"
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:147
+#: app/qml/dialogs/SetupDialog.qml:377
 msgid "Already set up"
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:147
+#: app/qml/dialogs/SetupDialog.qml:377
 msgid "Not used"
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:151
+#: app/qml/dialogs/SetupDialog.qml:381
 msgid "Restart Athena"
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:151
+#: app/qml/dialogs/SetupDialog.qml:381
 msgid "New sources are detected the next time Athena starts."
 msgstr ""
 
-#: app/qml/dialogs/SetupDialog.qml:157
+#: app/qml/dialogs/SetupDialog.qml:396
 msgctxt "@action:button"
 msgid "Skip"
 msgstr "Omitir"
 
-#: app/qml/dialogs/SetupDialog.qml:168
+#: app/qml/dialogs/SetupDialog.qml:406
 msgctxt "@action:button"
 msgid "Get Started"
 msgstr "Empezar"
 
-#: app/qml/dialogs/SetupDialog.qml:168
+#: app/qml/dialogs/SetupDialog.qml:406
 msgctxt "@action:button"
 msgid "Finish Setup"
 msgstr "Finalizar configuración"
 
-#: app/qml/dialogs/SetupDialog.qml:168 app/qml/pages/SnapshotsPage.qml:36
+#: app/qml/dialogs/SetupDialog.qml:406 app/qml/pages/SnapshotsPage.qml:36
 #: app/src/transactions.cpp:244 app/src/transactions.cpp:253
 #: app/src/transactions.cpp:267
 #, kde-format
@@ -2319,15 +2339,15 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: app/qml/pages/DiscoverPage.qml:140
+#: app/qml/pages/DiscoverPage.qml:139
 msgid "No applications match"
 msgstr ""
 
-#: app/qml/pages/DiscoverPage.qml:141
+#: app/qml/pages/DiscoverPage.qml:140
 msgid "Try other filters, or search all packages."
 msgstr ""
 
-#: app/qml/pages/DiscoverPage.qml:143
+#: app/qml/pages/DiscoverPage.qml:142
 msgctxt "@action:button"
 msgid "Search All Packages"
 msgstr ""
@@ -2792,7 +2812,7 @@ msgstr ""
 msgid "This source has no package groups."
 msgstr ""
 
-#: app/qml/pages/GroupsPage.qml:97 app/qml/pages/HistoryPage.qml:118
+#: app/qml/pages/GroupsPage.qml:97 app/qml/pages/HistoryPage.qml:123
 #: app/qml/pages/InstalledPage.qml:135
 msgid "No matches"
 msgstr "Sin coincidencias"
@@ -2810,11 +2830,11 @@ msgctxt "@option:check"
 msgid "Original log"
 msgstr ""
 
-#: app/qml/pages/HistoryPage.qml:106
+#: app/qml/pages/HistoryPage.qml:111
 msgid "Nothing recorded."
 msgstr ""
 
-#: app/qml/pages/HistoryPage.qml:118
+#: app/qml/pages/HistoryPage.qml:123
 msgid "No history reported"
 msgstr ""
 
@@ -2979,43 +2999,43 @@ msgctxt "accessible name"
 msgid "Unread: %1"
 msgstr ""
 
-#: app/qml/pages/NewsPage.qml:131
+#: app/qml/pages/NewsPage.qml:138
 msgid "Choose a notice to read it"
-msgstr ""
-
-#: app/qml/pages/NewsPage.qml:147
-msgctxt "@action:button"
-msgid "Back to the list"
-msgstr ""
-
-#: app/qml/pages/NewsPage.qml:153
-msgctxt "@action:button"
-msgid "Newer"
 msgstr ""
 
 #: app/qml/pages/NewsPage.qml:154
 msgctxt "@action:button"
+msgid "Back to the list"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:160
+msgctxt "@action:button"
+msgid "Newer"
+msgstr ""
+
+#: app/qml/pages/NewsPage.qml:161
+msgctxt "@action:button"
 msgid "Older"
 msgstr ""
 
-#: app/qml/pages/NewsPage.qml:171
+#: app/qml/pages/NewsPage.qml:178
 msgid "This notice has no summary. Open the original to read it."
 msgstr ""
 
-#: app/qml/pages/NewsPage.qml:177
+#: app/qml/pages/NewsPage.qml:184
 msgctxt "@action:button %1 is a website"
 msgid "Read on %1"
 msgstr ""
 
-#: app/qml/pages/NewsPage.qml:192
+#: app/qml/pages/NewsPage.qml:199
 msgid "The news couldn't be loaded"
 msgstr ""
 
-#: app/qml/pages/NewsPage.qml:192
+#: app/qml/pages/NewsPage.qml:199
 msgid "No news"
 msgstr ""
 
-#: app/qml/pages/NewsPage.qml:194
+#: app/qml/pages/NewsPage.qml:201
 msgctxt "@action:button"
 msgid "Try Again"
 msgstr ""

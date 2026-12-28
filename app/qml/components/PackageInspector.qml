@@ -52,7 +52,7 @@ Pane {
         visible: root.record !== null
         spacing: Kirigami.Units.largeSpacing
 
-        QQC2.ScrollView {
+        ScrollArea {
             id: scroll
             contentWidth: availableWidth
             Layout.fillWidth: true

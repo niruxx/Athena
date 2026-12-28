@@ -15,7 +15,7 @@ ScrollPage {
     function reload() { reloading(); }
 
     actions: [
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Update Package Lists")
             icon.name: "view-refresh"
             enabled: !Transactions.running
@@ -53,7 +53,7 @@ ScrollPage {
                     section.load();
                 }
             }
-            actions: QQC2.Button {
+            actions: PushButton {
                 visible: section.modelData.canAddRepository
                 text: i18nc("@action:button", "Add…")
                 icon.name: "list-add"

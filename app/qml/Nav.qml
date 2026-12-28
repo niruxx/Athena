@@ -3,6 +3,9 @@ import QtQuick
 
 // Where to go. The main window listens and does it.
 QtObject {
+    // How many dialogs are open.
+    property int dialogs: 0
+
     signal pageRequested(string page)
     signal pushed(string type, var properties)
     signal dialogRequested(string type, var properties)

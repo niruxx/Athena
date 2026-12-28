@@ -14,22 +14,22 @@ QQC2.ItemDelegate {
     readonly property bool roomy: width > Kirigami.Units.gridUnit * 40
 
     text: app.title ?? ""
-    leftPadding: Kirigami.Units.largeSpacing
-    rightPadding: Kirigami.Units.largeSpacing
-    topPadding: Kirigami.Units.smallSpacing
-    bottomPadding: Kirigami.Units.smallSpacing
+    leftInset: 0
+    rightInset: 0
+    topInset: 0
+    bottomInset: 0
+    leftPadding: Kirigami.Units.largeSpacing * 1.5
+    rightPadding: Kirigami.Units.largeSpacing * 1.5
+    topPadding: Kirigami.Units.smallSpacing * 1.5
+    bottomPadding: Kirigami.Units.smallSpacing * 1.5
     Accessible.name: text
     Accessible.description: app.summary ?? ""
     onClicked: Nav.details(app)
     Keys.onReturnPressed: click()
 
-    background: Rectangle {
-        color: root.hovered || root.visualFocus ? Qt.alpha(Kirigami.Theme.hoverColor, root.down ? 0.3 : 0.12) : Qt.alpha(Kirigami.Theme.hoverColor, 0)
-        Behavior on color { ColorFade {} }
-        Kirigami.Separator {
-            visible: root.y > 0
-            anchors { left: parent.left; right: parent.right; top: parent.top }
-        }
+    background: RowFace {
+        separated: root.y > 0
+        fill: Qt.alpha(Kirigami.Theme.textColor, root.down ? 0.15 : root.hovered || root.visualFocus || root.highlighted ? 0.08 : 0)
     }
     contentItem: RowLayout {
         spacing: Kirigami.Units.largeSpacing

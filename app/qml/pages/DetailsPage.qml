@@ -49,7 +49,7 @@ AppPage {
         text: details.error
         Layout.fillWidth: true
     }
-    QQC2.ScrollView {
+    ScrollArea {
         id: scroll
         contentWidth: availableWidth
         Layout.fillWidth: true
@@ -115,7 +115,7 @@ AppPage {
                         Layout.maximumWidth: Kirigami.Units.gridUnit * 13
                         Layout.alignment: Qt.AlignTop
 
-                        QQC2.ComboBox {
+                        DropDown {
                             id: picker
                             readonly property var offers: alternatives.value?.offers ?? [root.record]
                             visible: offers.length > 1 || alternatives.loading
@@ -159,14 +159,14 @@ AppPage {
                         }
                         RowLayout {
                             visible: root.installed
-                            QQC2.Button {
+                            PushButton {
                                 text: i18nc("@action:button", "Remove…")
                                 icon.name: "edit-delete"
                                 enabled: !root.busy
                                 onClicked: root.act("remove")
                                 Layout.fillWidth: true
                             }
-                            QQC2.Button {
+                            PushButton {
                                 id: more
                                 text: i18nc("@action:button", "More")
                                 icon.name: "overflow-menu"
@@ -175,7 +175,7 @@ AppPage {
                                 onClicked: moreMenu.popup(more, 0, more.height)
                             }
                         }
-                        QQC2.Button {
+                        PushButton {
                             id: moreNotInstalled
                             visible: !root.installed && details.loaded
                             text: i18nc("@action:button", "More")
@@ -186,9 +186,9 @@ AppPage {
                         }
                     }
                 }
-                QQC2.Menu {
+                MenuPane {
                     id: moreMenu
-                    component Entry: QQC2.MenuItem { height: visible ? implicitHeight : 0 }
+                    component Entry: MenuEntry { height: visible ? implicitHeight : 0 }
                     Entry { visible: root.installed; text: i18nc("@action:inmenu", "Reinstall…"); icon.name: "view-refresh"; enabled: !root.busy; onTriggered: root.act("reinstall") }
                     Entry { text: i18nc("@action:inmenu", "Download…"); icon.name: "document-save"; onTriggered: Nav.dialog("DownloadDialog", {records: [root.choice]}) }
                     Entry { visible: root.sourceKey === "pacman"; text: i18nc("@action:inmenu", "Other Versions…"); icon.name: "view-history"; onTriggered: Nav.dialog("VersionsDialog", {name: root.choice.name}) }
@@ -217,7 +217,7 @@ AppPage {
                     boundsBehavior: Flickable.StopAtBounds
                     implicitHeight: Kirigami.Units.gridUnit * 14
                     Keys.onReturnPressed: Nav.dialog("ScreenshotDialog", {screenshots: model, index: currentIndex})
-                    QQC2.ScrollBar.horizontal: QQC2.ScrollBar {}
+                    QQC2.ScrollBar.horizontal: SlimBar {}
                     delegate: QQC2.AbstractButton {
                         id: thumbnail
                         required property string modelData
@@ -290,7 +290,7 @@ AppPage {
                         visible: (root.info.sandbox ?? []).length > 0
                         title: i18n("Sandbox access")
                         description: i18n("What this Flatpak can reach outside its sandbox.")
-                        actions: QQC2.Button {
+                        actions: PushButton {
                             text: i18nc("@action:button", "Edit Permissions…")
                             onClicked: Nav.push("FlatpakAppPage", {app: root.choice.name, title: root.title, icon: root.info.icon ?? ""})
                         }

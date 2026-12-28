@@ -36,13 +36,13 @@ AppPage {
         }
     }
     actions: [
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Install Missing…")
             icon.name: "download"
             enabled: root.records(false).length > 0 && !Transactions.running
             onClicked: Transactions.perform("install", root.records(false))
         },
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Remove All Installed…")
             icon.name: "edit-delete"
             enabled: root.records(true).length > 0 && !Transactions.running
@@ -66,7 +66,7 @@ AppPage {
     }
     RowLayout {
         Layout.fillWidth: true
-        Kirigami.SearchField {
+        SearchBox {
             id: search
             focus: true
             focusSequence: ""

@@ -3,7 +3,7 @@
 All notable changes to Athena are documented in this file. Newest release first;
 append new entries above as changes land.
 
-## [5.0.0-rc1] - 2026-12-26
+## [5.0.0-rc1] - 2026-12-27
 
 A release candidate, for testing before 5.0.0.
 
@@ -30,6 +30,13 @@ lists every feature, what changed and what still needs testing.
 
 ### Changed
 
+- First-run setup fills the window, with an animated sky behind steps that slide
+  as you move through them. The arrow keys work too. The choices are the same.
+- Athena draws its own title bar: the window's buttons share a row with the menus,
+  in the desktop's order, and the sidebar reaches the top of the window.
+- A softer look throughout: rounder frames, buttons, fields, switches, menus and
+  dialogs, slimmer scroll bars, and a sidebar highlight that glides to the open
+  page. Everything is where it was, and colors still follow the desktop.
 - Choosing one pacman update updates the whole system. Arch Linux doesn't
   support partial upgrades.
 - Installing, updating, removing and cleaning up unused dependencies show a list
@@ -52,6 +59,8 @@ lists every feature, what changed and what still needs testing.
   asked to.
 - New catalog data appears without a restart.
 - Discover's categories and Home's suggested applications are visible.
+- Install buttons line up between applications in Discover, whatever the font or
+  the length of the summary.
 
 ## [4.0.2] - 2026-12-09
 

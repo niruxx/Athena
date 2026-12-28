@@ -54,7 +54,7 @@ AppPage {
     RowLayout {
         spacing: Kirigami.Units.largeSpacing
         Layout.fillWidth: true
-        Kirigami.SearchField {
+        SearchBox {
             id: search
             placeholderText: i18n("Search applications and packages…")
             autoAccept: false
@@ -82,7 +82,7 @@ AppPage {
         }
     }
 
-    QQC2.ScrollView {
+    ScrollArea {
         id: scroll
         contentWidth: availableWidth
         Layout.fillWidth: true

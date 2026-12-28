@@ -24,15 +24,15 @@ AppDialog {
         }
     }
     footer: DialogButtons {
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Packages Only…")
             onClicked: { root.dependencies = false; folder.open(); }
         }
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Include Dependencies…")
             onClicked: { root.dependencies = true; folder.open(); }
         }
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Cancel")
             icon.name: "dialog-cancel"
             onClicked: root.close()

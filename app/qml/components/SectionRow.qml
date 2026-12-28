@@ -23,22 +23,22 @@ QQC2.ItemDelegate {
     text: title
     hoverEnabled: clickable
     focusPolicy: clickable ? Qt.StrongFocus : Qt.NoFocus
-    leftPadding: Kirigami.Units.largeSpacing
-    rightPadding: Kirigami.Units.largeSpacing
-    topPadding: Kirigami.Units.smallSpacing * 1.5
-    bottomPadding: Kirigami.Units.smallSpacing * 1.5
+    leftInset: 0
+    rightInset: 0
+    topInset: 0
+    bottomInset: 0
+    leftPadding: Kirigami.Units.largeSpacing * 1.75
+    rightPadding: Kirigami.Units.largeSpacing * 1.75
+    topPadding: Kirigami.Units.largeSpacing
+    bottomPadding: Kirigami.Units.largeSpacing
     Layout.fillWidth: true
     Accessible.name: title
     Accessible.description: subtitle
 
-    background: Rectangle {
-        color: root.clickable && (root.hovered || root.visualFocus) ? Qt.alpha(Kirigami.Theme.hoverColor, root.down ? 0.3 : 0.14) : Qt.alpha(Kirigami.Theme.hoverColor, 0)
-        Behavior on color { ColorFade {} }
-        Kirigami.Separator {
-            anchors { left: parent.left; right: parent.right; top: parent.top }
-            // Between rows, not above the first.
-            visible: root.y > 0
-        }
+    background: RowFace {
+        // Between rows, not above the first.
+        separated: root.y > 0
+        fill: Qt.alpha(Kirigami.Theme.textColor, !root.clickable ? 0 : root.down ? 0.15 : root.hovered || root.visualFocus ? 0.08 : 0)
     }
     contentItem: RowLayout {
         spacing: Kirigami.Units.largeSpacing
@@ -55,6 +55,7 @@ QQC2.ItemDelegate {
                 text: root.title
                 textFormat: Text.PlainText
                 color: root.warning ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.textColor
+                font.weight: Font.Medium
                 elide: Text.ElideRight
                 Layout.fillWidth: true
             }

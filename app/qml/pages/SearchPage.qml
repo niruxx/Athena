@@ -20,7 +20,7 @@ AppPage {
     function reload() { run(); }
     function run() { Store.search(search.text, mode.current, sources.source); }
 
-    actions: QQC2.Button {
+    actions: PushButton {
         text: i18nc("@action:button", "Package Groups")
         icon.name: "folder"
         visible: Array.from(Store.sources).some(source => source.native)
@@ -50,7 +50,7 @@ AppPage {
 
     RowLayout {
         Layout.fillWidth: true
-        Kirigami.SearchField {
+        SearchBox {
             id: search
             focus: true
             autoAccept: false
@@ -67,7 +67,7 @@ AppPage {
                 root.run();
             }
         }
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Search")
             icon.name: "search"
             enabled: search.text.trim() !== ""
@@ -86,7 +86,7 @@ AppPage {
         }
         Repeater {
             model: suggestions
-            QQC2.ToolButton {
+            FlatButton {
                 required property var record
                 text: record.title
                 onClicked: Nav.details(record)
@@ -105,21 +105,21 @@ AppPage {
                 root.run();
             }
         }
-        QQC2.ComboBox {
+        DropDown {
             id: installState
             textRole: "label"
             valueRole: "key"
             Accessible.name: i18nc("@label", "Install state")
             model: [{key: "", label: i18n("Installed or not")}, {key: "installed", label: i18n("Installed")}, {key: "available", label: i18n("Not installed")}]
         }
-        QQC2.TextField {
+        TextBox {
             id: repository
             placeholderText: i18n("Repository")
             Accessible.name: placeholderText
             Layout.fillWidth: true
             Layout.maximumWidth: Kirigami.Units.gridUnit * 12
         }
-        QQC2.TextField {
+        TextBox {
             id: architecture
             placeholderText: i18n("Architecture")
             Accessible.name: placeholderText

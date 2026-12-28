@@ -3,7 +3,7 @@ import QtQuick.Controls as QQC2
 import io.github.niruxx.athena
 
 // "All sources" and each package source. -1 is all of them.
-QQC2.ComboBox {
+DropDown {
     id: root
 
     property int source: -1

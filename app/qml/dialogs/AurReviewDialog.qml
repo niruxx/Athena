@@ -111,7 +111,7 @@ AppDialog {
         }
         RowLayout {
             visible: root.files.length > 0
-            QQC2.ComboBox {
+            DropDown {
                 model: root.files.map(file => i18nc("package / file", "%1 / %2", file.base, file.name) + (file.dependency ? " " + i18n("(dependency)") : "") + (file.reviewed ? " ✓" : ""))
                 currentIndex: root.current
                 enabled: !approve.loading
@@ -171,7 +171,7 @@ AppDialog {
         }
     }
     footer: DialogButtons {
-        QQC2.Button {
+        PushButton {
             visible: root.files.length > 0
             text: root.files[root.current]?.reviewed ? i18nc("@action:button", "Reviewed") : i18nc("@action:button", "Mark This File Reviewed")
             icon.name: "checkmark"
@@ -191,7 +191,7 @@ AppDialog {
             enabled: root.complete && !approve.loading
             onClicked: approve.load("aur_approve", {token: prepare.value.token, files: root.files.map(file => ({text: file.text, reviewed: file.reviewed}))})
         }
-        QQC2.Button {
+        PushButton {
             text: i18nc("@action:button", "Cancel")
             icon.name: "dialog-cancel"
             enabled: !approve.loading

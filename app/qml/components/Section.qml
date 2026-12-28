@@ -13,7 +13,7 @@ ColumnLayout {
     property alias actions: actionRow.data
     default property alias rows: list.data
 
-    spacing: Kirigami.Units.smallSpacing
+    spacing: Kirigami.Units.smallSpacing * 1.5
     Layout.fillWidth: true
 
     RowLayout {
@@ -22,6 +22,7 @@ ColumnLayout {
         Kirigami.Heading {
             text: root.title
             level: 4
+            font.weight: Font.DemiBold
             elide: Text.ElideRight
             Layout.fillWidth: true
         }

@@ -49,7 +49,7 @@ Pane {
         Keys.onDownPressed: bar.increase()
         Accessible.role: Accessible.List
         Accessible.name: i18n("What will change")
-        QQC2.ScrollBar.vertical: QQC2.ScrollBar { id: bar }
+        QQC2.ScrollBar.vertical: SlimBar { id: bar }
 
         delegate: RowLayout {
             id: row

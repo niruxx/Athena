@@ -25,7 +25,7 @@ AppDialog {
         id: choice
         required property string setting
         property var options: []
-        QQC2.ComboBox {
+        DropDown {
             model: choice.options
             textRole: "label"
             valueRole: "key"
@@ -39,13 +39,18 @@ AppDialog {
         spacing: 0
         QQC2.TabBar {
             id: tabs
+            background: null
+            spacing: Kirigami.Units.smallSpacing
             Layout.fillWidth: true
-            QQC2.TabButton { text: i18nc("@title:tab", "General") }
-            QQC2.TabButton { text: i18nc("@title:tab", "Transactions") }
-            QQC2.TabButton { text: i18nc("@title:tab", "Sources") }
-            QQC2.TabButton { text: i18nc("@title:tab", "Background") }
+            Layout.margins: Kirigami.Units.largeSpacing
+            Layout.leftMargin: Kirigami.Units.gridUnit
+            Layout.rightMargin: Kirigami.Units.gridUnit
+            PillTab { text: i18nc("@title:tab", "General") }
+            PillTab { text: i18nc("@title:tab", "Transactions") }
+            PillTab { text: i18nc("@title:tab", "Sources") }
+            PillTab { text: i18nc("@title:tab", "Background") }
         }
-        QQC2.ScrollView {
+        ScrollArea {
             id: scroll
             contentWidth: availableWidth
             Layout.fillWidth: true
@@ -94,7 +99,7 @@ AppDialog {
                         title: i18n("Support")
                         SectionRow {
                             title: i18n("Report an issue")
-                            QQC2.Button { text: i18nc("@action:button", "Open GitHub"); icon.name: "internet-services"; onClicked: Store.openUrl("https://github.com/niruxx/Athena/issues") }
+                            PushButton { text: i18nc("@action:button", "Open GitHub"); icon.name: "internet-services"; onClicked: Store.openUrl("https://github.com/niruxx/Athena/issues") }
                         }
                     }
                 }
@@ -118,7 +123,7 @@ AppDialog {
                         SectionRow {
                             title: i18n("Log folder")
                             subtitle: i18n("Leave empty to keep no log.")
-                            QQC2.TextField {
+                            TextBox {
                                 id: logFolder
                                 text: Settings.logFolder
                                 Accessible.name: i18n("Log folder")
@@ -147,7 +152,7 @@ AppDialog {
                                 readonly property var support: root.support[modelData.key] ?? ({})
                                 title: i18n("%1 support", modelData.name)
                                 subtitle: support.installed ? i18n("Installed") : i18n("Not installed")
-                                QQC2.Button {
+                                PushButton {
                                     text: source.support.installed ? i18nc("@action:button", "Remove…") : i18nc("@action:button", "Install…")
                                     enabled: !Transactions.running && Boolean(source.support.installed ? source.support.canRemove : source.support.canInstall)
                                     onClicked: {
@@ -172,7 +177,7 @@ AppDialog {
                             QQC2.SpinBox { from: 0; to: 8760; value: Settings.dnfMetadataHours; editable: true; Accessible.name: i18n("DNF metadata expiry in hours"); onValueModified: Settings.dnfMetadataHours = value }
                         }
                     }
-                    QQC2.Button {
+                    PushButton {
                         text: i18nc("@action:button", "Run First-Time Setup Again")
                         icon.name: "tools-wizard"
                         onClicked: { root.close(); Nav.dialog("SetupDialog"); }

@@ -31,7 +31,7 @@ AppDialog {
             Layout.fillWidth: true
             Layout.fillHeight: true
         }
-        QQC2.ComboBox {
+        DropDown {
             id: picker
             visible: files.loaded && files.error === ""
             model: Array.from(files.value ?? []).map(file => file.name)

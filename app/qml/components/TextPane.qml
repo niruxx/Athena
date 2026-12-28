@@ -4,7 +4,7 @@ import org.kde.kirigami as Kirigami
 import io.github.niruxx.athena
 
 // Fixed-width text in a scrolling frame: logs, plans, build files.
-QQC2.ScrollView {
+ScrollArea {
     id: root
 
     property alias text: area.text
@@ -18,6 +18,8 @@ QQC2.ScrollView {
         id: area
         Accessible.name: root.label
         readOnly: true
+        padding: Kirigami.Units.largeSpacing
+        background: FieldFrame { active: area.activeFocus }
         textFormat: TextEdit.PlainText
         font: Store.fixedFont()
         wrapMode: root.wrap ? TextEdit.WrapAtWordBoundaryOrAnywhere : TextEdit.NoWrap

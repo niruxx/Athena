@@ -8,7 +8,7 @@ Rectangle {
     Kirigami.Theme.colorSet: Kirigami.Theme.View
 
     color: Kirigami.Theme.backgroundColor
-    radius: Style.radius
+    radius: Style.radiusLarge
     border.width: 1
-    border.color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, Kirigami.Theme.frameContrast)
+    border.color: Style.mix(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.14)
 }

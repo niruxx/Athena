@@ -118,7 +118,7 @@ AppDialog {
             elide: Text.ElideRight
             Layout.fillWidth: true
         }
-        QQC2.ProgressBar {
+        ProgressLine {
             visible: root.phase === Transactions.Running
             indeterminate: Transactions.fraction < 0
             value: Math.max(0, Transactions.fraction)
@@ -154,7 +154,7 @@ AppDialog {
         }
     }
     footer: DialogButtons {
-        QQC2.Button {
+        PushButton {
             visible: root.listed && (root.phase === Transactions.Confirming || root.logged)
             text: root.details ? i18nc("@action:button", "Hide Details") : i18nc("@action:button", "Show Details")
             icon.name: "dialog-scripts"
@@ -169,7 +169,7 @@ AppDialog {
                 Nav.open("news");
             }
         }
-        QQC2.Button {
+        PushButton {
             visible: root.phase === Transactions.News
             text: i18nc("@action:button", "Update Anyway")
             icon.name: "data-warning"
@@ -183,13 +183,13 @@ AppDialog {
             onVisibleChanged: if (visible) forceActiveFocus()
             onClicked: Transactions.confirm()
         }
-        QQC2.Button {
+        PushButton {
             visible: root.asking || root.phase === Transactions.Preparing
             text: i18nc("@action:button", "Cancel")
             icon.name: "dialog-cancel"
             onClicked: Transactions.cancel()
         }
-        QQC2.Button {
+        PushButton {
             // Killing a package manager halfway can break the system, so the
             // running command always finishes.
             visible: root.phase === Transactions.Running && Transactions.severalSteps
@@ -198,13 +198,13 @@ AppDialog {
             enabled: !Transactions.stopping
             onClicked: Transactions.stopAfterStep()
         }
-        QQC2.Button {
+        PushButton {
             visible: root.phase === Transactions.Finished && Transactions.log !== "" && root.technical
             text: i18nc("@action:button", "Copy Output")
             icon.name: "edit-copy"
             onClicked: Store.copy(Transactions.log)
         }
-        QQC2.Button {
+        PushButton {
             id: closeButton
             visible: root.phase === Transactions.Running || root.phase === Transactions.Finished
             text: root.phase === Transactions.Running ? i18nc("@action:button", "Hide") : i18nc("@action:button", "Close")

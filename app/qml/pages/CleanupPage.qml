@@ -56,7 +56,7 @@ ScrollPage {
                     target: root
                     function onReloading() { cache.load("cleanup_packages", {source: cacheRow.modelData.source}); }
                 }
-                QQC2.Button {
+                PushButton {
                     text: i18nc("@action:button", "Clean…")
                     enabled: Boolean(cache.value) && !cache.loading && !Transactions.running
                     onClicked: {
@@ -93,7 +93,7 @@ ScrollPage {
                     }
                     onFailed: error => Store.toast(error)
                 }
-                QQC2.Button {
+                PushButton {
                     text: unused.loading ? i18n("Checking…") : i18nc("@action:button", "Inspect…")
                     enabled: !unused.loading && !Transactions.running
                     onClicked: unused.load("unused", {source: unusedRow.modelData.source})
@@ -115,7 +115,7 @@ ScrollPage {
                     i18nc("@action:button", "Delete"), () => remove.load("area_delete", {token: area.modelData.token}))
                 onFailed: error => Store.toast(error)
             }
-            QQC2.Button {
+            PushButton {
                 text: i18nc("@action:button", "Review…")
                 enabled: area.modelData.count > 0 && !files.loading && !remove.loading
                 onClicked: files.load("area_files", {token: area.modelData.token})

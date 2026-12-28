@@ -9,7 +9,7 @@ AppDialog {
     property string text
 
     closeButton: true
-    contentItem: QQC2.ScrollView {
+    contentItem: ScrollArea {
         contentWidth: availableWidth
         Kirigami.SelectableLabel {
             text: root.text
