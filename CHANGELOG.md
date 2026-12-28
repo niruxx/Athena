@@ -3,7 +3,28 @@
 All notable changes to Athena are documented in this file. Newest release first;
 append new entries above as changes land.
 
-## [5.0.0-rc1] - 2026-12-27
+## [5.0.0-rc2] - 2026-12-27
+
+The second release candidate, for testing before 5.0.0. It replaces 5.0.0-rc1.
+
+### Changed
+
+- First-run setup fills the window, with an animated sky behind steps that slide
+  as you move through them. The arrow keys work too. The choices are the same.
+- Athena draws its own title bar: the window's buttons share a row with the menus,
+  in the desktop's order, and the sidebar reaches the top of the window.
+- A softer look throughout: rounder frames, buttons, fields, switches, menus and
+  dialogs, slimmer scroll bars, and a sidebar highlight that glides to the open
+  page. Everything is where it was, and colors still follow the desktop.
+- The GTK interface is gone from the source, and the AppImage has the Qt one. It
+  needs a system as new as Debian 13.
+
+### Fixed
+
+- Install buttons line up between applications in Discover, whatever the font or
+  the length of the summary.
+
+## [5.0.0-rc1] - 2026-12-26
 
 A release candidate, for testing before 5.0.0.
 
@@ -30,13 +51,6 @@ lists every feature, what changed and what still needs testing.
 
 ### Changed
 
-- First-run setup fills the window, with an animated sky behind steps that slide
-  as you move through them. The arrow keys work too. The choices are the same.
-- Athena draws its own title bar: the window's buttons share a row with the menus,
-  in the desktop's order, and the sidebar reaches the top of the window.
-- A softer look throughout: rounder frames, buttons, fields, switches, menus and
-  dialogs, slimmer scroll bars, and a sidebar highlight that glides to the open
-  page. Everything is where it was, and colors still follow the desktop.
 - Choosing one pacman update updates the whole system. Arch Linux doesn't
   support partial upgrades.
 - Installing, updating, removing and cleaning up unused dependencies show a list
@@ -45,11 +59,10 @@ lists every feature, what changed and what still needs testing.
   trying and failing.
 - pacman no longer reinstalls a package that has a pending update, and warns
   when you install something while updates are pending.
-- The GTK interface is gone from the source, and the AppImage has the Qt one.
 - Preferences are stored in `athenarc`. Existing ones are copied once.
 - Athena needs Qt 6.8 and KDE Frameworks 6.13. Packages are built for Arch Linux
-  and Fedora; Debian and Ubuntu packages are on hold. The AppImage needs a system
-  as new as Debian 13.
+  and Fedora; Debian and Ubuntu packages are on hold. The AppImage remains the
+  GTK version for now.
 
 ### Fixed
 
@@ -59,8 +72,6 @@ lists every feature, what changed and what still needs testing.
   asked to.
 - New catalog data appears without a restart.
 - Discover's categories and Home's suggested applications are visible.
-- Install buttons line up between applications in Discover, whatever the font or
-  the length of the summary.
 
 ## [4.0.2] - 2026-12-09
 
