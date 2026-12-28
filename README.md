@@ -1,22 +1,62 @@
-<div align="center">
+<h1 align="center"><img src="docs/images/banner.svg" alt="Athena: one place for every package on your Linux system" width="100%"></h1>
 
-<img src="data/icons/io.github.niruxx.Athena.svg" width="96" alt="">
+<p align="center">
+  Install, update, and remove software from your distribution's package manager (pacman, DNF, or APT), Flatpak, and Snap,
+  in one app for KDE Plasma and other Linux desktops.
+</p>
 
-# Athena
+<p align="center">
+  <a href="https://github.com/niruxx/Athena/releases/latest"><b>Download</b></a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#what-it-does-today">Features</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#building">Building</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-**One place for every package on your Linux system.**
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
+  <a href="https://github.com/niruxx/Athena/actions/workflows/build.yml"><img src="https://github.com/niruxx/Athena/actions/workflows/build.yml/badge.svg" alt="Build and test"></a>
+</p>
 
-Install, update, and remove software from your distribution's package manager (pacman, DNF, or APT), Flatpak, and Snap, in one app for KDE Plasma and other Linux desktops.
-
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![Build and test](https://github.com/niruxx/Athena/actions/workflows/build.yml/badge.svg)](https://github.com/niruxx/Athena/actions/workflows/build.yml)
-
-<img src="docs/screenshots/home.png" width="88%" alt="Software Home, with a featured application and categories">
-
-</div>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/home.png">
+    <img src="docs/images/tour.webp" alt="A short tour of Athena: first-run setup, Home, Discover, searching every source, and a full system update" width="92%">
+  </picture>
+</p>
 
 > [!NOTE]
 > Athena 5 has a new interface built with **Qt 6 and Kirigami**, replacing GTK 4. It's a release candidate: real installs, updates and removals pass on Arch and Fedora in containers, but it needs more use on real desktops. See [FEATURE_PARITY.md](FEATURE_PARITY.md).
+
+## Screenshots
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/home.png" alt="Software Home, with a featured application and categories"><br><sub><b>Home</b>: featured, suggested and recently updated applications</sub></td>
+<td width="50%" valign="top"><img src="docs/screenshots/discover.png" alt="Discover, a grid of applications with categories"><br><sub><b>Discover</b>: every catalog in one grid</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/updates.png" alt="Updates with an inspector"><br><sub><b>Updates</b>: every source, with sizes and release notes</sub></td>
+<td width="50%" valign="top"><img src="docs/screenshots/confirm.png" alt="Confirmation listing the packages a system update changes"><br><sub><b>See before you commit</b>: what changes, before it runs</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/terminal.png" alt="A completed system update, listing the updated packages"><br><sub><b>Watch it happen</b>: progress, then the result</sub></td>
+<td width="50%" valign="top"><img src="docs/screenshots/aur-review.png" alt="Mandatory AUR build-file review"><br><sub><b>AUR review</b>: risky lines are pointed out</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/installed.png" alt="Installed packages"><br><sub><b>Installed</b>: everything on your system</sub></td>
+<td width="50%" valign="top"><img src="docs/screenshots/search.png" alt="Search results from several sources"><br><sub><b>Search</b>: every source at once</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/screenshots/repositories.png" alt="Repositories with on/off switches"><br><sub><b>Repositories</b>: switch them on or off</sub></td>
+<td width="50%" valign="top"><img src="docs/screenshots/setup.png" alt="First-run setup"><br><sub><b>First-run setup</b>: pick your sources and go</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/screenshots/narrow.png" alt="Athena in a narrow window, with the sidebar folded to icons" width="42%"> <img src="docs/screenshots/narrow-discover.png" alt="Discover in a narrow window" width="42%"><br><sub>The sidebar folds to icons in narrow windows</sub></p>
+
+<sub>Package lists in these pictures are examples.</sub>
 
 ## What it does today
 
@@ -39,24 +79,15 @@ Install, update, and remove software from your distribution's package manager (p
 - **Watch it happen:** every change runs in a window with a progress bar read from the package manager's own output, the current step, and the full log. Failures say why in plain words, including a dismissed password prompt or a missing polkit agent.
 - **Fits your desktop:** the app follows your system's colors, accent, fonts and icons, or uses its own dark theme. The sidebar collapses to icons in narrow windows.
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/confirm.png" alt="Install confirmation with the dependency plan"></td>
-<td width="50%"><img src="docs/screenshots/terminal.png" alt="An update running, with its progress"></td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/installed.png" alt="Installed packages"></td>
-<td><img src="docs/screenshots/repositories.png" alt="Repositories with on/off switches"></td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/updates.png" alt="Updates with an inspector"></td>
-<td><img src="docs/screenshots/aur-review.png" alt="Mandatory AUR build-file review"></td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/tools.png" alt="Storage and recovery tools"></td>
-<td><img src="docs/screenshots/narrow.png" alt="Athena in a narrow window"></td>
-</tr>
-</table>
+## Install
+
+Download a file from the [latest release](https://github.com/niruxx/Athena/releases/latest). All are for x86_64.
+
+| System | File | Command |
+| --- | --- | --- |
+| Arch Linux | `.pkg.tar.zst` | `sudo pacman -U athena-*.pkg.tar.zst` |
+| Fedora 45 | `.rpm` | `sudo dnf install ./athena-*.rpm` |
+| Others with glibc 2.41 or newer | `.AppImage` | `chmod +x Athena-*.AppImage && ./Athena-*.AppImage` |
 
 ## Supported systems
 
