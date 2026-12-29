@@ -3,6 +3,13 @@
 All notable changes to Athena are documented in this file. Newest release first;
 append new entries above as changes land.
 
+## [Unreleased]
+
+### Fixed
+
+- Dragging the empty space in the title bar moves the window again, and a
+  double-click there maximizes it.
+
 ## [5.0.0-rc2] - 2026-12-27
 
 The second release candidate, for testing before 5.0.0. It replaces 5.0.0-rc1.

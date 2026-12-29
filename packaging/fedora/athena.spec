@@ -3,7 +3,7 @@
 # only collects those files.
 Name:           athena
 Version:        @VERSION@
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Package manager for DNF, Flatpak, and Snap
 License:        GPL-3.0-or-later
 URL:            https://github.com/niruxx/Athena

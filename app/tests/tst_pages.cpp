@@ -198,6 +198,12 @@ private Q_SLOTS:
         QVERIFY(popup && popup->property("opened").toBool());
         QMetaObject::invokeMethod(popup, "close");
         QTRY_VERIFY(!popup || !popup->property("visible").toBool());
+        // The empty space beside the menus takes the mouse, to move the window and to maximize it.
+        const auto doubleClick = [this] { QTest::mouseDClick(m_window, Qt::LeftButton, {}, QPoint(m_window->width() * 3 / 4, 20)); };
+        doubleClick();
+        QTRY_COMPARE(m_window->visibility(), QWindow::Maximized);
+        doubleClick();
+        QTRY_COMPARE(m_window->visibility(), QWindow::Windowed);
         press(button(u"Close Window"_s));
         QTRY_VERIFY(!m_window->isVisible());
         m_window->show();

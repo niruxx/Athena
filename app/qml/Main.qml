@@ -327,9 +327,10 @@ Kirigami.AbstractApplicationWindow {
                 // Goes on as the split's handle.
                 Rectangle { anchors.left: parent.right; width: 1; height: parent.height; color: Style.mix(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.1) }
             }
-            WindowDrag { anchors.fill: parent; window: root }
         }
         contentItem: Item {
+            // Not in the background: the toolbar takes the mouse before that.
+            WindowDrag { anchors.fill: parent; window: root }
             Image {
                 id: logo
                 readonly property real inset: root.leftButtons.length > 0 ? leftControls.x + leftControls.width + Kirigami.Units.smallSpacing : 0
