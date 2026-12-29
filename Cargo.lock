@@ -28,7 +28,7 @@ dependencies = [
 
 [[package]]
 name = "athena-bridge"
-version = "5.0.0-rc2"
+version = "5.0.0"
 dependencies = [
  "athena-core",
  "serde_json",
@@ -36,7 +36,7 @@ dependencies = [
 
 [[package]]
 name = "athena-core"
-version = "5.0.0-rc2"
+version = "5.0.0"
 dependencies = [
  "chrono",
  "csv",

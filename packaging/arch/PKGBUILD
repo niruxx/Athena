@@ -8,8 +8,8 @@
 pkgname=athena
 # Cargo.toml's version without hyphens (pacman doesn't allow them):
 # sh packaging/version.sh arch
-pkgver=5.0.0rc2
-pkgrel=2
+pkgver=5.0.0
+pkgrel=1
 pkgdesc="Install, update, and remove software from pacman, Flatpak, and Snap in one Qt app"
 arch=('x86_64' 'aarch64')
 url="https://github.com/niruxx/Athena"

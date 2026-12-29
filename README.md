@@ -27,7 +27,7 @@
 </p>
 
 > [!NOTE]
-> Athena 5 has a new interface built with **Qt 6 and Kirigami**, replacing GTK 4. It's a release candidate: real installs, updates and removals pass on Arch and Fedora in containers, but it needs more use on real desktops. See [FEATURE_PARITY.md](FEATURE_PARITY.md).
+> Athena 5 has a new interface built with **Qt 6 and Kirigami**, replacing GTK 4. Real installs, updates and removals are tested on Arch and Fedora in containers. See [FEATURE_PARITY.md](FEATURE_PARITY.md).
 
 ## Screenshots
 

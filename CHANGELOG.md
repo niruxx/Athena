@@ -3,7 +3,10 @@
 All notable changes to Athena are documented in this file. Newest release first;
 append new entries above as changes land.
 
-## [Unreleased]
+## [5.0.0] - 2026-12-28
+
+The first stable release with the Qt interface. The release candidates below list
+everything that is new since 4.0.2.
 
 ### Fixed
 

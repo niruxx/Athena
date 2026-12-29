@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/athena-core", "crates/athena-bridge"]
 
 [workspace.package]
-version = "5.0.0-rc2"
+version = "5.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/niruxx/Athena"
