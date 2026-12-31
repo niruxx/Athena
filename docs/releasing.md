@@ -1,6 +1,6 @@
 # Desktop integration and releasing
 
-Version 5.0.0 is prepared in Cargo, native packaging and AppStream metadata.
+Version 2026.12.0 is prepared in Cargo, native packaging and AppStream metadata.
 No tag, GitHub release or Flathub submission is created by the local implementation.
 The roadmap keeps publication and unverified distribution formats open.
 

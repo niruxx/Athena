@@ -3,6 +3,10 @@
 All notable changes to Athena are documented in this file. Newest release first;
 append new entries above as changes land.
 
+## [2026.12.0] - 2026-12-31
+
+Fedora and Arch Linux packages now use calendar versioning. Application functionality is unchanged from 5.0.0.
+
 ## [5.0.0] - 2026-12-28
 
 The first stable release with the Qt interface. The release candidates below list
