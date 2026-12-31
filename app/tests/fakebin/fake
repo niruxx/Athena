@@ -292,7 +292,7 @@ def main():
         with open(args[args.index("--save") + 1], "w") as file:
             file.write("Server = https://example.org/$repo/os/$arch\n")
     elif tool == "curl" and args[-1].startswith("https://api.github.com/"):
-        out(json.dumps({"tag_name": "v99.0.0", "html_url": "https://github.com/niruxx/Athena/releases/tag/v99.0.0"}))
+        out(json.dumps({"tag_name": "v9999.0.0", "html_url": "https://github.com/niruxx/Athena/releases/tag/v9999.0.0"}))
     elif tool == "git":
         git(args)
     elif tool == "makepkg":

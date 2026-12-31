@@ -168,8 +168,8 @@ private Q_SLOTS:
 
     void newRelease()
     {
-        QTRY_VERIFY(shows(u"Athena v99.0.0 is available."_s) || shows(u"Athena 99.0.0 is available."_s));
-        QCOMPARE(m_store->newRelease().value(u"url"_s), u"https://github.com/niruxx/Athena/releases/tag/v99.0.0"_s);
+        QTRY_VERIFY(shows(u"Athena v9999.0.0 is available."_s) || shows(u"Athena 9999.0.0 is available."_s));
+        QCOMPARE(m_store->newRelease().value(u"url"_s), u"https://github.com/niruxx/Athena/releases/tag/v9999.0.0"_s);
         QVERIFY(shows(u"View Release"_s));
     }
 
